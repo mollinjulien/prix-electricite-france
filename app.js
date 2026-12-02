@@ -3,7 +3,7 @@
 
 const TXT = {
   fr: {
-    titre: "Prévision du prix de l’électricité à J+1", titre_semaine: "Prévision du prix de l’électricité de J+1 à J+7", titre_production: "Prévision de la production solaire et éolienne",
+    titre: "Prévision du prix de l’électricité à J+1", titre_semaine: "Prévision du prix de l’électricité de J+1 à J+7", titre_production: "Prévision de la production d’électricité solaire et éolienne en France",
     prevision_modele: "Prévision de notre modèle",
     legende_prevision: "Notre prévision ({m})",
     jour_prec: "Jour précédent", jour_suiv: "Jour suivant", modele_aff: "Modèle affiché", contact: "Contact", mail_perso: "E-mail personnel", mail_ecole: "E-mail emlyon", mail_aide: "Cliquer pour afficher l'adresse et écrire", modeles_menu: "Modèles", m_meilleur: "meilleur du jour", m_meilleur_p: "meilleur de la période", m_tout: "Tout cocher", n_modeles: "{n} modèles", m_reset: "Revenir au modèle principal", t_moyenne: "Prix moyen", t_erreur: "Erreur moyenne", t_erreur_quart: "Erreur au quart d'heure", t_erreur_heure: "Erreur à l'heure", t_attente: "en attente du prix", err_titre: "Erreur moyenne", err_quart: "au quart d'heure", err_heure: "à l'heure", err_pct: "{p} % du prix moyen", err_veille: "Repère « veille » : {x} € · {g}", err_mieux: "{p} % d'erreur en moins", err_moins: "{p} % d'erreur en plus", err_attente: "Calculée dès que le prix du marché est publié (vers 13 h 45)", err_aide: "Écart moyen, en valeur absolue, entre notre prévision et le prix fixé par le marché", o_prevision: "Prévision J+1", o_historique: "Historique", o_performance: "Performance", vue_prev: "Prévision", vue_perf: "Performance / historique", maj: "Site mis à jour le {d}",
@@ -77,7 +77,7 @@ const TXT = {
     cond_texte: "<p>Les prévisions publiées sur ce site peuvent être consultées, partagées et adaptées à des fins non commerciales (études, recherche, enseignement, presse, usage personnel), à condition de citer « Julien Mollin, prévisions du prix day-ahead France » et le lien de ce site.</p><p><b>Usage commercial</b> : toute utilisation par ou pour une entreprise, y compris le trading pour compte propre ou de tiers, l'intégration dans un produit ou un service, la revente ou la redistribution. Tout usage commercial demande une autorisation écrite préalable : écrire à l'adresse ci-dessus.</p><p>L'extraction automatisée et systématique des données (robots, aspiration du site) est interdite sans autorisation.</p><p>Le code, les textes et la présentation du site ne sont pas sous licence libre : tous droits réservés. Les prix du marché affichés restent soumis à la licence de leur source (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>Ces prévisions sont fournies « en l'état », sans garantie d'exactitude ni de disponibilité ; elles ne constituent pas un conseil d'investissement et l'auteur n'est pas responsable de leur utilisation.</p>",
     pied: "Ces prévisions ne constituent pas un conseil d'investissement. Prix du marché : EPEX SPOT, données Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).",
     o_production: "Production solaire et éolienne", ck_rejeu: "", ck_rejeu_d: "",
-    prod_titre: "Notre prévision de production solaire et éolienne",
+    prod_titre: "Notre prévision de la production d’électricité solaire et éolienne en France",
     prod_demain: "Production prévue pour le {d} (France, GW)", prod_prevu_jour: "prévu sur la journée",
     prod_controle: "Prévu contre réel : notre modèle a-t-il bien prévu ?", prod_controle_note: "Production prévue la veille (pointillés) et production réellement mesurée par RTE (traits pleins), pour la France heure par heure. Changez de jour avec les flèches ou le calendrier ; par défaut, le dernier jour dont la production réelle est complète.",
     prod_heure: "Heure par heure (GW)", prod_regions: "Par région (GWh sur la journée)",
@@ -89,7 +89,7 @@ const TXT = {
     perf_ligne: "erreur journalière {j} % · horaire {h} % · biais {b} %", perf_n: "{n} jours complets",
     p_rte: "prévu RTE", rte_court: "Prévision RTE", sol_rte: "Solaire prévu par RTE", eol_rte: "Éolien prévu par RTE", rte_jour: "RTE prévoit {v} GWh",
     rte_titre: "Notre prévision de production contre celle de RTE",
-    prod_jour: "Production solaire et éolienne du {d}",
+    prod_jour: "Production solaire et éolienne en France le {d}",
     duel_nous: "Notre modèle", duel_rte: "Prévision de RTE", duel_reel: "Réel mesuré par RTE", duel_proche: "le plus proche",
     duel_ecart: "écart au réel : {e} %", duel_faite: "prévision faite la veille vers 11 h 30", duel_rte_absent: "pas encore publiée",
     duel_rte_quand: "publiée la veille jusqu'à 18 h, trop tard pour l'enchère", duel_attente: "pas encore connu", duel_attente_d: "publié par RTE au fil de la journée",
@@ -147,7 +147,7 @@ const TXT = {
     prod_note: "Quand le prix devient négatif, une partie des parcs s'arrête volontairement : la production réelle est alors plus basse que notre prévision (surtout le solaire en milieu de journée). Production réelle : éCO2mix temps réel de RTE, valeurs provisoires, mises à jour à chaque mise à jour du site (matin et après-midi).",
   },
   en: {
-    titre: "Next-day electricity price forecast", titre_semaine: "7-day electricity price forecast", titre_production: "Solar and wind output forecast",
+    titre: "Next-day electricity price forecast", titre_semaine: "7-day electricity price forecast", titre_production: "Solar and wind power forecast for France",
     prevision_modele: "Our model’s forecast",
     legende_prevision: "Our forecast ({m})",
     jour_prec: "Previous day", jour_suiv: "Next day", modele_aff: "Model shown", contact: "Contact", mail_perso: "Personal e-mail", mail_ecole: "emlyon e-mail", mail_aide: "Click to show the address and write", modeles_menu: "Models", m_meilleur: "best of the day", m_meilleur_p: "best of the period", m_tout: "Select all", n_modeles: "{n} models", m_reset: "Back to the main model", t_moyenne: "Average price", t_erreur: "Mean error", t_erreur_quart: "Quarter-hour error", t_erreur_heure: "Hourly error", t_attente: "awaiting price", err_titre: "Mean error", err_quart: "per quarter-hour", err_heure: "per hour", err_pct: "{p} % of the average price", err_veille: "\"Day before\" benchmark: €{x} · {g}", err_mieux: "{p} % less error", err_moins: "{p} % more error", err_attente: "Computed as soon as the market price is published (around 13:45)", err_aide: "Average absolute gap between our forecast and the price set by the market", o_prevision: "Forecast D+1", o_historique: "History", o_performance: "Performance", vue_prev: "Forecast", vue_perf: "Performance / history", maj: "Site updated {d}",
@@ -221,7 +221,7 @@ const TXT = {
     cond_texte: "<p>The forecasts published on this site may be viewed, shared and adapted for non-commercial purposes (study, research, teaching, press, personal use), provided you credit “Julien Mollin, France day-ahead price forecasts” and link to this site.</p><p><b>Commercial use</b>: any use by or for a company, including proprietary or third-party trading, integration into a product or service, resale or redistribution. Any commercial use requires prior written permission: write to the address above.</p><p>Automated, systematic extraction of the data (bots, scraping) is not allowed without permission.</p><p>The site's code, texts and design are not openly licensed: all rights reserved. Displayed market prices remain subject to their source's licence (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>These forecasts are provided “as is”, with no guarantee of accuracy or availability; they are not investment advice and the author is not liable for their use.</p>",
     pied: "These forecasts are not investment advice. Market prices: EPEX SPOT, data Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).",
     o_production: "Solar and wind output", ck_rejeu: "", ck_rejeu_d: "",
-    prod_titre: "Our solar and wind production forecast",
+    prod_titre: "Our forecast of solar and wind power generation in France",
     prod_demain: "Forecast output for {d} (France, GW)", prod_prevu_jour: "forecast for the day",
     prod_controle: "Forecast versus actual: did our model get it right?", prod_controle_note: "Output forecast the day before (dashed) and output actually measured by RTE (solid), for France hour by hour. Change day with the arrows or the calendar; by default, the latest day whose actual output is complete.",
     prod_heure: "Hour by hour (GW)", prod_regions: "By region (GWh over the day)",
@@ -233,7 +233,7 @@ const TXT = {
     perf_ligne: "daily error {j}% · hourly {h}% · bias {b}%", perf_n: "{n} complete days",
     p_rte: "RTE forecast", rte_court: "RTE forecast", sol_rte: "Solar forecast by RTE", eol_rte: "Wind forecast by RTE", rte_jour: "RTE forecasts {v} GWh",
     rte_titre: "Our production forecast against RTE's",
-    prod_jour: "Solar and wind output on {d}",
+    prod_jour: "Solar and wind output in France on {d}",
     duel_nous: "Our model", duel_rte: "RTE forecast", duel_reel: "Actual, measured by RTE", duel_proche: "closest",
     duel_ecart: "error vs actual: {e}%", duel_faite: "forecast made the day before around 11:30", duel_rte_absent: "not published yet",
     duel_rte_quand: "published up to 18:00 the day before, too late for the auction", duel_attente: "not known yet", duel_attente_d: "published by RTE during the day",
