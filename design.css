@@ -397,3 +397,11 @@ details.plus > summary { min-height: 34px; padding-top: 7px; color: var(--action
 .tuile.mm .petit { display: flex; align-items: center; gap: 6px; color: var(--ink-2); line-height: 1.4; }
 .tuile.mm .valeur { margin-top: 5px; font-size: 24px; white-space: nowrap; letter-spacing: -.5px; }
 .tuile.mm .detail { margin-top: 2px; color: var(--muted); font-size: 11px; }
+/* (02/12/2026) téléphone : sélecteur de la prévision J+7 sur une seule ligne, tableau des prix plus haut et plus serré */
+@media (max-width: 700px) {
+  .outils-gauche:has(#sem-em) { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
+  #sem-em { flex: 1 1 auto; min-width: 0; width: 100%; margin-left: 0; text-overflow: ellipsis; }
+  .bloc-jour .duo .cadre-table { max-height: min(62vh, 560px); margin-inline: 0; }
+  .bloc-jour .duo .cadre-table .table-donnees th, .bloc-jour .duo .cadre-table .table-donnees td { padding: 7px 6px; font-size: .84rem; }
+  .bloc-jour .duo .cadre-table .table-donnees tfoot td:first-child, .bloc-jour .duo .cadre-table .table-donnees tfoot th:first-child { white-space: normal; min-width: 0; }
+}

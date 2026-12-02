@@ -534,6 +534,7 @@ details.plus.bat-ouvert { margin-top: 0; border-top: 0; padding-top: 0; }
 .sem-jour .sem-prix { font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
 .sem-jour .sem-prix small { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
 .sem-jour .sem-mm, .sem-jour .sem-reel { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+.sem-jour .sem-mm { white-space: normal; }   /* (02/12/2026) « erreur à l'heure 54,9 € » passe à la ligne au lieu de déborder */
 .sem-jour .sem-reel { color: var(--ink-2); }
 .sem-hz { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--surface); background: var(--c); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
 .titre-jour h2 .sem-hz { font-size: 0.8rem; margin-left: 6px; }

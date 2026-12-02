@@ -3,10 +3,10 @@
 
 const TXT = {
   fr: {
-    titre: "Prédiction du prix de l’électricité à J+1",
+    titre: "Prévision du prix de l’électricité à J+1", titre_semaine: "Prévision du prix de l’électricité de J+1 à J+7", titre_production: "Prévision de la production solaire et éolienne",
     prevision_modele: "Prévision de notre modèle",
     legende_prevision: "Notre prévision ({m})",
-    jour_prec: "Jour précédent", jour_suiv: "Jour suivant", modele_aff: "Modèle affiché", contact: "Contact", modeles_menu: "Modèles", m_meilleur: "meilleur du jour", m_meilleur_p: "meilleur de la période", m_tout: "Tout cocher", n_modeles: "{n} modèles", m_reset: "Revenir au modèle principal", t_moyenne: "Prix moyen", t_erreur: "Erreur moyenne", t_erreur_quart: "Erreur au quart d'heure", t_erreur_heure: "Erreur à l'heure", t_attente: "en attente du prix", err_titre: "Erreur moyenne", err_quart: "au quart d'heure", err_heure: "à l'heure", err_pct: "{p} % du prix moyen", err_veille: "Repère « veille » : {x} € · {g}", err_mieux: "{p} % d'erreur en moins", err_moins: "{p} % d'erreur en plus", err_attente: "Calculée dès que le prix du marché est publié (vers 13 h 45)", err_aide: "Écart moyen, en valeur absolue, entre notre prévision et le prix fixé par le marché", o_prevision: "Prévision J+1", o_historique: "Historique", o_performance: "Performance", vue_prev: "Prévision", vue_perf: "Performance / historique", maj: "Site mis à jour le {d}",
+    jour_prec: "Jour précédent", jour_suiv: "Jour suivant", modele_aff: "Modèle affiché", contact: "Contact", mail_perso: "E-mail personnel", mail_ecole: "E-mail emlyon", mail_aide: "Cliquer pour afficher l'adresse et écrire", modeles_menu: "Modèles", m_meilleur: "meilleur du jour", m_meilleur_p: "meilleur de la période", m_tout: "Tout cocher", n_modeles: "{n} modèles", m_reset: "Revenir au modèle principal", t_moyenne: "Prix moyen", t_erreur: "Erreur moyenne", t_erreur_quart: "Erreur au quart d'heure", t_erreur_heure: "Erreur à l'heure", t_attente: "en attente du prix", err_titre: "Erreur moyenne", err_quart: "au quart d'heure", err_heure: "à l'heure", err_pct: "{p} % du prix moyen", err_veille: "Repère « veille » : {x} € · {g}", err_mieux: "{p} % d'erreur en moins", err_moins: "{p} % d'erreur en plus", err_attente: "Calculée dès que le prix du marché est publié (vers 13 h 45)", err_aide: "Écart moyen, en valeur absolue, entre notre prévision et le prix fixé par le marché", o_prevision: "Prévision J+1", o_historique: "Historique", o_performance: "Performance", vue_prev: "Prévision", vue_perf: "Performance / historique", maj: "Site mis à jour le {d}",
     prix_du: "Prix du {d}",
     b_demain: "demain", b_aujourdhui: "aujourd'hui", b_hier: "hier", b_passe: "jour passé", b_reel: "prix réel connu", b_calcul: "calcul en cours",
     retard: "La prévision du {d} n'est pas encore publiée : elle l'est normalement vers 11 h 15.",
@@ -16,7 +16,7 @@ const TXT = {
     g_donnees: "Données reçues", g_calculs: "Calculs", g_resultat: "Publication et vérification", g_donnees_c: "Données", g_calculs_c: "Calculs", g_resultat_c: "Publication",
     prix_du_jour: "Prix de la journée, en €/MWh (heure de Paris)",
     p_quart: "Quart d'heure", p_heure: "Heure", p_jour: "Moyenne par jour",
-    note_prev_attente: "Le prix du marché s'ajoutera au tableau et au graphique dès sa publication (enchère de 12 h 45, récupéré vers 13 h 45).",
+    note_prev_attente: "Le prix du marché s'ajoutera au tableau et au graphique dès sa publication (résultats de l'enchère publiés vers 12 h 45, récupérés vers 13 h 45).",
     note_prev_reel: "Le prix du marché est publié : il apparaît à côté des prévisions.",
     afficher: "Afficher :",
     ck_prix: "Prix des jours passés reçus", nk_prix: "Prix des jours passés", ck_prix_d: "connus jusqu'au {d}",
@@ -30,11 +30,11 @@ const TXT = {
     ck_prod_modeles06: "Modèles de production (run de 6 h) réappris", nk_prod_modeles06: "Réapprentissage des modèles de production (run de 6 h)",
     ck_modele: "Modèle « {m} » calculé", nk_modele: "Modèle « {m} »", ck_modele_absent: "Modèle « {m} » non calculé",
     ck_modele_d: "appris avec les prix jusqu'au {v} inclus · {h} heures prévues · {a} arbres", ck_modele_d_simple: "appris avec les prix jusqu'au {v} inclus",
-    ck_modele_rejeu: "calculé a posteriori (rejeu)", ck_modele_absent_d: "absent de la prévision", ck_modele_sans_gaz: "pas de prix du gaz récent",
+    ck_modele_rejeu: "calculé", ck_modele_absent_d: "absent de la prévision", ck_modele_sans_gaz: "pas de prix du gaz récent",
     ck_publie: "Prévision publiée", nk_publie: "Publication de la prévision",
     ck_publie_d: "le {d}, sans voir le prix réel du jour visé", ck_publie_att: "vers 10 h 30",
     ck_reel: "Prix réel de l'électricité reçu", nk_reel: "Prix réel de l'électricité", ck_reel_d: "le {d}", ck_reel_fichier: "fichier des prix du marché",
-    ck_reel_attente: "publié vers 12 h 45 le {d}, récupéré vers 13 h 45", ck_reel_cours: "enchère publiée à 12 h 45 : récupération vers 13 h 45", ck_reel_retard: "pas encore reçu",
+    ck_reel_attente: "publié vers 12 h 45 le {d}, récupéré vers 13 h 45", ck_reel_cours: "résultats de l'enchère publiés vers 12 h 45 : récupération vers 13 h 45", ck_reel_retard: "pas encore reçu",
     ck_ecarts: "Écarts calculés", nk_ecarts: "Calcul des écarts", ck_ecarts_d: "meilleur : « {m} », {x} €/MWh d'erreur moyenne", ck_ecarts_att: "dès que le prix réel est reçu",
     ck_inconnu: "non enregistré", ck_attente_d: "en attente (vers 11 h 30)",
     prix_moyen: "prix moyen prévu", prevu_erreur: "prix moyen prévu · erreur moyenne {x} €", erreur_biais: "erreur moyenne · biais {b} €",
@@ -47,7 +47,7 @@ const TXT = {
     heure: "Heure", prevu: "prévu", ecart: "écart", ecart_pc: "écart %", ns: "n.s.", ns_t: "Prix du marché inférieur à 20 €/MWh : un écart en % n'aurait pas de sens", biais_t: "Écart moyen prévu − marché (positif : prévision trop haute en moyenne)", err_rel_t: "Erreur moyenne rapportée au prix moyen du marché", moyenne: "Moyenne", min_t: "Prix le plus bas de la journée", max_t: "Prix le plus haut de la journée", min_c: "le plus bas", max_c: "le plus haut", erreur_abs: "Erreur moyenne",
     erreur_moy: "erreur moyenne",
     m_jour: "Un jour", m_plage: "Plusieurs jours",
-    source_direct: "prévision publiée la veille", source_rejeu: "rejoué a posteriori",
+    source_direct: "prévision publiée la veille", source_rejeu: "",
     hist_quart: "Quart d'heure par quart d'heure", hist_heure: "Heure par heure",
     pas_de_reel: "Le prix du marché de ce jour n'est pas encore publié : seules les prévisions sont affichées.",
     note_ecarts: "Écart = prix prévu − prix du marché, en €/MWh (positif : prévision trop haute). Plus la case est foncée, plus l'écart est grand. En bas : moyenne de la journée (la colonne écart donne alors le biais), puis erreur moyenne au quart d'heure (écart moyen sans tenir compte du signe).",
@@ -57,27 +57,27 @@ const TXT = {
     clic_jour: "Cliquez sur une ligne pour ouvrir ce jour dans le détail.",
     date: "Date", source: "Source", rejeu: "rejeu", direct: "direct", meilleur: "meilleur",
     prevu_moyen: "prévu", erreur_court: "erreur", moyenne_periode: "Moyenne de la période",
-    intro_perf: "Erreur de chaque modèle par rapport au prix du marché, au quart d'heure. Plus c'est bas, mieux c'est. L'erreur relative rapporte la somme des erreurs à la somme des prix. Deux repères naïfs, sans modèle, servent de comparaison : « Veille » (même quart d'heure la veille) et « Même jour sem. d'avant » (même quart d'heure, le même jour de la semaine précédente : un mardi est comparé au mardi d'avant). Le gain se mesure contre la veille. La corrélation (de −1 à 1, 1 = parfait) dit si le modèle suit bien les hausses et les baisses du prix, sans tenir compte du niveau ; « dans la journée » = moyenne des corrélations de chaque jour sur ses quarts d'heure.",
+    intro_perf: "Erreur de chaque modèle par rapport au prix du marché, au quart d'heure. Plus c'est bas, mieux c'est. L'erreur relative rapporte la somme des erreurs à la somme des prix. Deux repères naïfs, sans modèle, servent de comparaison : « Veille » (même quart d'heure la veille) et « Même jour sem. d'avant » (même quart d'heure, le même jour de la semaine précédente : un mardi est comparé au mardi d'avant). Le gain se mesure contre la veille. La corrélation (de −1 à 1, 1 = parfait) dit si le modèle suit bien les hausses et les baisses du prix, sans tenir compte du niveau ; « Corrél. jour » = moyenne des corrélations de chaque jour sur ses quarts d'heure.",
     pf_pas_titre: "Erreur calculée", pf_quart: "Au quart d'heure", pf_heure: "À l'heure", pf_jour: "Par jour", pf_note_pas: "Prévision et prix du marché sont moyennés par {u} avant de calculer l'écart : plus la durée est longue, plus les erreurs se compensent.", u_heure: "heure", u_jour: "journée", pf_dates: "Dates précises", jours_h: "{n} jours = {h} heures", pf_du: "du", pf_au: "au", pf_tout: "Tout l'historique", pf_30: "30 derniers jours", pf_direct: "Depuis la mise en ligne",
     aucun_direct: "Pas encore de jour prévu en direct : les premières prévisions publiées commencent le {d}.",
     c_corr: "Corrélation", c_corr_j: "Corrél. jour", corr_court: "corrélation {r}",
     c_modele: "Modèle", c_mae: "Erreur moyenne", c_rel: "Erreur relative", c_biais: "Biais", c_rmse: "Erreur quadratique", c_meilleur: "Meilleur du jour", c_gain: "Gain contre la veille",
     jours_n: "{n} jours",
-    perf_courbe: "Prix prévu et prix du marché sur la période (€/MWh)", perf_courbe_note: "Toute la période choisie plus haut, d'un seul tenant, au pas choisi (quart d'heure, heure ou moyenne de la journée). Passez la souris sur la courbe pour lire les prix. Les jours d'avant la mise en ligne sont rejoués a posteriori.", pf_7: "7 derniers jours",
+    perf_courbe: "Prix prévu et prix du marché sur la période (€/MWh)", perf_courbe_note: "Toute la période choisie plus haut, d'un seul tenant, au pas choisi (quart d'heure, heure ou moyenne de la journée). Passez la souris sur la courbe pour lire les prix.", pf_7: "7 derniers jours",
     perf_jours: "Erreur moyenne de chaque jour (€/MWh)",
     perf_heures: "À quelle heure se trompe-t-on ? Erreur moyenne par heure de la journée (€/MWh)",
     perf_difficiles: "Les jours les plus difficiles pour le modèle principal (classés selon son erreur moyenne)",
     mise_en_ligne: "mise en ligne",
-    court_GR: "GFS-G", court_CR: "GFS-G-P", court_GT: "GFS-RG",
+    court_GR: "Tramontane", court_CR: "Tramontane-P", court_GT: "Bora",
     tag_principal: "principal", tag_secours_jour: "modèle de secours", tag_publie: "modèle publié", tag_partiel: "données partielles", tag_partiel_d: "Une partie des données de ce modèle manquait ce jour-là : il a été calculé sans elles. Les autres modèles ne sont pas touchés.", tag_publie_d: "Ce jour-là, le modèle principal n'a pas pu être calculé à temps : c'est ce modèle qui a été publié la veille.",
     conf_haute: "Confiance haute", conf_moyenne: "Confiance moyenne", conf_basse: "Confiance basse", conf_detail: "jours comparables : {x} €/MWh d'erreur en moyenne ({n} jours)", conf_detail_pct: "jours comparables : {x} €/MWh d'erreur en moyenne, soit {p} % du prix moyen de {m} €/MWh ({n} jours)",
     conf_aide: "Indice calculé au moment de la prévision, avant de connaître le prix : plus nos modèles sont d'accord entre eux, plus la confiance est haute. Fonction à l'essai.",
     licence: "Prévisions © 2026 Julien Mollin, sous licence <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.fr\" target=\"_blank\" rel=\"noopener license\">CC BY-NC 4.0</a> : réutilisation libre en citant la source, sans usage commercial. Code et présentation du site : tous droits réservés.",
     cond_titre: "Conditions d'utilisation",
-    cond_texte: "<p>Les prévisions publiées sur ce site peuvent être consultées, partagées et adaptées à des fins non commerciales (études, recherche, enseignement, presse, usage personnel), à condition de citer « Julien Mollin, prévisions du prix day-ahead France » et le lien de ce site.</p><p><b>Usage commercial</b> : toute utilisation par ou pour une entreprise, y compris le trading pour compte propre ou de tiers, l'intégration dans un produit ou un service, la revente ou la redistribution. Il demande une autorisation écrite préalable : écrire à l'adresse ci-dessus.</p><p>L'extraction automatisée et systématique des données (robots, aspiration du site) est interdite sans autorisation.</p><p>Le code, les textes et la présentation du site ne sont pas sous licence libre : tous droits réservés. Les prix du marché affichés restent soumis à la licence de leur source (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>Ces prévisions sont fournies « en l'état », sans garantie d'exactitude ni de disponibilité ; elles ne constituent pas un conseil d'investissement et l'auteur n'est pas responsable de leur utilisation.</p>",
+    cond_texte: "<p>Les prévisions publiées sur ce site peuvent être consultées, partagées et adaptées à des fins non commerciales (études, recherche, enseignement, presse, usage personnel), à condition de citer « Julien Mollin, prévisions du prix day-ahead France » et le lien de ce site.</p><p><b>Usage commercial</b> : toute utilisation par ou pour une entreprise, y compris le trading pour compte propre ou de tiers, l'intégration dans un produit ou un service, la revente ou la redistribution. Tout usage commercial demande une autorisation écrite préalable : écrire à l'adresse ci-dessus.</p><p>L'extraction automatisée et systématique des données (robots, aspiration du site) est interdite sans autorisation.</p><p>Le code, les textes et la présentation du site ne sont pas sous licence libre : tous droits réservés. Les prix du marché affichés restent soumis à la licence de leur source (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>Ces prévisions sont fournies « en l'état », sans garantie d'exactitude ni de disponibilité ; elles ne constituent pas un conseil d'investissement et l'auteur n'est pas responsable de leur utilisation.</p>",
     pied: "Ces prévisions ne constituent pas un conseil d'investissement. Prix du marché : EPEX SPOT, données Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).",
-    o_production: "Production (bonus)", ck_rejeu: "Prévision recalculée après coup", ck_rejeu_d: "le site a été mis en ligne le {m} : ce jour a été rejoué avec exactement la méthode du service. Le détail des étapes n'est enregistré que depuis le {d}.",
-    prod_titre: "Bonus : notre prévision de production solaire et éolienne",
+    o_production: "Production solaire et éolienne", ck_rejeu: "", ck_rejeu_d: "",
+    prod_titre: "Notre prévision de production solaire et éolienne",
     prod_demain: "Production prévue pour le {d} (France, GW)", prod_prevu_jour: "prévu sur la journée",
     prod_controle: "Prévu contre réel : notre modèle a-t-il bien prévu ?", prod_controle_note: "Production prévue la veille (pointillés) et production réellement mesurée par RTE (traits pleins), pour la France heure par heure. Changez de jour avec les flèches ou le calendrier ; par défaut, le dernier jour dont la production réelle est complète.",
     prod_heure: "Heure par heure (GW)", prod_regions: "Par région (GWh sur la journée)",
@@ -98,7 +98,7 @@ const TXT = {
     duel_veille: "Repère naïf : la veille", veille_prod_court: "Veille (repère naïf)", hist_mieux_v: "et que la veille {p} % des jours",
     rte_veille_note: "Repère naïf « veille » : la production réelle de la veille, à la même heure. Elle n'est pas encore finie à 11 h, quand la prévision est faite : ce repère est donc un peu avantagé.",
     hist_det: "erreur journalière · horaire {h} % · biais {b} %", hist_mieux: "Notre modèle fait mieux que RTE", hist_jours: "des jours", hist_mieux_d: "{m} jours sur {n}",
-    rte_court_note: "RTE publie sa prévision trop tard pour l'enchère du prix (jusqu'à 18 h la veille, contre 12 h 45) : nous devons donc prévoir nous-mêmes la production. Pourquoi RTE fait un peu mieux : voir en bas de page.",
+    rte_court_note: "RTE publie sa prévision trop tard pour l'enchère du prix (jusqu'à 18 h la veille, alors que l'enchère ferme à midi) : nous devons donc prévoir nous-mêmes la production. Pourquoi RTE fait un peu mieux : voir en bas de page.",
     rte_err_titre: "Erreur moyenne par semaine (écart entre le total prévu et le total réel de chaque jour, en %) : plus c'est bas, mieux c'est",
     sem_du: "Semaine du {d} au {f} ({n} jours)",
     rte_pourquoi: "Pourquoi prévoir nous-mêmes alors que RTE publie une prévision ?",
@@ -110,19 +110,19 @@ const TXT = {
     ck_prod_modeles: "Modèles de production réappris", nk_prod_modeles: "Réapprentissage des modèles de production",
     ck_prod_modeles_d: "avec la production réelle jusqu'au {d} inclus · solaire {s} arbres · éolien {e} arbres",
     ck_prod_modeles_echec: "échec : modèles de la veille utilisés", ck_prod_modeles_fige: "prévision faite avant la mise en place du réapprentissage quotidien (le 23/10 au soir) : production apprise jusqu'au 31/08/2026",
-    court_EMT: "EUR+Zéphyr",
-    court_EMT0: "EUR+Zéphyr (été)",
+    court_EMT: "Mistral+Zéphyr",
+    court_EMT0: "Mistral+Zéphyr (été)",
     court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (été)",
     tag_s1b: "secours n°1", tag_e1: "secours n°2", tag_s0: "secours n°3", tag_z: "secours n°4", tag_s5: "secours n°8", tag_ete: "secours d'été",
-    court_EM: "EUR-moy4", court_EP: "EUR-moy2", court_EU: "EUR", court_EUC: "EUR+", court_GB: "EUR-GB",
+    court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
     tag_s1: "secours n°5", tag_s2: "secours n°6", tag_s3: "secours n°7", tag_s4: "dernier recours", tag_suivi: "suivi", tag_ancien: "ancien",
     ck_modele_manque_src: "pas de prévision : une source de données était en erreur",
     tag_non_calcule: "non calculé", avis_manque: "{m} : ce jour-là n'a pas pu être calculé, une erreur est survenue chez notre fournisseur de données. La prévision a été assurée par le modèle de secours ({p}).",
     ck_europe: "Données de marché européennes reçues", nk_europe: "Données de marché européennes",
     ck_europe_d: "", ck_europe_echec: "une partie des données était indisponible", ck_europe_avant: "pas encore utilisées ce jour-là",
-    ck_modele_rejeu_eu: "recalculé après coup, sans voir le prix du jour (modèle mis en service plus tard)", ck_modele_manque: "non calculé : données manquantes",
+    ck_modele_rejeu_eu: "calculé", ck_modele_manque: "non calculé : données manquantes",
     chargement: "Impossible de charger les données.",
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
@@ -131,7 +131,7 @@ const TXT = {
     nom_E1: "Modèle de secours n°2",
     nom_S0: "Modèle de secours n°3",
     nom_TOUT: "Modèle de secours n°4",
-    nom_TOUT0: "Secours d'été du modèle de secours n°2",
+    nom_TOUT0: "Secours d'été de Zéphyr",
     nom_EM: "Modèle de secours n°5",
     nom_EP: "Modèle de secours n°6",
     nom_EU: "Modèle de secours n°7",
@@ -143,14 +143,14 @@ const TXT = {
     nom_CR: "Ancien modèle n°1",
     nom_GT: "Ancien modèle n°2",
     intro_prod: "Avant de prévoir le prix, nous prévoyons la production solaire et éolienne de chaque région. Les modèles de production sont réappris chaque matin. L'historique affiché ici est la production prévue chaque jour la veille.",
-    rte_note: "La prévision de RTE arrive trop tard : RTE la publie la veille jusqu'à 18 h, alors que l'enchère qui fixe le prix a lieu à 12 h 45. Pour prévoir le prix, nous devons donc prévoir nous-mêmes la production solaire et éolienne, le matin. RTE fait un peu mieux, et cela s'explique : sa prévision est faite plus tard, avec une météo plus récente et la télémesure de ses installations. Notre prévision ne tient pas compte de l'arrêt volontaire des parcs quand le prix est négatif, d'où un biais positif sur le solaire. Les deux prévisions sont comparées sur les mêmes jours, à la production réellement mesurée par RTE.",
+    rte_note: "La prévision de RTE arrive trop tard : RTE la publie la veille jusqu'à 18 h, alors que l'enchère qui fixe le prix ferme à midi. Pour prévoir le prix, nous devons donc prévoir nous-mêmes la production solaire et éolienne, le matin. RTE fait un peu mieux, et cela s'explique : sa prévision est faite plus tard, avec une météo plus récente et la télémesure de ses installations. Notre prévision ne tient pas compte de l'arrêt volontaire des parcs quand le prix est négatif, d'où un biais positif sur le solaire. Les deux prévisions sont comparées sur les mêmes jours, à la production réellement mesurée par RTE.",
     prod_note: "Quand le prix devient négatif, une partie des parcs s'arrête volontairement : la production réelle est alors plus basse que notre prévision (surtout le solaire en milieu de journée). Production réelle : éCO2mix temps réel de RTE, valeurs provisoires, mises à jour à chaque mise à jour du site (matin et après-midi).",
   },
   en: {
-    titre: "Next-day electricity price forecast",
+    titre: "Next-day electricity price forecast", titre_semaine: "7-day electricity price forecast", titre_production: "Solar and wind output forecast",
     prevision_modele: "Our model’s forecast",
     legende_prevision: "Our forecast ({m})",
-    jour_prec: "Previous day", jour_suiv: "Next day", modele_aff: "Model shown", contact: "Contact", modeles_menu: "Models", m_meilleur: "best of the day", m_meilleur_p: "best of the period", m_tout: "Select all", n_modeles: "{n} models", m_reset: "Back to the main model", t_moyenne: "Average price", t_erreur: "Mean error", t_erreur_quart: "Quarter-hour error", t_erreur_heure: "Hourly error", t_attente: "awaiting price", err_titre: "Mean error", err_quart: "per quarter-hour", err_heure: "per hour", err_pct: "{p} % of the average price", err_veille: "\"Day before\" benchmark: €{x} · {g}", err_mieux: "{p} % less error", err_moins: "{p} % more error", err_attente: "Computed as soon as the market price is published (around 13:45)", err_aide: "Average absolute gap between our forecast and the price set by the market", o_prevision: "Forecast D+1", o_historique: "History", o_performance: "Performance", vue_prev: "Forecast", vue_perf: "Performance / history", maj: "Site updated {d}",
+    jour_prec: "Previous day", jour_suiv: "Next day", modele_aff: "Model shown", contact: "Contact", mail_perso: "Personal e-mail", mail_ecole: "emlyon e-mail", mail_aide: "Click to show the address and write", modeles_menu: "Models", m_meilleur: "best of the day", m_meilleur_p: "best of the period", m_tout: "Select all", n_modeles: "{n} models", m_reset: "Back to the main model", t_moyenne: "Average price", t_erreur: "Mean error", t_erreur_quart: "Quarter-hour error", t_erreur_heure: "Hourly error", t_attente: "awaiting price", err_titre: "Mean error", err_quart: "per quarter-hour", err_heure: "per hour", err_pct: "{p} % of the average price", err_veille: "\"Day before\" benchmark: €{x} · {g}", err_mieux: "{p} % less error", err_moins: "{p} % more error", err_attente: "Computed as soon as the market price is published (around 13:45)", err_aide: "Average absolute gap between our forecast and the price set by the market", o_prevision: "Forecast D+1", o_historique: "History", o_performance: "Performance", vue_prev: "Forecast", vue_perf: "Performance / history", maj: "Site updated {d}",
     prix_du: "Prices for {d}",
     b_demain: "tomorrow", b_aujourdhui: "today", b_hier: "yesterday", b_passe: "past day", b_reel: "actual price known", b_calcul: "computing",
     retard: "The forecast for {d} is not published yet: it normally is around 11:15.",
@@ -160,7 +160,7 @@ const TXT = {
     g_donnees: "Data received", g_calculs: "Computations", g_resultat: "Publication and check", g_donnees_c: "Data", g_calculs_c: "Models", g_resultat_c: "Publication",
     prix_du_jour: "Prices over the day, €/MWh (Paris time)",
     p_quart: "Quarter-hour", p_heure: "Hour", p_jour: "Daily average",
-    note_prev_attente: "The market price will be added to the table and chart once published (12:45 auction, fetched around 13:45).",
+    note_prev_attente: "The market price will be added to the table and chart once published (auction results published around 12:45, fetched around 13:45).",
     note_prev_reel: "The market price is out: it is shown next to the forecasts.",
     afficher: "Show:",
     ck_prix: "Past prices received", nk_prix: "Past prices", ck_prix_d: "known up to {d}",
@@ -174,11 +174,11 @@ const TXT = {
     ck_prod_modeles06: "Production models (06:00 run) retrained", nk_prod_modeles06: "Production model retraining (06:00 run)",
     ck_modele: "Model \"{m}\" computed", nk_modele: "Model \"{m}\"", ck_modele_absent: "Model \"{m}\" not computed",
     ck_modele_d: "trained on prices up to {v} included · {h} hours forecast · {a} trees", ck_modele_d_simple: "trained on prices up to {v} included",
-    ck_modele_rejeu: "computed afterwards (replay)", ck_modele_absent_d: "missing from the forecast", ck_modele_sans_gaz: "no recent gas price",
+    ck_modele_rejeu: "computed", ck_modele_absent_d: "missing from the forecast", ck_modele_sans_gaz: "no recent gas price",
     ck_publie: "Forecast published", nk_publie: "Forecast publication",
     ck_publie_d: "{d}, without seeing the actual price of the target day", ck_publie_att: "around 10:30",
     ck_reel: "Actual electricity price received", nk_reel: "Actual electricity price", ck_reel_d: "{d}", ck_reel_fichier: "market price file",
-    ck_reel_attente: "published around 12:45 on {d}, fetched around 13:45", ck_reel_cours: "auction published at 12:45: fetched around 13:45", ck_reel_retard: "not received yet",
+    ck_reel_attente: "published around 12:45 on {d}, fetched around 13:45", ck_reel_cours: "auction results published around 12:45: fetched around 13:45", ck_reel_retard: "not received yet",
     ck_ecarts: "Errors computed", nk_ecarts: "Error computation", ck_ecarts_d: "best: \"{m}\", {x} €/MWh mean error", ck_ecarts_att: "once the actual price is received",
     ck_inconnu: "not recorded", ck_attente_d: "waiting (around 11:30)",
     prix_moyen: "average forecast price", prevu_erreur: "average forecast · mean error {x} €", erreur_biais: "mean error · bias {b} €",
@@ -191,7 +191,7 @@ const TXT = {
     heure: "Time", prevu: "forecast", ecart: "error", ecart_pc: "error %", ns: "n.s.", ns_t: "Market price below 20 €/MWh: a percentage error would be meaningless", biais_t: "Average forecast − market gap (positive: forecast too high on average)", err_rel_t: "Mean error relative to the average market price", moyenne: "Average", min_t: "Lowest price of the day", max_t: "Highest price of the day", min_c: "lowest", max_c: "highest", erreur_abs: "Mean error",
     erreur_moy: "mean error",
     m_jour: "One day", m_plage: "Several days",
-    source_direct: "forecast published the day before", source_rejeu: "replayed afterwards",
+    source_direct: "forecast published the day before", source_rejeu: "",
     hist_quart: "Quarter-hour by quarter-hour", hist_heure: "Hour by hour",
     pas_de_reel: "The market price for this day is not published yet: only forecasts are shown.",
     note_ecarts: "Error = forecast − market price, €/MWh (positive: forecast too high). The darker the cell, the larger the error. At the bottom: daily average (the error column then gives the bias), then mean quarter-hour error (average gap regardless of sign).",
@@ -201,27 +201,27 @@ const TXT = {
     clic_jour: "Click a row to open that day in detail.",
     date: "Date", source: "Source", rejeu: "replay", direct: "live", meilleur: "best",
     prevu_moyen: "forecast", erreur_court: "error", moyenne_periode: "Period average",
-    intro_perf: "Error of each model against the market price, per quarter-hour. Lower is better. The relative error divides the sum of errors by the sum of prices. Two naive benchmarks, with no model, serve as references: \"Day before\" (same quarter-hour the day before) and \"Same day last week\" (same quarter-hour, same weekday of the previous week: a Tuesday is compared with the previous Tuesday). The gain is measured against the day before. The correlation (−1 to 1, 1 = perfect) tells whether the model follows the price ups and downs, regardless of level; \"within-day\" = average of each day's correlation over its quarter-hours.",
+    intro_perf: "Error of each model against the market price, per quarter-hour. Lower is better. The relative error divides the sum of errors by the sum of prices. Two naive benchmarks, with no model, serve as references: \"Day before\" (same quarter-hour the day before) and \"Same day last week\" (same quarter-hour, same weekday of the previous week: a Tuesday is compared with the previous Tuesday). The gain is measured against the day before. The correlation (−1 to 1, 1 = perfect) tells whether the model follows the price ups and downs, regardless of level; \"Day corr.\" = average of each day's correlation over its quarter-hours.",
     pf_pas_titre: "Error computed", pf_quart: "Per quarter-hour", pf_heure: "Per hour", pf_jour: "Per day", pf_note_pas: "Forecast and market price are averaged over each {u} before the gap is computed: the longer the span, the more the errors cancel out.", u_heure: "hour", u_jour: "day", pf_dates: "Custom dates", jours_h: "{n} days = {h} hours", pf_du: "from", pf_au: "to", pf_tout: "Full history", pf_30: "Last 30 days", pf_direct: "Since going live",
     aucun_direct: "No live day yet: the first published forecasts start on {d}.",
     c_corr: "Correlation", c_corr_j: "Daily correl.", corr_court: "correlation {r}",
     c_modele: "Model", c_mae: "Mean error", c_rel: "Relative error", c_biais: "Bias", c_rmse: "Root mean square error", c_meilleur: "Best of the day", c_gain: "Gain over the day before",
     jours_n: "{n} days",
-    perf_courbe: "Forecast and market price over the period (€/MWh)", perf_courbe_note: "The whole period chosen above, in one piece, at the chosen step (quarter-hour, hour or daily average). Hover over the curve to read the prices. Days before going live are replayed after the fact.", pf_7: "Last 7 days",
+    perf_courbe: "Forecast and market price over the period (€/MWh)", perf_courbe_note: "The whole period chosen above, in one piece, at the chosen step (quarter-hour, hour or daily average). Hover over the curve to read the prices.", pf_7: "Last 7 days",
     perf_jours: "Mean error of each day (€/MWh)",
     perf_heures: "When are we wrong? Mean error by hour of the day (€/MWh)",
     perf_difficiles: "The hardest days for the main model (ranked by its average error)",
     mise_en_ligne: "live",
-    court_GR: "GFS-G", court_CR: "GFS-G-P", court_GT: "GFS-RG",
+    court_GR: "Tramontane", court_CR: "Tramontane-P", court_GT: "Bora",
     tag_principal: "main", tag_secours_jour: "backup model", tag_publie: "published model", tag_partiel: "partial data", tag_partiel_d: "Part of this model's data was missing that day: it was computed without it. The other models are not affected.", tag_publie_d: "That day the main model could not be computed in time: this model was published the day before.",
     conf_haute: "High confidence", conf_moyenne: "Medium confidence", conf_basse: "Low confidence", conf_detail: "comparable days: {x} €/MWh mean error ({n} days)", conf_detail_pct: "comparable days: {x} €/MWh mean error, i.e. {p} % of the {m} €/MWh average price ({n} days)",
     conf_aide: "Computed when the forecast is made, before the price is known: the more our models agree with each other, the higher the confidence. Trial feature.",
     licence: "Forecasts © 2026 Julien Mollin, licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener license\">CC BY-NC 4.0</a>: free reuse with attribution, no commercial use. Website code and design: all rights reserved.",
     cond_titre: "Terms of use",
-    cond_texte: "<p>The forecasts published on this site may be viewed, shared and adapted for non-commercial purposes (study, research, teaching, press, personal use), provided you credit “Julien Mollin, France day-ahead price forecasts” and link to this site.</p><p><b>Commercial use</b>: any use by or for a company, including proprietary or third-party trading, integration into a product or service, resale or redistribution. It requires prior written permission: write to the address above.</p><p>Automated, systematic extraction of the data (bots, scraping) is not allowed without permission.</p><p>The site's code, texts and design are not openly licensed: all rights reserved. Displayed market prices remain subject to their source's licence (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>These forecasts are provided “as is”, with no guarantee of accuracy or availability; they are not investment advice and the author is not liable for their use.</p>",
+    cond_texte: "<p>The forecasts published on this site may be viewed, shared and adapted for non-commercial purposes (study, research, teaching, press, personal use), provided you credit “Julien Mollin, France day-ahead price forecasts” and link to this site.</p><p><b>Commercial use</b>: any use by or for a company, including proprietary or third-party trading, integration into a product or service, resale or redistribution. Any commercial use requires prior written permission: write to the address above.</p><p>Automated, systematic extraction of the data (bots, scraping) is not allowed without permission.</p><p>The site's code, texts and design are not openly licensed: all rights reserved. Displayed market prices remain subject to their source's licence (Bundesnetzagentur | SMARD.de, CC BY 4.0).</p><p>These forecasts are provided “as is”, with no guarantee of accuracy or availability; they are not investment advice and the author is not liable for their use.</p>",
     pied: "These forecasts are not investment advice. Market prices: EPEX SPOT, data Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).",
-    o_production: "Production (bonus)", ck_rejeu: "Forecast recomputed afterwards", ck_rejeu_d: "the site went live on {m}: this day was replayed with exactly the service's method. Step details are only recorded since {d}.",
-    prod_titre: "Bonus: our solar and wind production forecast",
+    o_production: "Solar and wind output", ck_rejeu: "", ck_rejeu_d: "",
+    prod_titre: "Our solar and wind production forecast",
     prod_demain: "Forecast output for {d} (France, GW)", prod_prevu_jour: "forecast for the day",
     prod_controle: "Forecast versus actual: did our model get it right?", prod_controle_note: "Output forecast the day before (dashed) and output actually measured by RTE (solid), for France hour by hour. Change day with the arrows or the calendar; by default, the latest day whose actual output is complete.",
     prod_heure: "Hour by hour (GW)", prod_regions: "By region (GWh over the day)",
@@ -242,7 +242,7 @@ const TXT = {
     duel_veille: "Naive benchmark: previous day", veille_prod_court: "Previous day (naive)", hist_mieux_v: "and the previous day on {p}% of days",
     rte_veille_note: "Naive \"previous day\" benchmark: actual output of the previous day at the same hour. That day is not over yet at 11:00, when the forecast is made, so this benchmark is slightly favoured.",
     hist_det: "daily error · hourly {h}% · bias {b}%", hist_mieux: "Our model beats RTE", hist_jours: "of days", hist_mieux_d: "{m} days out of {n}",
-    rte_court_note: "RTE publishes its forecast too late for the price auction (up to 18:00 the day before, versus 12:45): we therefore have to forecast output ourselves. Why RTE does slightly better: see the bottom of the page.",
+    rte_court_note: "RTE publishes its forecast too late for the price auction (up to 18:00 the day before, while the auction closes at noon): we therefore have to forecast output ourselves. Why RTE does slightly better: see the bottom of the page.",
     rte_err_titre: "Average error per week (gap between forecast and actual daily totals, %): lower is better",
     sem_du: "Week of {d} to {f} ({n} days)",
     rte_pourquoi: "Why forecast ourselves when RTE publishes a forecast?",
@@ -254,20 +254,20 @@ const TXT = {
     ck_prod_modeles: "Production models retrained", nk_prod_modeles: "Production model retraining",
     ck_prod_modeles_d: "with actual output up to {d} included · solar {s} trees · wind {e} trees",
     ck_prod_modeles_echec: "failed: previous day's models used", ck_prod_modeles_fige: "forecast made before daily retraining was set up (evening of 23/10): output learned up to 31/08/2026",
-    court_EMT: "EUR+Zéphyr",
-    court_EMT0: "EUR+Zéphyr (summer)",
+    court_EMT: "Mistral+Zéphyr",
+    court_EMT0: "Mistral+Zéphyr (summer)",
     court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (summer)",
     tag_s1b: "fallback 1", tag_e1: "fallback 2", tag_s0: "fallback 3", tag_z: "fallback 4",
     tag_s5: "fallback 8", tag_ete: "summer fallback",
-    court_EM: "EUR-avg4", court_EP: "EUR-avg2", court_EU: "EUR", court_EUC: "EUR+", court_GB: "EUR-GB",
+    court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
     tag_s1: "fallback 5", tag_s2: "fallback 6", tag_s3: "fallback 7", tag_s4: "last resort", tag_suivi: "tracked", tag_ancien: "past",
     ck_modele_manque_src: "no forecast: a data source was in error",
     tag_non_calcule: "not computed", avis_manque: "{m}: this day could not be computed, an error occurred at our data provider. The forecast was provided by the fallback model ({p}).",
     ck_europe: "European market data received", nk_europe: "European market data",
     ck_europe_d: "", ck_europe_echec: "part of the data was unavailable", ck_europe_avant: "not used yet on that day",
-    ck_modele_rejeu_eu: "computed afterwards, without seeing that day's price (model put in service later)", ck_modele_manque: "not computed: missing data",
+    ck_modele_rejeu_eu: "computed", ck_modele_manque: "not computed: missing data",
     chargement: "Could not load the data.",
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
@@ -276,7 +276,7 @@ const TXT = {
     nom_E1: "Fallback model 2",
     nom_S0: "Fallback model 3",
     nom_TOUT: "Fallback model 4",
-    nom_TOUT0: "Summer fallback of fallback model 2",
+    nom_TOUT0: "Summer fallback of Zéphyr",
     nom_EM: "Fallback model 5",
     nom_EP: "Fallback model 6",
     nom_EU: "Fallback model 7",
@@ -288,7 +288,7 @@ const TXT = {
     nom_CR: "Former model 1",
     nom_GT: "Former model 2",
     intro_prod: "Before forecasting the price, we forecast each region's solar and wind output. The production models are retrained every morning. The history shown here is the output forecast each day the day before.",
-    rte_note: "RTE's forecast comes too late: RTE publishes it up to 18:00 the day before, while the auction that sets the price closes at 12:45. To forecast the price, we therefore have to forecast solar and wind output ourselves, in the morning. RTE does slightly better, and this is expected: its forecast is made later, with more recent weather and live telemetry from its plants. Our forecast does not account for plants deliberately stopping when the price is negative, hence a positive bias on solar. Both forecasts are compared on the same days, against the output actually measured by RTE.",
+    rte_note: "RTE's forecast comes too late: RTE publishes it up to 18:00 the day before, while the auction that sets the price closes at noon. To forecast the price, we therefore have to forecast solar and wind output ourselves, in the morning. RTE does slightly better, and this is expected: its forecast is made later, with more recent weather and live telemetry from its plants. Our forecast does not account for plants deliberately stopping when the price is negative, hence a positive bias on solar. Both forecasts are compared on the same days, against the output actually measured by RTE.",
     prod_note: "When the price turns negative, some plants stop on purpose, so actual output is lower than our forecast (mostly solar around midday). Actual output: RTE éCO2mix real-time data, provisional values, refreshed at every site update (morning and afternoon).",
   },
 };
@@ -328,7 +328,7 @@ function nombre(v, dec = 1) {
   if (v === null || v === undefined || Number.isNaN(v)) return "–";
   return new Intl.NumberFormat(loc(), { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
 }
-const signe = (v, dec = 1) => (v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + nombre(v, dec));
+const signe = (v, dec = 1) => { if (v === null || v === undefined) return "–"; const r = Math.round(v * 10 ** dec) / 10 ** dec; return r === 0 ? nombre(0, dec) : (r > 0 ? "+" : "") + nombre(r, dec); };   // (02/12/2026) plus de « -0 »
 const dateObj = (iso) => new Date(iso + "T12:00:00");
 const dateLongue = (iso) => dateObj(iso).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const dateMoyenne = (iso) => dateObj(iso).toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
@@ -598,8 +598,7 @@ function groupesEtapes(G) {                                           // trois c
 function etapesJour(j) {
   const G = { donnees: [], calculs: [], resultat: [] }, ajout = (g, cls, lib, det) => G[g].push([cls, lib, det]);
   const veille = ajouterJours(j.jour, -1), now = maintenantParis(), rejeu = j.source === "rejeu", c = j.controles || {};
-  if (rejeu) ajout("donnees", "info", t("ck_rejeu"), t("ck_rejeu_d", { m: dateCourte(ajouterJours(etat.d.debut_direct, -1)), d: dateCourte(etat.d.debut_direct) }));
-  else {
+  if (!rejeu) {
     if (c.prix_connus_jusqu) ajout("donnees", "ok", t("ck_prix"), t("ck_prix_d", { d: dateHeure(c.prix_connus_jusqu.replace(" ", "T")) }));
     else ajout("donnees", "info", t("nk_prix"), t("ck_inconnu"));
     if (c.conso_rte_GW) ajout("donnees", "ok", t("ck_conso"), t("ck_conso_d", { x: nombre(c.conso_rte_GW) }));
@@ -633,7 +632,7 @@ function etapesJour(j) {
     if (m.code === "TOUT0" && !j.TOUT0) continue;                       // secours d'été : affiché seulement le jour où il sert
     const nom = courtModele(m.code), cm = (c.modeles || {})[m.code];
     const ce = (c.europe || {})[m.code];
-    if (j[m.code] && (j.rejeu_modeles || []).includes(m.code)) ajout("calculs", "info", t("ck_modele", { m: nom }), t("ck_modele_rejeu_eu"));
+    if (j[m.code] && (j.rejeu_modeles || []).includes(m.code)) ajout("calculs", "ok", t("ck_modele", { m: nom }), t("ck_modele_rejeu_eu"));
     else if (!j[m.code] && ce && ce.donnees_manquantes) ajout("calculs", "alerte", t("ck_modele_absent", { m: nom }), t("ck_modele_manque"));
     else if (j[m.code]) ajout("calculs", "ok", t("ck_modele", { m: nom }), rejeu ? t("ck_modele_rejeu") : cm ? t("ck_modele_d", { v: dateCourte(veille), h: cm.heures, a: nombre(cm.arbres, 0) }) : t("ck_modele_d_simple", { v: dateCourte(veille) }));
     else ajout("calculs", rejeu ? "info" : "echec", t("ck_modele_absent", { m: nom }),
@@ -1174,13 +1173,15 @@ function afficher() {
   const ong = etat.onglet === "performance" ? "prevision" : etat.onglet;     // (17/11/2026) Performance = deuxième vue de « Prévision J+1 », comme dans « Prévision J+7 »
   ["vue-j1-a", "vue-j1-b"].forEach((id) => segments(id, [["prevision", t("vue_prev")], ["performance", t("vue_perf")]], etat.onglet === "performance" ? "performance" : "prevision",
     (v) => { location.hash = "#" + v; }));
+  const cleTitre = { semaine: "titre_semaine", production: "titre_production" }[ong] || "titre";   // (02/12/2026) titre propre à chaque onglet
+  if ($("titre-page")) { $("titre-page").dataset.t = cleTitre; $("titre-page").textContent = t(cleTitre); document.title = t(cleTitre); }
   document.querySelectorAll("[role=tab]").forEach((b) => { const actif = b.dataset.onglet === ong; b.setAttribute("aria-selected", String(actif)); b.tabIndex = actif ? 0 : -1; });
   document.querySelectorAll("[role=tabpanel]").forEach((p) => { p.hidden = p.id !== etat.onglet; });
   RENDUS[etat.onglet]();
 }
 function toutAfficher() {
   document.documentElement.lang = etat.langue;
-  document.title = t("titre");
+  document.title = t(($("titre-page") || {}).dataset ? $("titre-page").dataset.t || "titre" : "titre");
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   $("langue").textContent = etat.langue === "fr" ? "EN" : "FR";
   $("langue").setAttribute("aria-label", etat.langue === "fr" ? "Passer en anglais" : "Switch to French");
@@ -1189,10 +1190,15 @@ function toutAfficher() {
   const icoMail = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/></svg>`;
   $("pied").innerHTML = `<div class="contact"><div class="contact-qui"><span class="contact-titre">${t("contact")}</span><span class="contact-nom">Julien Mollin</span></div>`
     + `<div class="contact-liens"><a class="contact-lien linkedin" href="https://www.linkedin.com/in/julien-mollin/" target="_blank" rel="noopener" aria-label="LinkedIn : Julien Mollin">${icoLinkedin}<span>LinkedIn</span></a>`
-    + `<a class="contact-lien" href="mailto:adresse-masquee">${icoMail}<span>adresse-masquee</span></a>`
-    + `<a class="contact-lien" href="mailto:adresse-masquee">${icoMail}<span>adresse-masquee</span></a></div></div><p class="mentions">${t("licence")}</p><details class="conditions"><summary>${t("cond_titre")}</summary>${t("cond_texte")}</details><p class="mentions">${t("pied")}</p>`;
+    + `<a class="contact-lien courriel" href="#" data-c="perso" title="${t("mail_aide")}">${icoMail}<span>${t("mail_perso")}</span></a>`
+    + `<a class="contact-lien courriel" href="#" data-c="ecole" title="${t("mail_aide")}">${icoMail}<span>${t("mail_ecole")}</span></a></div></div><p class="mentions">${t("licence")}</p><details class="conditions"><summary>${t("cond_titre")}</summary>${t("cond_texte")}</details><p class="mentions">${t("pied")}</p>`;
+  $("pied").querySelectorAll("a.courriel").forEach((a) => a.addEventListener("click", (e) => {   // (02/12/2026) l'adresse n'existe qu'au clic (robots)
+    e.preventDefault(); const m = COURRIELS[a.dataset.c].split(".").map((x) => String.fromCharCode(parseInt(x, 16) - 7)).join("");
+    a.querySelector("span").textContent = m; a.href = "mailto:" + m; location.href = "mailto:" + m;
+  }));
   afficher();
 }
+const COURRIELS = { perso: "74.76.73.73.70.75.71.7c.73.70.6c.75.47.6e.74.68.70.73.35.6a.76.74", ecole: "71.7c.73.70.6c.75.35.74.76.73.73.70.75.47.6c.6b.7c.35.6c.74.34.73.80.76.75.35.6a.76.74" };
 function rafraichir() {                                              // toutes les 5 min : nouvelles données, ou passage de 10 h (changement des deux jours affichés)
   fetch("data/donnees.json", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))

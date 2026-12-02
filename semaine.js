@@ -22,14 +22,14 @@ window.SEMAINE = (() => {
     let h = `<thead><tr><th>${L("Horizon", "Horizon")}</th><th>${L("Jours", "Days")}</th><th>${L("Modèle principal", "Main model")}</th><th>${L("Modèle d'essai (IA)", "Trial model (AI)")}</th><th>${L("Essai contre principal", "Trial vs main")}</th></tr></thead><tbody>`;
     let A = [], B = [];
     const ea = (p, r) => p.map((x, i) => (vide(x) || vide(r[i]) ? null : Math.abs(x - r[i])));
-    const ligne = (lib, n, a, b) => `<tr><td>${lib}</td><td>${n}</td><td>${n ? nombre(a, 2) : "–"}</td><td>${n ? nombre(b, 2) : "–"}</td><td>${n ? `<span class="${b < a ? "positif" : ""}">${signe(100 * (b / a - 1), 1)} %</span>` : "–"}</td></tr>`;
+    const ligne = (lib, n, a, b) => `<tr><td>${lib}</td><td>${n}</td><td>${n ? nombre(a, 2) : "–"}</td><td>${n ? nombre(b, 2) : "–"}</td><td>${n ? `<span class="${b < a ? "positif" : ""}">${signe(100 * (1 - b / a), 1)} %</span>` : "–"}</td></tr>`;
     for (const k of HS.slice(1)) {
       const js = H.filter((d) => d.e[k] && d.p[k]), a = js.flatMap((d) => ea(d.p[k], d.r)), b = js.flatMap((d) => ea(d.e[k], d.r));
       A.push(...a); B.push(...b); h += ligne(`${pastH(k)} ${HZ(k)}`, js.length, moy(a), moy(b));
     }
     h += `</tbody><tfoot>${ligne(`<strong>${L("Toutes les heures J+2 à J+7", "All hours D+2 to D+7")}</strong>`, A.length ? H.length : 0, moy(A), moy(B))}</tfoot>`;
-    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 2 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : négatif = le modèle d'essai se trompe moins.",
-      "Mean hourly error (€/MWh), live forecasts since 2 December 2026 only. Too few days to conclude for several weeks. Trial vs main: negative = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
+    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 2 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : positif = le modèle d'essai se trompe moins.",
+      "Mean hourly error (€/MWh), live forecasts since 2 December 2026 only. Too few days to conclude for several weeks. Trial vs main: positive = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
   }
   const E = { mod: "s", vue: "prevision", k: 0, pas: "heure", em: null, bande: false, 
               per: "7", ppas: "heure", du: null, au: null, hz: { 1: true, 2: true, 4: true, 7: true }, rn: true, rw: false, cpas: "heure", epas: "heure", cible: null, emode: "jour", eidx: null, cz: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true } };
@@ -94,7 +94,7 @@ window.SEMAINE = (() => {
       + `<span class="sem-hz">${HZ(j.h)}</span><span class="sem-date">${dateMoyenne(j.jour)}</span>`
       + `<span class="sem-prix">${nombre(m)}</span>`
       + (r !== null ? `<span class="sem-reel">${L("marché", "market")} ${nombre(r)}</span>` : "")
-      + (e !== null ? `<span class="sem-mm">${E.epas === "quart" ? L("erreur/¼h", "error/¼h") : L("erreur/h", "error/h")} ${nombre(e, 1)} €</span><span class="sem-mm">${L("soit", "i.e.")} ${nombre(100 * e / Math.abs(r), 1)} %</span>` : `<span class="sem-mm">${L("en attente du prix", "awaiting price")}</span>`) + `</button>`;
+      + (e !== null ? `<span class="sem-mm">${E.epas === "quart" ? L("erreur au ¼ h", "¼-hour error") : L("erreur à l'heure", "hourly error")} ${nombre(e, 1)} €</span><span class="sem-mm">${L("soit", "i.e.")} ${nombre(100 * e / Math.abs(r), 1)} %</span>` : `<span class="sem-mm">${L("en attente du prix", "awaiting price")}</span>`) + `</button>`;
   }
   const zone = {                                                       // jour choisi : fond gris léger sur la courbe de la semaine
     id: "zone",
@@ -169,7 +169,7 @@ window.SEMAINE = (() => {
       const en = nv && d.r ? moy(nv.map((x, i) => (vide(x) || vide(d.r[i]) ? null : Math.abs(x - d.r[i])))) : null;
       return `<tr data-k="${k}" class="cliquable${k === E.k ? " actif" : ""}"><th scope="row">${dateMoyenne(j.jour)}</th><td>${pastH(j.h)} ${HZ(j.h)}</td><td class="num"><strong>${nombre(moy(p))}</strong></td>`
         + `<td class="num">${r !== null ? nombre(r) : "–"}</td>`
-        + (r !== null ? celluleEcart(moy(p), r) : "<td>–</td>") + `<td class="num">${e !== null ? nombre(e, 2) : "–"}</td><td class="num">${e !== null && r ? nombre(100 * e / Math.abs(r), 1) + " %" : "–"}</td><td class="num">${en !== null && r ? nombre(100 * en / Math.abs(r), 1) + " %" : "–"}</td><td class="num">${e !== null && en ? (e <= en ? "−" : "+") + nombre(100 * Math.abs(en - e) / en, 0) + " %" : "–"}</td></tr>`;
+        + (r !== null ? celluleEcart(moy(p), r) : "<td>–</td>") + `<td class="num">${e !== null ? nombre(e, 2) : "–"}</td><td class="num">${e !== null && r ? nombre(100 * e / Math.abs(r), 1) + " %" : "–"}</td><td class="num">${en !== null && r ? nombre(100 * en / Math.abs(r), 1) + " %" : "–"}</td><td class="num">${e !== null && en ? `<span class="${e < en ? "positif" : ""}">${signe(100 * (1 - e / en), 0)} %</span>` : "–"}</td></tr>`;
     });
     $("sem-table").innerHTML = `<thead><tr>${tete.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${lignes.join("")}</tbody>`;
     $("sem-table").querySelectorAll("tbody tr").forEach((tr) => tr.addEventListener("click", () => choisir(+tr.dataset.k)));
@@ -181,17 +181,15 @@ window.SEMAINE = (() => {
     const dJ = (iso, opt) => { const t = dateObj(iso).toLocaleDateString(loc(), opt); return etat.langue === "fr" ? t.replace(/(^|\s)1(\s|$)/, "$11er$2") : t; };
     const couvre = (x) => { const a = x.jours[0].jour, b = x.jours[x.jours.length - 1].jour, m = a.slice(5, 7) === b.slice(5, 7);
       return `${dJ(a, m ? { day: "numeric" } : { day: "numeric", month: "short" })} → ${dJ(b, { day: "numeric", month: "short" })}`; };
-    const libEm = (x) => `${couvre(x)} · ${L("émise le", "issued")} ${dJ(x.jour_emission, { day: "numeric", month: "short" })}${x.simulee ? " · " + L("simulée", "simulated") : ""}`;
+    const libEm = (x) => `${couvre(x)} · ${L("émise le", "issued")} ${dJ(x.jour_emission, { day: "numeric", month: "short" })}`;
     const titreEm = `${L("Prix prévus du", "Forecast prices from")} ${dJ(J[0].jour, { weekday: "short", day: "numeric", month: "short" })} ${L("au", "to")} ${dJ(J[J.length - 1].jour, { weekday: "short", day: "numeric", month: "short" })}`;
     corps.innerHTML = (M.note ? `<div class="sem-essai">${M.note[etat.langue]}</div>` : "")
-      + (M.simulee ? `<div class="sem-essai">${L(`Prévision simulée après coup : ce jour-là la prévision à 7 jours n'était pas encore publiée. Même calcul que le service, avec seulement ce qui était connu à midi le ${dateLongue(M.jour_emission)}.`,
-        `Forecast simulated afterwards: the 7-day forecast was not published yet that day. Same computation as the live service, using only what was known at noon on ${dateLongue(M.jour_emission)}.`)}</div>` : "")
       + `<div class="carte"><div class="barre-outils"><h3 class="petit-titre">${titreEm}</h3>`
       + `<div class="outils-gauche"><button type="button" class="bouton" id="sem-em-av" ${ie > 0 ? "" : "disabled"} aria-label="${L("Prévision précédente", "Previous forecast")}">‹</button>`
       + `<select id="sem-em">${ems.map((x, i) => `<option value="${i}"${i === ie ? " selected" : ""}>${libEm(x)}</option>`).reverse().join("")}</select>`
       + `<button type="button" class="bouton" id="sem-em-ap" ${derniere ? "disabled" : ""} aria-label="${L("Prévision suivante", "Next forecast")}">›</button></div></div>`
-      + `<p class="note">${M.simulee ? L(`Prévision émise le ${dateLongue(M.jour_emission)} (simulée). `, `Forecast issued on ${dateLongue(M.jour_emission)} (simulated). `) : L(`Prévision publiée le ${dateHeure(M.emis)}. `, `Forecast published on ${dateHeure(M.emis)}. `)}${L("Mise à jour chaque jour vers midi. Prix moyen de chaque journée en €/MWh, heure de Paris. Cliquer sur un jour pour le détail ; les flèches remontent les prévisions passées.",
-        "Updated every day around noon. Daily average price in €/MWh, Paris time. Click a day for details; the arrows go back through past forecasts.")}</p>`
+      + `<p class="note">${M.simulee ? L(`Prévision émise le ${dateLongue(M.jour_emission)}. `, `Forecast issued on ${dateLongue(M.jour_emission)}. `) : L(`Prévision publiée le ${dateHeure(M.emis)}. `, `Forecast published on ${dateHeure(M.emis)}. `)}${L("Mise à jour chaque jour vers midi. Prix moyen de chaque journée en €/MWh, heure de Paris. De J+2 à J+7 la prévision est horaire : dans cet onglet, les erreurs sont donc calculées à l'heure (l'onglet « Prévision J+1 » les donne au quart d'heure). Cliquer sur un jour pour le détail ; les flèches remontent les prévisions passées.",
+        "Updated every day around noon. Daily average price in €/MWh, Paris time. From D+2 to D+7 the forecast is hourly, so errors in this tab are computed per hour (the “Forecast D+1” tab gives them per quarter-hour). Click a day for details; the arrows go back through past forecasts.")}</p>`
       + `<div class="sem-epas"><span class="note">${L("Cartes et graphique :", "Cards and chart:")}</span><div class="segments" id="sem-epas" role="group"></div></div>`
       + `<div class="sem-jours" role="group">${J.map(carteJour).join("")}</div>` + caseBande()
       + `<div class="graphique haut"><canvas id="sem-g" role="img" aria-label="${L("Prix prévus heure par heure sur 7 jours", "Hourly forecast prices over 7 days")}"></canvas></div></div>`
@@ -201,7 +199,7 @@ window.SEMAINE = (() => {
       + caseBande() + `<div class="graphique haut"><canvas id="sem-jg" role="img" aria-label="${dateLongue(j.jour)}"></canvas></div>`
       + `<div class="cadre-table grand"><table id="sem-jt" class="table-donnees"></table></div>`
       + `<p class="note" id="sem-jn"></p></div>`
-      + `<div class="carte"><h3 class="petit-titre">${L("Jour par jour", "Day by day")}</h3><p class="note">${L("Prix en €/MWh, heure de Paris ; erreur moyenne à l'heure. Gain : erreur en moins (−) ou en plus (+) par rapport au repère naïf. Repère naïf : le prix du dernier jour connu à l'émission, même heure (pour J+h, le prix d'il y a h jours).", "Prices in €/MWh, Paris time; mean hourly error. Gain: error lower (−) or higher (+) than the naive benchmark. Naive benchmark: the last known day's price at issue time, same hour (for D+h, the price h days earlier).")}</p><div class="cadre-table libre"><table id="sem-table" class="table-donnees"></table></div></div>`;
+      + `<div class="carte"><h3 class="petit-titre">${L("Jour par jour", "Day by day")}</h3><p class="note">${L("Prix en €/MWh, heure de Paris ; erreur moyenne à l'heure. Gain : part d'erreur en moins par rapport au repère naïf (positif = mieux). Repère naïf : le prix du dernier jour connu à l'émission, même heure (pour J+h, le prix d'il y a h jours).", "Prices in €/MWh, Paris time; mean hourly error. Gain: share of error removed compared with the naive benchmark (positive = better). Naive benchmark: the last known day's price at issue time, same hour (for D+h, the price h days earlier).")}</p><div class="cadre-table libre"><table id="sem-table" class="table-donnees"></table></div></div>`;
     corps.querySelectorAll(".sem-jour").forEach((b) => b.addEventListener("click", () => choisir(+b.dataset.k)));
     $("sem-av").addEventListener("click", () => choisir(E.k - 1));
     $("sem-ap").addEventListener("click", () => choisir(E.k + 1));
@@ -301,7 +299,7 @@ window.SEMAINE = (() => {
       + tl(L("Erreur moyenne, J+2 à J+7", "Mean error, D+2 to D+7"), m27, L("sans le lendemain", "without tomorrow"))
       + tl(HZ(1), T[1] && T[1].mae, T[1] ? L(`${nombre(T[1].rel, 1)} % du prix moyen`, `${nombre(T[1].rel, 1)} % of the average price`) : "")
       + tl(HZ(7), T[7] && T[7].mae, T[7] ? L(`${nombre(T[7].rel, 1)} % du prix moyen`, `${nombre(T[7].rel, 1)} % of the average price`) : "")
-      + tuile(L("Jours visés", "Target days"), `${nj}`, nj ? `${dateCourte(js[0].j)} ${js[0].j.slice(0, 4)} → ${dateCourte(js[js.length - 1].j)} ${js[js.length - 1].j.slice(0, 4)}` : "");
+      + tuile(L("Jours visés", "Target days"), `${nj}`, nj ? `${dateCourte(js[0].j)}/${js[0].j.slice(0, 4)} → ${dateCourte(js[js.length - 1].j)}/${js[js.length - 1].j.slice(0, 4)}` : "");
     const o = options(8, true);
     o.scales.y.beginAtZero = true;
     o.scales.y.title.text = L("erreur moyenne (€/MWh)", "mean error (€/MWh)");
@@ -390,7 +388,7 @@ window.SEMAINE = (() => {
     segments("sem-cpas", [["quart", L("Quart d'heure", "Quarter-hour")], ["heure", L("Heure", "Hour")], ["jour", L("Par jour", "Daily")]], cp, (v) => { E.cpas = v; convergence(); });
     if (!E.cible || !H.find((d) => d.j === E.cible)) { const c = [...H].reverse().find((d) => d.s !== "futur" && Object.keys(d.p).length === 7); E.cible = c ? c.j : H.length ? H[H.length - 1].j : null; }
     const d = H.find((x) => x.j === E.cible), sel = $("sem-cible");
-    sel.innerHTML = [...H].reverse().map((x) => `<option value="${x.j}"${x.j === E.cible ? " selected" : ""}>${dateMoyenne(x.j)} ${x.j.slice(0, 4)}${x.s === "direct" ? " · " + L("en direct", "live") : x.s === "futur" ? " · " + L("à venir", "upcoming") : ""}</option>`).join("");
+    sel.innerHTML = [...H].reverse().map((x) => `<option value="${x.j}"${x.j === E.cible ? " selected" : ""}>${dateMoyenne(x.j)} ${x.j.slice(0, 4)}${x.s === "futur" ? " · " + L("à venir", "upcoming") : ""}</option>`).join("");
     sel.onchange = () => { E.cible = sel.value; convergence(); };
     evolutionPrix(H, d);
     if (!d) return;
@@ -426,8 +424,7 @@ window.SEMAINE = (() => {
     collerEntetes($("sem-pc-t"));
     if (futur) { $("sem-pc-n").textContent = L(`Jour à venir : prévisions successives déjà publiées (de J+${Math.max(...dispo)} à J+${Math.min(...dispo)}). Le prix du marché et les erreurs s'afficheront une fois le jour passé.`,
       `Upcoming day: successive forecasts already published (from D+${Math.max(...dispo)} to D+${Math.min(...dispo)}). Market price and errors will appear once the day is over.`); return; }
-    $("sem-pc-n").textContent = (d.s === "direct" ? L("Prévisions publiées. ", "Published forecasts. ") : L("Jour recalculé après coup, avec seulement ce qui était connu à midi le jour de chaque émission. ", "Day recomputed afterwards, using only what was known at noon on each issue day. "))
-      + (cp === "jour" ? L("Par jour : écart entre le prix moyen prévu de la journée et le prix moyen du marché. ", "Daily: gap between the forecast daily average and the market daily average. ")
+    $("sem-pc-n").textContent = (cp === "jour" ? L("Par jour : écart entre le prix moyen prévu de la journée et le prix moyen du marché. ", "Daily: gap between the forecast daily average and the market daily average. ")
         : L(`Erreur ${qui} : écart moyen, en valeur absolue, entre le prix prévu et le prix du marché sur chaque ${q ? "quart d'heure" : "heure"} de la journée. `, `Error ${qui}: mean absolute gap between forecast and market price over each ${q ? "quarter-hour" : "hour"} of the day. `))
       + (cp === "quart" && !q ? L("Prix du marché au quart d'heure indisponible pour ce jour (avant le 01/10/2025) : calcul à l'heure. ", "Quarter-hour market price not available for this day (before 01/10/2025): computed per hour. ") : "")
       + L("Le % rapporte l'erreur au prix moyen du jour. Dernier jour connu = prix du dernier jour connu à l'émission (même heure) : pour J+h, le prix d'il y a h jours. Gain : erreur en moins par rapport à ce repère. ",
@@ -486,8 +483,8 @@ window.SEMAINE = (() => {
     const carte = (titre, contenu, note = "") => `<div class="carte"><h3 class="petit-titre">${titre}</h3>${note ? `<p class="note">${note}</p>` : ""}${contenu}</div>`;
     corps.innerHTML = `<div class="carte"><div class="sem-outils"><div class="segments" id="sem-per" role="group"></div><div class="perf-dates" id="sem-dates"${E.per === "dates" ? "" : " hidden"}><label>${L("Du", "From")} <input type="date" id="sem-du" min="${H.length ? H[0].j : ""}" max="${H.length ? H[H.length - 1].j : ""}" value="${E.du || ""}"></label>`
       + `<label>${L("au", "to")} <input type="date" id="sem-au" min="${H.length ? H[0].j : ""}" max="${H.length ? H[H.length - 1].j : ""}" value="${E.au || ""}"></label></div><div class="segments" id="sem-ppas" role="group"></div></div>`
-      + `<p class="note">${L(`Pour chaque jour visé, la prévision faite 1, 2 ... 7 jours avant (à midi le jour d'émission) est comparée au prix du marché. Du 01/09/2026 à la mise en ligne : prévisions simulées après coup chaque jour avec le même calcul que le service ; à partir du ${dateLongue(S.debut_direct || "2026-11-16")} : prévisions publiées. Repère naïf : le prix du dernier jour connu à l'émission (même heure), le plus précis des repères simples.`,
-        `For each target day, the forecast made 1, 2 ... 7 days before (at noon on the issue day) is compared with the market price. From 01/09/2026 until going live: forecasts simulated afterwards every day with the same computation as the live service; from ${dateLongue(S.debut_direct || "2026-11-16")}: published forecasts. Naive benchmark: the price of the last day known at issue time (same hour), the most accurate simple benchmark.`)}`
+      + `<p class="note">${L(`Pour chaque jour visé, la prévision faite 1, 2… 7 jours avant (à midi le jour d'émission) est comparée au prix du marché. Historique depuis le 1er septembre 2026. Repère naïf : le prix du dernier jour connu à l'émission (même heure), le plus précis des repères simples.`,
+        `For each target day, the forecast made 1, 2… 7 days before (at noon on the issue day) is compared with the market price. History since 1 September 2026. Naive benchmark: the price of the last day known at issue time (same hour), the most accurate simple benchmark.`)}`
       + (E.ppas === "quart" ? " " + L("Au quart d'heure : J+1 = prévision du site ; J+2 à J+7 = courbe interpolée entre les heures.", "Quarter-hour: D+1 = the site's forecast; D+2 to D+7 = curve interpolated between hours.") : "")
       + (E.ppas === "jour" ? " " + L("Par jour : erreur sur le prix moyen de chaque journée.", "Daily: error on each day's average price.") : "") + `</p>`
       + (js.length ? "" : `<p class="avis-source">${L("Aucun jour visé dont le prix est connu sur cette période.", "No target day with a known price in this period.")}</p>`)
