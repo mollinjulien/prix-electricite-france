@@ -40,7 +40,7 @@ const TXT = {
     prix_moyen: "prix moyen prévu", prevu_erreur: "prix moyen prévu · erreur moyenne {x} €", erreur_biais: "erreur moyenne · biais {b} €",
     marche_moyen: "Prix moyen du marché", veille: "Prix moyen de la veille",
     moins_plus: "Heure la moins chère · la plus chère", selon: "selon « {m} »", selon_marche: "selon le marché",
-    fourchette: "Fourchette indicative (80 % des écarts passés)",
+    fourchette: "Fourchette à 80 % (8 cas sur 10)",
     marche: "Marché (prix réel)", marche_court: "Marché",
     hier: "Prix de la veille (même quart d'heure)", hier_court: "Veille",
     sem: "Prix du même jour de la semaine précédente (même quart d'heure)", sem_court: "Même jour sem. d'avant", sem_mini: "Sem. d'avant",
@@ -184,7 +184,7 @@ const TXT = {
     prix_moyen: "average forecast price", prevu_erreur: "average forecast · mean error {x} €", erreur_biais: "mean error · bias {b} €",
     marche_moyen: "Average market price", veille: "Previous day's average",
     moins_plus: "Cheapest · most expensive hour", selon: "according to \"{m}\"", selon_marche: "according to the market",
-    fourchette: "Indicative range (80% of past errors)",
+    fourchette: "80% range (8 cases in 10)",
     marche: "Market (actual price)", marche_court: "Market",
     hier: "Previous day's price (same quarter-hour)", hier_court: "Day before",
     sem: "Price on the same weekday of the previous week (same quarter-hour)", sem_court: "Same day last week", sem_mini: "Last week",
@@ -308,7 +308,7 @@ const MODELES = [                                                     // modèle
 ];
 const MODELES_ANCIENS = [];                                           // CR, GT, EUC, GB, EMT retirés le 14/11/2026 (plus calculés ni exportés)
 const TOUS = MODELES.concat(MODELES_ANCIENS);
-const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false,
+const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
                visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
@@ -534,7 +534,17 @@ function dsBande(bas, haut) {
           { label: t("fourchette"), data: haut, borderWidth: 0, pointRadius: 0, backgroundColor: css("--bande"), borderColor: css("--bande"), fill: "-1" }];
 }
 const aBande = (s) => Boolean(s.bas && s.haut);                              // la fourchette existe (jours publiés en direct), autour du modèle principal
-const avecBande = () => false;                                       // fourchette retirée du site (demande de Julien, 27/10/2026)
+const avecBande = (s) => etat.bandePrev && aBande(s);               // (05/12/2026, demande de Julien) fourchette réaffichée, case décochée par défaut (retirée du 27/10 au 05/12)
+const caseBandePrev = (p) => `<label class="choix-item"><input type="checkbox" id="${p}-bande"${etat.bandePrev ? " checked" : ""}><span class="pastille bande"></span><span>${t("fourchette")}</span></label>`;
+function optionsJour(s) {                                            // infobulle : la fourchette donne ses deux bornes sur une ligne
+  const o = options(13);
+  if (!avecBande(s)) return o;
+  const tt = o.plugins.tooltip, lib = t("fourchette"), sep = etat.langue === "fr" ? " : " : ": ";
+  tt.filter = (it) => !it.dataset.label.startsWith("_") && it.parsed.y !== null && it.parsed.y !== undefined;
+  tt.callbacks.label = (c) => (c.dataset.label === lib ? ` ${lib}${sep}${nombre(s.bas[c.dataIndex])} – ${nombre(s.haut[c.dataIndex])} ${t("unite")}`
+    : ` ${c.dataset.label}${sep}${nombre(c.parsed.y)} ${t("unite")}`);
+  return o;
+}
 function dsJour(s, j) {
   const ds = [];
   if (avecBande(s)) ds.push(...dsBande(s.bas, s.haut));
@@ -575,7 +585,7 @@ function lier(chart, tableId) {                                      // survol d
     r.addEventListener("mouseenter", () => {
       const i = +r.dataset.i;
       const els = chart.data.datasets.map((ds, k) => ({ datasetIndex: k, index: i }))
-        .filter((e) => { const ds = chart.data.datasets[e.datasetIndex]; return !ds.label.startsWith("_") && ds.label !== t("fourchette") && ds.data[i] !== null && ds.data[i] !== undefined; });
+        .filter((e) => { const ds = chart.data.datasets[e.datasetIndex]; return !ds.label.startsWith("_") && ds.data[i] !== null && ds.data[i] !== undefined; });
       chart.setActiveElements(els);
       chart.tooltip.setActiveElements(els, { x: chart.scales.x.getPixelForValue(i), y: chart.chartArea.top + 10 });
       chart.update("none");
@@ -836,7 +846,7 @@ function rendreBlocJour(cote, iso, j, now) {
   const avis = sans.length ? `<p class="avis-source">${t("avis_manque", { m: sans.map(courtModele).join(", "), p: courtModele(principalDe(j)) })}</p>` : "";
   el.innerHTML = tete("") + bloc
     + `<div class="tuiles">${tuilesJour(j, pas)}</div>`
-    + `<div class="carte"><div class="barre-outils"><div class="outils-gauche">${nav}${menuModeles(p, j, pas)}</div><div class="segments" id="${p}-pas" role="group"></div></div>`
+    + `<div class="carte"><div class="barre-outils"><div class="outils-gauche">${nav}${menuModeles(p, j, pas)}${aBande(s) ? caseBandePrev(p) : ""}</div><div class="segments" id="${p}-pas" role="group"></div></div>`
     + avis + `<ul class="legende-courbes">${legende}</ul>`
     + `<div class="duo"><div class="cadre-table"><table id="${p}-table" class="table-donnees"></table></div>`
     + `<div class="graphique"><canvas id="${p}-graphique" role="img" aria-label="${t("prix_du", { d: dateLongue(iso) })}"></canvas></div></div>`
@@ -853,8 +863,10 @@ function rendreBlocJour(cote, iso, j, now) {
     rendreBloc(cote, iso, j, maintenantParis());
   }));
   $(p + "-reset").addEventListener("click", () => { etat.selPrev = null; rendreBloc(cote, iso, j, maintenantParis()); });
+  const cb = $(p + "-bande");
+  if (cb) cb.addEventListener("change", () => { etat.bandePrev = cb.checked; rendreBloc(cote, iso, j, maintenantParis()); });
   tablePrix(p + "-table", s, j, pas);
-  lier(dessiner(p + "-graphique", { type: "line", data: { labels: s.labels, datasets: dsJour(s, j) }, options: options(13), plugins: [curseur] }), p + "-table");
+  lier(dessiner(p + "-graphique", { type: "line", data: { labels: s.labels, datasets: dsJour(s, j) }, options: optionsJour(s), plugins: [curseur] }), p + "-table");
 }
 function rendrePrevision() {
   const A = joursAccueil();
