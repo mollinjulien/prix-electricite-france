@@ -112,7 +112,7 @@ const TXT = {
     ck_prod_modeles_echec: "échec : modèles de la veille utilisés", ck_prod_modeles_fige: "prévision faite avant la mise en place du réapprentissage quotidien (le 23/10 au soir) : production apprise jusqu'au 31/08/2026",
     court_EMT: "Mistral+Zéphyr",
     court_EMT0: "Mistral+Zéphyr (été)",
-    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T",
+    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T", court_E2M: "E2M",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (été)",
     tag_s1b: "secours n°1", tag_e1: "secours n°2", tag_s0: "secours n°3", tag_z: "secours n°4", tag_s5: "secours n°8", tag_ete: "secours d'été",
@@ -127,7 +127,8 @@ const TXT = {
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
     nom_E2: "Modèle principal",
-    nom_E2T: "Modèle en observation",
+    nom_E2T: "Modèle en observation n°1",
+    nom_E2M: "Modèle en observation n°2",
     nom_S1: "Modèle de secours n°1",
     nom_E1: "Modèle de secours n°2",
     nom_S0: "Modèle de secours n°3",
@@ -257,7 +258,7 @@ const TXT = {
     ck_prod_modeles_echec: "failed: previous day's models used", ck_prod_modeles_fige: "forecast made before daily retraining was set up (evening of 23/10): output learned up to 31/08/2026",
     court_EMT: "Mistral+Zéphyr",
     court_EMT0: "Mistral+Zéphyr (summer)",
-    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T",
+    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T", court_E2M: "E2M",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (summer)",
     tag_s1b: "fallback 1", tag_e1: "fallback 2", tag_s0: "fallback 3", tag_z: "fallback 4",
@@ -273,7 +274,8 @@ const TXT = {
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
     nom_E2: "Main model",
-    nom_E2T: "Model under observation",
+    nom_E2T: "Model under observation #1",
+    nom_E2M: "Model under observation #2",
     nom_S1: "Fallback model 1",
     nom_E1: "Fallback model 2",
     nom_S0: "Fallback model 3",
@@ -308,11 +310,12 @@ const MODELES = [                                                     // modèle
   { code: "EU", couleur: "--s-eu", tirets: null, tag: "tag_s3" },
   { code: "GR", couleur: "--s-gr", tirets: null, tag: "tag_s4" },
   { code: "E2T", couleur: "--s-e2t", tirets: [2, 3], tag: "tag_obs" },     // (06/12/2026, décision de Julien) en observation : jamais principal ni secours, sans fourchette
+  { code: "E2M", couleur: "--s-e2m", tirets: [6, 3], tag: "tag_obs" },     // (06/12/2026, accord de Julien) en observation, comme E2T
 ];
 const MODELES_ANCIENS = [];                                           // CR, GT, EUC, GB, EMT retirés le 14/11/2026 (plus calculés ni exportés)
 const TOUS = MODELES.concat(MODELES_ANCIENS);
 const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
-               visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
+               visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
                etapesOuvertes: false, cleAccueil: null, graphiques: {} };
