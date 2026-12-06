@@ -62,7 +62,7 @@ const TXT = {
     aucun_direct: "Pas encore de jour prévu en direct : les premières prévisions publiées commencent le {d}.",
     c_corr: "Corrélation", c_corr_j: "Corrél. jour", corr_court: "corrélation {r}",
     c_modele: "Modèle", c_mae: "Erreur moyenne", c_rel: "Erreur relative", c_biais: "Biais", c_rmse: "Erreur quadratique", c_meilleur: "Meilleur du jour", c_gain: "Gain contre la veille",
-    jours_n: "{n} jours",
+    jours_n: "{n} jours", jour_1: "1 jour",
     perf_courbe: "Prix prévu et prix du marché sur la période (€/MWh)", perf_courbe_note: "Toute la période choisie plus haut, d'un seul tenant, au pas choisi (quart d'heure, heure ou moyenne de la journée). Passez la souris sur la courbe pour lire les prix.", pf_7: "7 derniers jours",
     perf_jours: "Erreur moyenne de chaque jour (€/MWh)",
     perf_heures: "À quelle heure se trompe-t-on ? Erreur moyenne par heure de la journée (€/MWh)",
@@ -112,12 +112,12 @@ const TXT = {
     ck_prod_modeles_echec: "échec : modèles de la veille utilisés", ck_prod_modeles_fige: "prévision faite avant la mise en place du réapprentissage quotidien (le 23/10 au soir) : production apprise jusqu'au 31/08/2026",
     court_EMT: "Mistral+Zéphyr",
     court_EMT0: "Mistral+Zéphyr (été)",
-    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0",
+    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (été)",
     tag_s1b: "secours n°1", tag_e1: "secours n°2", tag_s0: "secours n°3", tag_z: "secours n°4", tag_s5: "secours n°8", tag_ete: "secours d'été",
     court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
-    tag_s1: "secours n°5", tag_s2: "secours n°6", tag_s3: "secours n°7", tag_s4: "dernier recours", tag_suivi: "suivi", tag_ancien: "ancien",
+    tag_s1: "secours n°5", tag_s2: "secours n°6", tag_s3: "secours n°7", tag_s4: "dernier recours", tag_suivi: "suivi", tag_ancien: "ancien", tag_obs: "en observation",
     ck_modele_manque_src: "pas de prévision : une source de données était en erreur",
     tag_non_calcule: "non calculé", avis_manque: "{m} : ce jour-là n'a pas pu être calculé, une erreur est survenue chez notre fournisseur de données. La prévision a été assurée par le modèle de secours ({p}).",
     ck_europe: "Données de marché européennes reçues", nk_europe: "Données de marché européennes",
@@ -127,6 +127,7 @@ const TXT = {
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
     nom_E2: "Modèle principal",
+    nom_E2T: "Modèle en observation",
     nom_S1: "Modèle de secours n°1",
     nom_E1: "Modèle de secours n°2",
     nom_S0: "Modèle de secours n°3",
@@ -206,7 +207,7 @@ const TXT = {
     aucun_direct: "No live day yet: the first published forecasts start on {d}.",
     c_corr: "Correlation", c_corr_j: "Daily correl.", corr_court: "correlation {r}",
     c_modele: "Model", c_mae: "Mean error", c_rel: "Relative error", c_biais: "Bias", c_rmse: "Root mean square error", c_meilleur: "Best of the day", c_gain: "Gain over the day before",
-    jours_n: "{n} days",
+    jours_n: "{n} days", jour_1: "1 day",
     perf_courbe: "Forecast and market price over the period (€/MWh)", perf_courbe_note: "The whole period chosen above, in one piece, at the chosen step (quarter-hour, hour or daily average). Hover over the curve to read the prices.", pf_7: "Last 7 days",
     perf_jours: "Mean error of each day (€/MWh)",
     perf_heures: "When are we wrong? Mean error by hour of the day (€/MWh)",
@@ -256,13 +257,13 @@ const TXT = {
     ck_prod_modeles_echec: "failed: previous day's models used", ck_prod_modeles_fige: "forecast made before daily retraining was set up (evening of 23/10): output learned up to 31/08/2026",
     court_EMT: "Mistral+Zéphyr",
     court_EMT0: "Mistral+Zéphyr (summer)",
-    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0",
+    court_E2: "E2", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (summer)",
     tag_s1b: "fallback 1", tag_e1: "fallback 2", tag_s0: "fallback 3", tag_z: "fallback 4",
     tag_s5: "fallback 8", tag_ete: "summer fallback",
     court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
-    tag_s1: "fallback 5", tag_s2: "fallback 6", tag_s3: "fallback 7", tag_s4: "last resort", tag_suivi: "tracked", tag_ancien: "past",
+    tag_s1: "fallback 5", tag_s2: "fallback 6", tag_s3: "fallback 7", tag_s4: "last resort", tag_suivi: "tracked", tag_ancien: "past", tag_obs: "under observation",
     ck_modele_manque_src: "no forecast: a data source was in error",
     tag_non_calcule: "not computed", avis_manque: "{m}: this day could not be computed, an error occurred at our data provider. The forecast was provided by the fallback model ({p}).",
     ck_europe: "European market data received", nk_europe: "European market data",
@@ -272,6 +273,7 @@ const TXT = {
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
     nom_E2: "Main model",
+    nom_E2T: "Model under observation",
     nom_S1: "Fallback model 1",
     nom_E1: "Fallback model 2",
     nom_S0: "Fallback model 3",
@@ -305,11 +307,12 @@ const MODELES = [                                                     // modèle
   { code: "EP", couleur: "--s-ep", tirets: [6, 4], tag: "tag_s2" },
   { code: "EU", couleur: "--s-eu", tirets: null, tag: "tag_s3" },
   { code: "GR", couleur: "--s-gr", tirets: null, tag: "tag_s4" },
+  { code: "E2T", couleur: "--s-e2t", tirets: [2, 3], tag: "tag_obs" },     // (06/12/2026, décision de Julien) en observation : jamais principal ni secours, sans fourchette
 ];
 const MODELES_ANCIENS = [];                                           // CR, GT, EUC, GB, EMT retirés le 14/11/2026 (plus calculés ni exportés)
 const TOUS = MODELES.concat(MODELES_ANCIENS);
 const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
-               visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
+               visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
                etapesOuvertes: false, cleAccueil: null, graphiques: {} };
@@ -640,6 +643,7 @@ function etapesJour(j) {
   for (const m of MODELES) {
     if (j.manques && j.manques[m.code]) { ajout("calculs", "alerte", t("nk_modele", { m: courtModele(m.code) }), t("ck_modele_manque_src")); continue; }   // 06/11/2026 : source de données en erreur
     if (m.code === "TOUT0" && !j.TOUT0) continue;                       // secours d'été : affiché seulement le jour où il sert
+    if (m.tag === "tag_obs" && !j[m.code] && !(c.europe || {})[m.code]) continue;   // (06/12/2026) modèle en observation : pas listé les jours sans lui (avant sa mise en service)
     const nom = courtModele(m.code), cm = (c.modeles || {})[m.code];
     const ce = (c.europe || {})[m.code];
     if (j[m.code] && (j.rejeu_modeles || []).includes(m.code)) ajout("calculs", "ok", t("ck_modele", { m: nom }), t("ck_modele_rejeu_eu"));
@@ -969,7 +973,7 @@ function rendrePerformance() {
   let h = `<thead><tr><th>${t("c_modele")} · ${t("jours_h", { n: js.length, h: nombre(js.reduce((a, j) => a + j.heures.length, 0) / 4, 0) })}</th><th>${t("c_mae")}</th><th>${t("c_rel")}</th><th>${t("c_biais")}</th><th>${t("c_rmse")}</th><th>${t("c_corr")}</th><th>${t("c_corr_j")}</th><th>${t("c_meilleur")}</th><th>${t("c_gain")}</th></tr></thead><tbody>`;
   for (const [c, s] of st.concat(vusR.map((r) => [r, r === "hier" ? sh : stats(jp, r)]).filter(([, s]) => s))) {
     const m = TOUS.find((x) => x.code === c);
-    h += `<tr${c === best ? ' class="meilleur"' : ""}><td><span class="nom-modele" title="${nomModele(c)}">${pastille(c)}${courtModele(c)}${m ? etiquette(m) : ""}</span></td><td>${nombre(s.mae, 2)} ${t("unite")}</td><td>${nombre(s.rel, 2)} %</td><td>${signe(s.biais)}</td><td>${nombre(s.rmse)}</td><td>${nombre(correlations(jp, c).r, 2)}</td><td>${etat.pasPerf === "jour" ? "–" : nombre(correlations(jp, c).rj, 2)}</td>`
+    h += `<tr${c === best ? ' class="meilleur"' : ""}><td><span class="nom-modele" title="${nomModele(c)}">${pastille(c)}${courtModele(c)}${m ? etiquette(m) : ""}${m && m.tag === "tag_obs" ? ` <span class="petit">(${((n) => (n === 1 ? t("jour_1") : t("jours_n", { n })))(js.filter((j) => j[c] && j.reel).length)})</span>` : ""}</span></td><td>${nombre(s.mae, 2)} ${t("unite")}</td><td>${nombre(s.rel, 2)} %</td><td>${signe(s.biais)}</td><td>${nombre(s.rmse)}</td><td>${nombre(correlations(jp, c).r, 2)}</td><td>${etat.pasPerf === "jour" ? "–" : nombre(correlations(jp, c).rj, 2)}</td>`
       + `<td>${nj ? nombre((100 * victoires[c]) / nj, 0) + " %" : "–"}</td><td>${c === "hier" ? "–" : `<span class="${s.mae < sh.mae ? "positif" : ""}">${signe((100 * (sh.mae - s.mae)) / sh.mae, 0)} %</span>`}</td></tr>`;
   }
   resume.innerHTML = h + "</tbody>";
