@@ -62,7 +62,7 @@ const TXT = {
     aucun_direct: "Pas encore de jour prévu en direct : les premières prévisions publiées commencent le {d}.",
     c_corr: "Corrélation", c_corr_j: "Corrél. jour", corr_court: "corrélation {r}",
     c_modele: "Modèle", c_mae: "Erreur moyenne", c_rel: "Erreur relative", c_biais: "Biais", c_rmse: "Erreur quadratique", c_meilleur: "Meilleur du jour", c_gain: "Gain contre la veille",
-    jours_n: "{n} jours", jour_1: "1 jour",
+    jours_n: "{n} jours",
     perf_courbe: "Prix prévu et prix du marché sur la période (€/MWh)", perf_courbe_note: "Toute la période choisie plus haut, d'un seul tenant, au pas choisi (quart d'heure, heure ou moyenne de la journée). Passez la souris sur la courbe pour lire les prix.", pf_7: "7 derniers jours",
     perf_jours: "Erreur moyenne de chaque jour (€/MWh)",
     perf_heures: "À quelle heure se trompe-t-on ? Erreur moyenne par heure de la journée (€/MWh)",
@@ -207,7 +207,7 @@ const TXT = {
     aucun_direct: "No live day yet: the first published forecasts start on {d}.",
     c_corr: "Correlation", c_corr_j: "Daily correl.", corr_court: "correlation {r}",
     c_modele: "Model", c_mae: "Mean error", c_rel: "Relative error", c_biais: "Bias", c_rmse: "Root mean square error", c_meilleur: "Best of the day", c_gain: "Gain over the day before",
-    jours_n: "{n} days", jour_1: "1 day",
+    jours_n: "{n} days",
     perf_courbe: "Forecast and market price over the period (€/MWh)", perf_courbe_note: "The whole period chosen above, in one piece, at the chosen step (quarter-hour, hour or daily average). Hover over the curve to read the prices.", pf_7: "Last 7 days",
     perf_jours: "Mean error of each day (€/MWh)",
     perf_heures: "When are we wrong? Mean error by hour of the day (€/MWh)",
@@ -973,7 +973,7 @@ function rendrePerformance() {
   let h = `<thead><tr><th>${t("c_modele")} · ${t("jours_h", { n: js.length, h: nombre(js.reduce((a, j) => a + j.heures.length, 0) / 4, 0) })}</th><th>${t("c_mae")}</th><th>${t("c_rel")}</th><th>${t("c_biais")}</th><th>${t("c_rmse")}</th><th>${t("c_corr")}</th><th>${t("c_corr_j")}</th><th>${t("c_meilleur")}</th><th>${t("c_gain")}</th></tr></thead><tbody>`;
   for (const [c, s] of st.concat(vusR.map((r) => [r, r === "hier" ? sh : stats(jp, r)]).filter(([, s]) => s))) {
     const m = TOUS.find((x) => x.code === c);
-    h += `<tr${c === best ? ' class="meilleur"' : ""}><td><span class="nom-modele" title="${nomModele(c)}">${pastille(c)}${courtModele(c)}${m ? etiquette(m) : ""}${m && m.tag === "tag_obs" ? ` <span class="petit">(${((n) => (n === 1 ? t("jour_1") : t("jours_n", { n })))(js.filter((j) => j[c] && j.reel).length)})</span>` : ""}</span></td><td>${nombre(s.mae, 2)} ${t("unite")}</td><td>${nombre(s.rel, 2)} %</td><td>${signe(s.biais)}</td><td>${nombre(s.rmse)}</td><td>${nombre(correlations(jp, c).r, 2)}</td><td>${etat.pasPerf === "jour" ? "–" : nombre(correlations(jp, c).rj, 2)}</td>`
+    h += `<tr${c === best ? ' class="meilleur"' : ""}><td><span class="nom-modele" title="${nomModele(c)}">${pastille(c)}${courtModele(c)}${m ? etiquette(m) : ""}</span></td><td>${nombre(s.mae, 2)} ${t("unite")}</td><td>${nombre(s.rel, 2)} %</td><td>${signe(s.biais)}</td><td>${nombre(s.rmse)}</td><td>${nombre(correlations(jp, c).r, 2)}</td><td>${etat.pasPerf === "jour" ? "–" : nombre(correlations(jp, c).rj, 2)}</td>`
       + `<td>${nj ? nombre((100 * victoires[c]) / nj, 0) + " %" : "–"}</td><td>${c === "hier" ? "–" : `<span class="${s.mae < sh.mae ? "positif" : ""}">${signe((100 * (sh.mae - s.mae)) / sh.mae, 0)} %</span>`}</td></tr>`;
   }
   resume.innerHTML = h + "</tbody>";
