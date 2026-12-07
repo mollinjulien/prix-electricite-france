@@ -165,6 +165,11 @@ function demarrer() {
     e.currentTarget.textContent = m; e.currentTarget.href = "mailto:" + m; location.href = "mailto:" + m;
   });
   document.querySelectorAll(".bascule button").forEach((b) => b.addEventListener("click", () => { etat.vue = b.dataset.v; cartePrix(); }));
+  // 07/12/2026 (Julien) : un clic n'importe où sur la carte du prix (hors boutons et liens) ouvre la prévision affichée : J+1 par défaut, J+7 si « 7 jours » est choisi
+  $("carte-prix").addEventListener("click", (e) => {
+    if (e.target.closest("button, a")) return;
+    location.href = etat.vue === "j7" ? "prix.html#semaine" : "prix.html#prevision";
+  });
   afficher();
   const charger = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   charger("data/donnees.json").then((d) => { etat.d = d; if (etat.vue === "j1") cartePrix(); carteProd(); });
