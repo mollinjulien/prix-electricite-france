@@ -541,6 +541,23 @@ function dsBande(bas, haut) {
 }
 const aBande = (s) => Boolean(s.bas && s.haut);                              // la fourchette existe (jours publiés en direct), autour du modèle principal
 const avecBande = (s) => etat.bandePrev && aBande(s);               // (05/12/2026, demande de Julien) fourchette réaffichée, case décochée par défaut (retirée du 27/10 au 05/12)
+function couverture(js) {                                             // (07/12/2026, Julien) part des quarts d'heure dont le prix du marché est tombé dans la fourchette
+  let n = 0, k = 0;
+  for (const j of js) {
+    if (!j.bas || !j.haut || !j.reel) continue;
+    j.reel.forEach((r, i) => { const b = j.bas[i], h = j.haut[i]; if (r == null || b == null || h == null) return; n++; if (r >= b && r <= h) k++; });
+  }
+  return n ? { p: (100 * k) / n, k, n } : null;
+}
+function noteBande(j) {                                               // affichée seulement quand la case « Fourchette » est cochée
+  const fr = etat.langue === "fr", c1 = couverture([j]);
+  const c30 = couverture(jours().filter((x) => x.bas && x.haut && x.reel && x.jour <= j.jour).slice(-30));
+  const pc = (c) => `<strong>${nombre(c.p, 0)} %</strong>`;
+  const jour = c1 ? (fr ? `${pc(c1)} des quarts d'heure ce jour-là (${c1.k} sur ${c1.n})` : `${pc(c1)} of quarter-hours that day (${c1.k} of ${c1.n})`)
+                  : (fr ? "prix du marché pas encore connu pour ce jour" : "market price not yet known for this day");
+  const mois = c30 ? (fr ? ` · ${pc(c30)} sur les 30 derniers jours` : ` · ${pc(c30)} over the last 30 days`) : "";
+  return `<p class="note-bande"><span class="pastille bande"></span>${fr ? "Dans la fourchette" : "Inside the range"} : ${jour}${mois} <span class="note-bande-cible">(${fr ? "objectif : 80 %" : "target: 80%"})</span></p>`;
+}
 const caseBandePrev = (p) => `<label class="choix-item"><input type="checkbox" id="${p}-bande"${etat.bandePrev ? " checked" : ""}><span class="pastille bande"></span><span>${t("fourchette")}</span></label>`;
 function optionsJour(s) {                                            // infobulle : la fourchette donne ses deux bornes sur une ligne
   const o = options(13);
@@ -854,7 +871,7 @@ function rendreBlocJour(cote, iso, j, now) {
   el.innerHTML = tete("") + bloc
     + `<div class="tuiles">${tuilesJour(j, pas)}</div>`
     + `<div class="carte"><div class="barre-outils"><div class="outils-gauche">${nav}${menuModeles(p, j, pas)}${aBande(s) ? caseBandePrev(p) : ""}</div><div class="segments" id="${p}-pas" role="group"></div></div>`
-    + avis + `<ul class="legende-courbes">${legende}</ul>`
+    + (avecBande(s) ? noteBande(j) : "") + avis + `<ul class="legende-courbes">${legende}</ul>`
     + `<div class="duo"><div class="cadre-table"><table id="${p}-table" class="table-donnees"></table></div>`
     + `<div class="graphique"><canvas id="${p}-graphique" role="img" aria-label="${t("prix_du", { d: dateLongue(iso) })}"></canvas></div></div>`
     + `<p class="note">${t("prix_du_jour")} · ${t(j.reel ? "note_prev_reel" : "note_prev_attente")} <span class="leg-mm"><i class="mn"></i>${t("min_c")} <i class="mx"></i>${t("max_c")}</span></p></div>`;

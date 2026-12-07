@@ -26,8 +26,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Julien Mollin">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M18 2 6 18h8l-2 12 12-16h-8z' fill='%232a78d6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="accueil.css?v=1">
-  <script src="accueil.js?v=1" defer></script>
+  <link rel="stylesheet" href="accueil.css?v=2">
+  <script src="accueil.js?v=2" defer></script>
 </head>
 <body class="accueil">
   <div class="haut-fond">
@@ -65,32 +65,21 @@
 
   <main id="contenu">
     <section class="cartes" aria-label="Sections">
-      <a class="carte-lien c-j1" href="prix.html#prevision" id="carte-j1">
+      <div class="carte-lien c-prix" id="carte-prix">
         <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 3 5-7"/></svg></span>
-          <div><span class="carte-filet"><span class="texte-fr">Prévision J+1</span><span class="texte-en">Forecast D+1</span></span>
-          <h2><span class="texte-fr">Le prix de demain</span><span class="texte-en">Tomorrow’s price</span></h2></div></div>
-        <figure class="courbe" id="courbe-j1" aria-hidden="true"></figure>
-        <dl class="chiffres" id="chiffres-j1"></dl>
-        <span class="carte-cta"><span class="texte-fr">Voir la prévision</span><span class="texte-en">See the forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="carte-lien c-j7" href="prix.html#semaine" id="carte-j7">
-        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 7v12h16V7M8 4v5m8-5v5M8 13h2m3 0h3m-8 3h2"/></svg></span>
-          <div><span class="carte-filet"><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span></span>
-          <h2><span class="texte-fr">La semaine à venir</span><span class="texte-en">The week ahead</span></h2></div></div>
-        <figure class="courbe" id="courbe-j7" aria-hidden="true"></figure>
-        <dl class="chiffres" id="chiffres-j7"></dl>
-        <span class="carte-cta"><span class="texte-fr">Voir les 7 jours</span><span class="texte-en">See the 7 days</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="carte-lien c-perf" href="prix.html#performance" id="carte-perf">
-        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></span>
-          <div><span class="carte-filet"><span class="texte-fr">Performance</span><span class="texte-en">Performance</span></span>
-          <h2><span class="texte-fr">Jugée chaque jour</span><span class="texte-en">Scored every day</span></h2></div></div>
-        <figure class="courbe" id="courbe-perf" aria-hidden="true"></figure>
-        <dl class="chiffres" id="chiffres-perf"></dl>
-        <span class="carte-cta"><span class="texte-fr">Voir les résultats</span><span class="texte-en">See the results</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-      </a>
+          <div><span class="carte-filet"><span class="texte-fr">Prévision J+1 · J+7</span><span class="texte-en">Forecast D+1 · D+7</span></span>
+          <h2><span class="texte-fr">Le prix de l’électricité</span><span class="texte-en">The electricity price</span></h2></div></div>
+        <div class="bascule" role="group" aria-label="Horizon">
+          <button type="button" data-v="j1" aria-pressed="true"><span class="texte-fr">Demain</span><span class="texte-en">Tomorrow</span></button>
+          <button type="button" data-v="j7" aria-pressed="false"><span class="texte-fr">7 jours</span><span class="texte-en">7 days</span></button>
+        </div>
+        <figure class="courbe" id="courbe-prix" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-prix"></dl>
+        <div class="ctas">
+          <a class="carte-cta" href="prix.html#prevision"><span class="texte-fr">Prévision J+1</span><span class="texte-en">Forecast D+1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="carte-cta secondaire" href="prix.html#semaine"><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
 
       <a class="carte-lien c-prod" href="prix.html#production" id="carte-prod">
         <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></span>

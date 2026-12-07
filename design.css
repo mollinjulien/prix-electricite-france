@@ -413,3 +413,8 @@ details.plus > summary { min-height: 34px; padding-top: 7px; color: var(--action
   .tuile.mm > .libelle { grid-column: 1 / -1; }
   .tuile.mm .mm-bloc + .mm-bloc { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 18px; border-left: 1px solid var(--border); }
 }
+/* 07/12/2026 (Julien) : part des prix tombés dans la fourchette, sous la barre d'outils quand la case est cochée */
+.note-bande { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--wash); color: var(--ink-2); font-size: 13px; }
+.note-bande strong { color: var(--ink); }
+.note-bande .pastille.bande { margin-right: 2px; }
+.note-bande-cible { color: var(--muted); }

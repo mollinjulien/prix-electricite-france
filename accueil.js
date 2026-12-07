@@ -1,7 +1,7 @@
 /* Page d'entrée du site du prix (07/12/2026) : quatre cartes (J+1, J+7, performance, production) avec une petite courbe lue dans les données du site. */
 "use strict";
 const $ = (id) => document.getElementById(id);
-const etat = { langue: "fr", d: undefined, s: undefined };     // undefined = en chargement, null = indisponible
+const etat = { langue: "fr", d: undefined, s: undefined, vue: "j1" };     // undefined = en chargement, null = indisponible
 const FR = () => etat.langue === "fr";
 const t = (fr, en) => (FR() ? fr : en);
 function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -83,7 +83,7 @@ const MSG_CHARGE = () => t("Chargement…", "Loading…"), MSG_ABSENT = () => t(
 
 /* ------------------------------------------------------------ carte J+1 */
 function carteJ1() {
-  const fig = $("courbe-j1"), ch = $("chiffres-j1"), d = etat.d;
+  const fig = $("courbe-prix"), ch = $("chiffres-prix"), d = etat.d;
   if (d === undefined) return vide(fig, ch, MSG_CHARGE());
   const j = d && d.jours && [...d.jours].reverse().find((x) => x.principal && x[x.principal]);
   if (!j) return vide(fig, ch, MSG_ABSENT());
@@ -98,13 +98,11 @@ function carteJ1() {
   ch.innerHTML = chiffre("var(--orange)", t("Prix moyen prévu", "Forecast average"), nombre(m, 1), "€/MWh", reel ? `${t("marché", "market")} : ${nombre(moyenne(reel), 1)} €` : "")
     + (err != null ? chiffre("var(--reel)", t("Erreur moyenne", "Mean error"), nombre(err, 1), "€/MWh", t("au quart d'heure", "per quarter-hour"))
       : chiffre("var(--reel)", t("Heure la plus chère", "Priciest time"), heureQ(P.k), "", `${nombre(P.m)} €/MWh`));
-  $("carte-j1").setAttribute("aria-label", t(`Prévision J+1 du ${jourLong(j.jour)} : ${nombre(m, 1)} €/MWh en moyenne. Voir la prévision.`,
-    `Forecast for ${jourLong(j.jour)}: €${nombre(m, 1)}/MWh on average. See the forecast.`));
 }
 
 /* ------------------------------------------------------------ carte J+7 */
 function carteJ7() {
-  const fig = $("courbe-j7"), ch = $("chiffres-j7"), s = etat.s;
+  const fig = $("courbe-prix"), ch = $("chiffres-prix"), s = etat.s;
   if (s === undefined) return vide(fig, ch, MSG_CHARGE());
   const J = s && s.jours && s.jours.filter((x) => x.prix && x.prix.length);
   if (!J || !J.length) return vide(fig, ch, MSG_ABSENT());
@@ -118,29 +116,12 @@ function carteJ7() {
   const nomJ = (iso) => new Intl.DateTimeFormat(loc(), { weekday: "long", day: "numeric", timeZone: "UTC" }).format(dateDe(iso));
   ch.innerHTML = chiffre("var(--orange)", t("Jour le plus cher", "Priciest day"), nombre(cher.m), "€/MWh", nomJ(cher.j))
     + chiffre("var(--reel)", t("Jour le moins cher", "Cheapest day"), nombre(bon.m), "€/MWh", nomJ(bon.j));
-  $("carte-j7").setAttribute("aria-label", t(`Prévision des 7 prochains jours : jour le plus cher ${nomJ(cher.j)}. Voir les 7 jours.`, `7-day forecast: priciest day ${nomJ(cher.j)}. See the 7 days.`));
 }
 
-/* ------------------------------------------------------------ carte performance (30 derniers jours jugés) */
-function cartePerf() {
-  const fig = $("courbe-perf"), ch = $("chiffres-perf"), d = etat.d;
-  if (d === undefined) return vide(fig, ch, MSG_CHARGE());
-  const tous = (d && d.jours || []).filter((x) => x.principal && x.erreurs && x.erreurs[x.principal] && x.erreurs.hier);
-  const direct = tous.filter((x) => x.source === "direct"), J = (direct.length >= 10 ? direct : tous).slice(-30);
-  if (!J.length) return vide(fig, ch, MSG_ABSENT());
-  const v = J.map((x) => x.erreurs[x.principal].mae), hv = J.map((x) => x.erreurs.hier.mae), max = Math.max(...v) * 1.1, n = v.length, l = W / n;
-  let barres = "";
-  v.forEach((x, i) => {
-    const h = (x / max) * (HB - 8), y = HB - h;
-    barres += `<rect class="barre${i === n - 1 ? " forte" : ""} monte" style="animation-delay:${(i * 0.018).toFixed(3)}s" x="${(i * l + l * 0.18).toFixed(1)}" y="${y.toFixed(1)}" width="${(l * 0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"/>`;
-  });
-  const axe = `<line class="grille" x1="0" x2="${W}" y1="${HB}" y2="${HB}"/><text class="axe" x="2" y="${H - 4}">${jourMois(J[0].jour)}</text><text class="axe" x="${W - 2}" y="${H - 4}" text-anchor="end">${jourMois(J[n - 1].jour)}</text>`;
-  fig.innerHTML = titre(t(`Erreur de chaque jour · ${n} derniers jours`, `Daily error · last ${n} days`), "") + svg(axe + barres)
-    + legende([["var(--barre)", t("erreur moyenne du jour (€/MWh)", "mean error of the day (€/MWh)")]]);
-  const m = moyenne(v), gain = 1 - somme(v) / somme(hv);
-  ch.innerHTML = chiffre("var(--orange)", t(`Erreur moyenne · ${n} j`, `Mean error · ${n} d`), nombre(m, 1), "€/MWh", t("au quart d'heure", "per quarter-hour"))
-    + chiffre("#2a9d63", t("Contre le repère naïf", "Against the naive benchmark"), `<span class="bon">${gain >= 0 ? "−" : "+"}${nombre(Math.abs(gain) * 100)} %</span>`, "", t("d'erreur par rapport au prix de la veille", "error compared with the day-before price"));
-  $("carte-perf").setAttribute("aria-label", t(`Performance : erreur moyenne de ${nombre(m, 1)} €/MWh sur ${n} jours. Voir les résultats.`, `Performance: mean error €${nombre(m, 1)}/MWh over ${n} days. See the results.`));
+/* ------------------------------------------------------------ carte du prix : bascule demain / 7 jours (07/12/2026, Julien : « uniquement 2 vignettes ») */
+function cartePrix() {
+  document.querySelectorAll(".bascule button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === etat.vue)));
+  if (etat.vue === "j7") carteJ7(); else carteJ1();
 }
 
 /* ------------------------------------------------------------ carte production */
@@ -169,7 +150,7 @@ function afficher() {
   $("theme").setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
   $("theme").setAttribute("title", t("Mode nuit", "Dark mode"));
   document.title = t("Prix de l’électricité en France · prévision à J+1 et J+7", "French electricity price · day-ahead and 7-day forecast");
-  carteJ1(); carteJ7(); cartePerf(); carteProd();
+  cartePrix(); carteProd();
 }
 const COURRIEL = "74.76.73.73.70.75.71.7c.73.70.6c.75.47.6e.74.68.70.73.35.6a.76.74";     // même codage que prix.html : l'adresse n'existe qu'au clic
 function demarrer() {
@@ -183,9 +164,10 @@ function demarrer() {
     e.preventDefault(); const m = COURRIEL.split(".").map((x) => String.fromCharCode(parseInt(x, 16) - 7)).join("");
     e.currentTarget.textContent = m; e.currentTarget.href = "mailto:" + m; location.href = "mailto:" + m;
   });
+  document.querySelectorAll(".bascule button").forEach((b) => b.addEventListener("click", () => { etat.vue = b.dataset.v; cartePrix(); }));
   afficher();
   const charger = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  charger("data/donnees.json").then((d) => { etat.d = d; carteJ1(); cartePerf(); carteProd(); });
-  charger("data/semaine.json").then((s) => { etat.s = s; carteJ7(); });
+  charger("data/donnees.json").then((d) => { etat.d = d; if (etat.vue === "j1") cartePrix(); carteProd(); });
+  charger("data/semaine.json").then((s) => { etat.s = s; if (etat.vue === "j7") cartePrix(); });
 }
 document.addEventListener("DOMContentLoaded", demarrer);

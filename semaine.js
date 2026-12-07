@@ -17,7 +17,7 @@ window.SEMAINE = (() => {
     S = { ...S0, ...em[em.length - 1], emissions: em, historique: hi };
   }
   function comparaison() {                                             // les deux modèles, mêmes jours et mêmes heures
-    const H = (S0.historique || []).filter((d) => d.e);
+    const H = (S0.historique || []).filter((d) => d.e && !d.er);         // (07/12/2026) seulement l'essai en direct, pas celui refait sur le passé
     if (!aEssai()) return "";
     let h = `<thead><tr><th>${L("Horizon", "Horizon")}</th><th>${L("Jours", "Days")}</th><th>${L("Modèle principal", "Main model")}</th><th>${L("Modèle d'essai (IA)", "Trial model (AI)")}</th><th>${L("Essai contre principal", "Trial vs main")}</th></tr></thead><tbody>`;
     let A = [], B = [];
@@ -520,7 +520,7 @@ window.SEMAINE = (() => {
     }
     const y = scrollY;
     corps.innerHTML = `<div class="segments grands" id="sem-vue" role="group"></div>` + (aEssai() ? `<div class="sem-epas"><span class="note">${L("Modèle :", "Model:")}</span><div class="segments" id="sem-mod" role="group"></div></div>` : "")
-      + (E.mod === "e" ? `<div class="sem-essai">${L("Modèle d'essai (avec IA), de J+2 à J+7, suivi en direct depuis le 2 décembre 2026 : la prévision officielle reste celle du modèle principal.", "Trial model (with AI), D+2 to D+7, tracked live since 2 December 2026: the official forecast remains the main model's.")}</div>` : "")
+      + (E.mod === "e" ? `<div class="sem-essai">${L("Modèle d'essai (avec IA), de J+2 à J+7, suivi en direct depuis le 2 décembre 2026 (avant : refait sur le passé jusqu'au 14 novembre) ; la prévision officielle reste celle du modèle principal.", "Trial model (with AI), D+2 to D+7, tracked live since 2 December 2026 (before: recomputed on past data up to 14 November); the official forecast remains the main model's.")}</div>` : "")
       + `<div id="sem-vue-corps"></div>`;
     if (aEssai()) segments("sem-mod", [["s", L("Principal", "Main")], ["e", L("Essai (IA)", "Trial (AI)")]], E.mod, (v) => { E.mod = v; choisirModele(); E.em = null; E.k = 0; E.cible = null; E.du = E.au = null; if (E.per === "dates") E.per = "7"; rendre(); });
     segments("sem-vue", [["prevision", L("Prévision", "Forecast")], ["performance", L("Performance / historique", "Performance / history")]], E.vue, (v) => { E.vue = v; rendre(); });
