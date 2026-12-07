@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prévision du prix de l’électricité à J+1</title>
+  <title>Prix de l’électricité en France · prévision à J+1 et J+7</title>
+  <script>
+    // anciens liens vers l'application (…/#prevision, #performance…) : renvoyés vers prix.html (07/12/2026)
+    (function () { var o = location.hash.replace("#", "").split("/")[0];
+      if (["prevision", "semaine", "performance", "production", "historique", "modeles", "sources", "apropos"].indexOf(o) >= 0) location.replace("prix.html" + location.hash); })();
+    try { var th = localStorage.getItem("theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) { /* sans effet */ }
+  </script>
   <meta name="description" content="Machine-learning forecast of the French day-ahead electricity price (EPEX SPOT, 15-minute), published every morning before the auction and checked every afternoon against the market price. Next day to 7 days ahead, plus solar and wind output.">
   <link rel="canonical" href="https://mollinjulien.github.io/prix-electricite-france/">
   <meta property="og:type" content="website">
@@ -20,141 +26,94 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Julien Mollin">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M18 2 6 18h8l-2 12 12-16h-8z' fill='%232a78d6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=63">
-  <link rel="stylesheet" href="design.css?v=15">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="semaine.js?v=31" defer></script>
-  <script src="app.js?v=99" defer></script>
-  <script src="design.js?v=4" defer></script>
-  <!-- onglets bonus retirés le 03/11/2026 (batterie.js, marches.js gardés pour plus tard) -->
+  <link rel="stylesheet" href="accueil.css?v=1">
+  <script src="accueil.js?v=1" defer></script>
 </head>
-<body>
-  <a class="aller-contenu" href="#contenu"><span class="texte-fr">Aller au contenu</span><span class="texte-en">Skip to content</span></a>
-  <aside class="navigation-laterale" aria-label="Navigation principale / Main navigation">
-    <a class="identite" href="#prevision">
-      <svg class="identite-signe" viewBox="0 0 40 44" aria-hidden="true"><path d="M23 3 7 24h12l-3 17 17-23H21z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="identite-nom" lang="en">Electricity price forecast<span class="identite-pays">France</span></span>
-    </a>
-    <nav class="onglets" role="tablist" aria-label="Sections" aria-orientation="vertical">
-      <button type="button" role="tab" id="tab-prevision" data-onglet="prevision" aria-controls="prevision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 14l4-5 4 3 5-7"/></svg><span data-t="o_prevision"></span></button>
-      <button type="button" role="tab" id="tab-semaine" data-onglet="semaine" aria-controls="semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 7v12h16V7M8 4v5m8-5v5M8 13h2m3 0h3m-8 3h2"/></svg><span><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span></span></button>
-      <button type="button" role="tab" id="tab-performance" data-onglet="performance" aria-controls="performance" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16v-7"/></svg><span data-t="o_performance"></span></button>
-      <button type="button" role="tab" id="tab-production" data-onglet="production" aria-controls="production"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg><span data-t="o_production"></span></button>
-    </nav>
-    <details class="parametres">
-      <summary>
-        <svg class="parametres-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
-        <span class="texte-fr">Paramètres</span><span class="texte-en">Settings</span>
-      </summary>
+<body class="accueil">
+  <div class="haut-fond">
+    <svg class="decor" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <path class="decor-grille" d="M0 105H1200M0 210H1200M0 315H1200"/>
+      <path class="decor-prix" d="M0 300 C 80 305, 140 330, 220 318 S 330 150, 400 120 S 520 210, 600 250 S 700 300, 790 230 S 900 70, 980 95 S 1100 250, 1200 260"/>
+      <path class="decor-prix p2" d="M0 330 C 90 332, 150 352, 230 345 S 340 200, 410 175 S 530 250, 610 285 S 710 330, 800 270 S 910 130, 990 150 S 1110 290, 1200 300"/>
+    </svg>
+
+    <header class="haut">
+      <a class="marque" href="./" aria-label="Accueil / Home">
+        <svg class="marque-signe" viewBox="0 0 40 44" aria-hidden="true"><path d="M23 3 7 24h12l-3 17 17-23H21z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="marque-nom"><span class="texte-fr">Prix de l’électricité</span><span class="texte-en">Electricity price</span><small>France</small></span>
+      </a>
       <div class="reglages">
-        <div class="reglage">
-          <span><span class="texte-fr">Langue</span><span class="texte-en">Language</span></span>
-          <button type="button" id="langue" aria-label="Switch to English">EN</button>
-        </div>
-        <div class="reglage">
-          <span id="theme-libelle"><span class="texte-fr">Mode nuit</span><span class="texte-en">Dark mode</span></span>
-          <button type="button" id="theme" aria-labelledby="theme-libelle" aria-pressed="false"></button>
-        </div>
+        <button type="button" id="langue" class="pastille" aria-label="Switch to English">EN</button>
+        <button type="button" id="theme" class="pastille" aria-pressed="false">
+          <svg class="ic-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <svg class="ic-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span class="sr"><span class="texte-fr">Mode nuit</span><span class="texte-en">Dark mode</span></span>
+        </button>
       </div>
-    </details>
-  </aside>
-  <header class="entete">
-    <div class="entete-haut">
-      <div class="titre-bloc">
-        <h1 id="titre-page" data-t="titre"></h1>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="contenu" tabindex="-1">
-    <!-- ============================================================ PRÉVISION -->
-    <section id="prevision" role="tabpanel" aria-labelledby="tab-prevision" class="panneau">
-      <div class="segments grands" id="vue-j1-a" role="group"></div>
-      <div id="bandeau-retard" class="alerte echec" hidden></div>
-      <p id="maj" class="maj"></p>
-      <div id="prev-haut" class="bloc-jour"></div>
+    <section class="intro">
+      <p class="surtitre"><span class="texte-fr">Marché day-ahead · France · au quart d’heure</span><span class="texte-en">Day-ahead market · France · every quarter hour</span></p>
+      <h1><span class="texte-fr">Le prix de l’électricité de demain, <em>prévu chaque matin.</em></span><span class="texte-en">Tomorrow’s electricity price, <em>forecast every morning.</em></span></h1>
+      <p class="chapo">
+        <span class="texte-fr">Chaque matin, avant l’enchère, le prix du lendemain est prévu quart d’heure par quart d’heure, puis comparé dans l’après-midi au prix fixé par le marché.</span>
+        <span class="texte-en">Every morning, before the auction, tomorrow’s price is forecast quarter hour by quarter hour, then checked in the afternoon against the price set by the market.</span>
+      </p>
+      <a class="bouton-principal" href="prix.html#prevision"><span class="texte-fr">Voir la prévision de demain</span><span class="texte-en">See tomorrow’s forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+  </div>
+
+  <main id="contenu">
+    <section class="cartes" aria-label="Sections">
+      <a class="carte-lien c-j1" href="prix.html#prevision" id="carte-j1">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 3 5-7"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Prévision J+1</span><span class="texte-en">Forecast D+1</span></span>
+          <h2><span class="texte-fr">Le prix de demain</span><span class="texte-en">Tomorrow’s price</span></h2></div></div>
+        <figure class="courbe" id="courbe-j1" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-j1"></dl>
+        <span class="carte-cta"><span class="texte-fr">Voir la prévision</span><span class="texte-en">See the forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="carte-lien c-j7" href="prix.html#semaine" id="carte-j7">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 7v12h16V7M8 4v5m8-5v5M8 13h2m3 0h3m-8 3h2"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span></span>
+          <h2><span class="texte-fr">La semaine à venir</span><span class="texte-en">The week ahead</span></h2></div></div>
+        <figure class="courbe" id="courbe-j7" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-j7"></dl>
+        <span class="carte-cta"><span class="texte-fr">Voir les 7 jours</span><span class="texte-en">See the 7 days</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="carte-lien c-perf" href="prix.html#performance" id="carte-perf">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Performance</span><span class="texte-en">Performance</span></span>
+          <h2><span class="texte-fr">Jugée chaque jour</span><span class="texte-en">Scored every day</span></h2></div></div>
+        <figure class="courbe" id="courbe-perf" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-perf"></dl>
+        <span class="carte-cta"><span class="texte-fr">Voir les résultats</span><span class="texte-en">See the results</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="carte-lien c-prod" href="prix.html#production" id="carte-prod">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Production</span><span class="texte-en">Output</span></span>
+          <h2><span class="texte-fr">Solaire et éolien</span><span class="texte-en">Solar and wind</span></h2></div></div>
+        <figure class="courbe" id="courbe-prod" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-prod"></dl>
+        <span class="carte-cta"><span class="texte-fr">Voir la production</span><span class="texte-en">See the output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
     </section>
 
-    <!-- ============================================================ 7 JOURS (17/11/2026) -->
-    <section id="semaine" role="tabpanel" aria-labelledby="tab-semaine" class="panneau" hidden>
-      <div id="sem-corps"></div>
+    <section class="principes" aria-label="Principes">
+      <div><strong>96</strong><span><span class="texte-fr">prix prévus par jour, un par quart d’heure</span><span class="texte-en">prices forecast a day, one per quarter hour</span></span></div>
+      <div><strong>J+7</strong><span><span class="texte-fr">la semaine à venir, mise à jour chaque jour</span><span class="texte-en">the week ahead, updated every day</span></span></div>
+      <div><strong><span class="texte-fr">Chaque jour</span><span class="texte-en">Every day</span></strong><span><span class="texte-fr">chaque prévision est jugée face au marché, en public</span><span class="texte-en">every forecast is scored against the market, in public</span></span></div>
     </section>
-
-    <!-- ============================================================ PERFORMANCE -->
-    <section id="performance" role="tabpanel" aria-labelledby="tab-performance" class="panneau" hidden>
-      <div class="segments grands" id="vue-j1-b" role="group"></div>
-      <div class="carte">
-        <p class="intro" data-t="intro_perf"></p>
-        <div class="segments" id="perf-periode" role="group"></div>
-        <div class="segments" id="perf-pas" role="group" aria-label="Pas"></div>
-        <p class="note" id="perf-pas-note"></p>
-        <div class="choix" id="perf-choix"></div>
-        <div class="cadre-table libre"><table id="perf-resume" class="table-donnees"></table></div>
-      </div>
-      <div class="carte">
-        <h3 class="petit-titre" data-t="perf_courbe"></h3>
-        <p class="note" data-t="perf_courbe_note"></p>
-        <div class="graphique haut"><canvas id="perf-courbe" role="img"></canvas></div>
-      </div>
-      <div class="deux-cartes">
-        <div class="carte">
-          <h3 class="petit-titre" data-t="perf_jours"></h3>
-          <div class="graphique"><canvas id="perf-jours" role="img"></canvas></div>
-        </div>
-        <div class="carte">
-          <h3 class="petit-titre" data-t="perf_heures"></h3>
-          <div class="graphique"><canvas id="perf-heures" role="img"></canvas></div>
-        </div>
-      </div>
-      <div class="carte">
-        <h3 class="petit-titre" data-t="perf_difficiles"></h3>
-        <p class="note" data-t="clic_jour"></p>
-        <div class="choix" id="perf-choix2"></div>
-        <div class="cadre-table libre"><table id="perf-difficiles" class="table-donnees cliquable"></table></div>
-      </div>
-    </section>
-
-    <!-- ============================================================ PRODUCTION (bonus) -->
-    <section id="production" role="tabpanel" aria-labelledby="tab-production" class="panneau" hidden>
-      <div class="carte">
-        <div class="titre-jour"><h3 class="petit-titre" id="prod-titre-jour"></h3><span id="prod-badge" class="badge fort"></span></div>
-        <div class="navigation-jour">
-          <button type="button" id="prod-prec" class="bouton" aria-label="Jour précédent">‹</button>
-          <input type="date" id="prod-date" aria-label="Date">
-          <button type="button" id="prod-suiv" class="bouton" aria-label="Jour suivant">›</button>
-        </div>
-        <div class="choix" id="prod-choix"></div>
-        <div class="duel" id="prod-duel"></div>
-        <div class="duo">
-          <div class="cadre-table"><table id="prod-table" class="table-donnees"></table></div>
-          <div class="graphique"><canvas id="prod-g-jour" role="img"></canvas></div>
-        </div>
-      </div>
-      <div class="carte" id="prod-rte-carte" hidden>
-        <h3 class="petit-titre" id="prod-rte-titre"></h3>
-        <div class="duel" id="prod-rte-duel"></div>
-        <p class="note" data-t="rte_court_note"></p>
-        <p class="note" data-t="rte_veille_note"></p>
-        <div class="choix" id="prod-choix-hist"></div>
-        <h4 class="mini-titre" data-t="rte_err_titre"></h4>
-        <div class="graphique moyen"><canvas id="prod-g-err" role="img"></canvas></div>
-        <details class="plus"><summary data-t="rte_detail"></summary><div class="cadre-table libre"><table id="prod-rte" class="table-donnees"></table></div></details>
-      </div>
-      <div class="carte"><h3 class="petit-titre" data-t="prod_regions"></h3><div class="choix" id="prod-choix-regions"></div><div class="cadre-table libre"><table id="prod-regions" class="table-donnees"></table></div></div>
-      <div class="carte">
-        <h3 class="petit-titre" data-t="prod_titre"></h3>
-        <p class="intro" data-t="intro_prod"></p>
-        <h4 class="mini-titre" data-t="rte_pourquoi"></h4>
-        <p class="note" data-t="rte_note"></p>
-        <p class="note" data-t="prod_hist_note"></p>
-        <p class="note" data-t="prod_note"></p>
-      </div>
-    </section>
-
-
-
   </main>
 
-  <footer class="pied" id="pied"></footer>
+  <footer class="pied">
+    <span class="pied-nom">Julien Mollin</span>
+    <a class="pied-lien" href="https://www.linkedin.com/in/julien-mollin/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pied-lien" href="#" id="courriel" title="Cliquer pour afficher l'adresse et écrire / Click to show the address and write">E-mail</a>
+    <span class="pied-mention"><span class="texte-fr">Ces prévisions ne constituent pas un conseil d’investissement. Prix du marché : EPEX SPOT, données Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).</span><span class="texte-en">These forecasts are not investment advice. Market prices: EPEX SPOT, data Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).</span></span>
+  </footer>
 </body>
 </html>
