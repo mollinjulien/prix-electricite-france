@@ -278,7 +278,7 @@ window.SEMAINE = (() => {
       const t = T[h];
       if (!t) { html += `<tr><td>${pastH(h)} ${HZ(h)}</td><td colspan="8">–</td></tr>`; continue; }
       const b = nb(h);
-      html += `<tr><td>${pastH(h)} <strong>${HZ(h)}</strong> <small class="note">${L(`moyenne sur ${t.nj} jour${t.nj > 1 ? "s" : ""}`, `average over ${t.nj} day${t.nj > 1 ? "s" : ""}`)}${t.nj < nj ? L(` (${nj - t.nj} sans prévision)`, ` (${nj - t.nj} without forecast)`) : ""}</small></td><td><strong>${nombre(t.mae, 2)}</strong> €/MWh</td><td>${nombre(t.rel, 1)} %</td><td>${signe(t.biais)}</td><td>${nombre(t.rmse)}</td><td>${nombre(t.r, 2)}</td>`
+      html += `<tr><td>${pastH(h)} <strong>${HZ(h)}</strong> <small class="note">(${t.nj} j)</small></td><td><strong>${nombre(t.mae, 2)}</strong> €/MWh</td><td>${nombre(t.rel, 1)} %</td><td>${signe(t.biais)}</td><td>${nombre(t.rmse)}</td><td>${nombre(t.r, 2)}</td>`
         + `<td>${pas === "jour" ? "–" : nombre(t.rj, 2)}</td><td>${N[h] ? nombre(N[h].mae, 2) : "–"}</td>`
         + `<td><span class="${t.mae < b ? "positif" : ""}">${isFinite(b) ? signe(100 * (1 - t.mae / b), 0) + " %" : "–"}</span></td></tr>`;
     }
@@ -294,14 +294,10 @@ window.SEMAINE = (() => {
     $("sem-resume").innerHTML = html;
     const m17 = HS.every((h) => T[h]) ? moy(HS.map((h) => T[h].mae)) : null, m27 = HS.slice(1).every((h) => T[h]) ? moy(HS.slice(1).map((h) => T[h].mae)) : null;
     const tl = (lib, v, det) => tuile(lib, vide(v) ? "–" : euros(v, 2), det);
-    // (08/12/2026, demande de Julien) nombre de jours réellement utilisés pour chaque résultat
-    const njs = (hs) => { const v = hs.filter((h) => T[h]).map((h) => T[h].nj); if (!v.length) return ""; const a = Math.min(...v), b = Math.max(...v);
-      return a === b ? L(`${a} jour${a > 1 ? "s" : ""} par horizon`, `${a} day${a > 1 ? "s" : ""} per horizon`) : L(`${a} à ${b} jours selon l'horizon`, `${a} to ${b} days depending on horizon`); };
-    const surJ = (h) => (T[h] ? L(`moyenne sur ${T[h].nj} jour${T[h].nj > 1 ? "s" : ""} · `, `average over ${T[h].nj} day${T[h].nj > 1 ? "s" : ""} · `) : "");
-    $("sem-tuiles").innerHTML = tl(L("Erreur moyenne, J+1 à J+7", "Mean error, D+1 to D+7"), m17, L("moyenne des 7 horizons", "average of the 7 horizons") + " · " + njs(HS))
-      + tl(L("Erreur moyenne, J+2 à J+7", "Mean error, D+2 to D+7"), m27, L("sans le lendemain", "without tomorrow") + " · " + njs(HS.slice(1)))
-      + tl(HZ(1), T[1] && T[1].mae, T[1] ? surJ(1) + L(`${nombre(T[1].rel, 1)} % du prix moyen`, `${nombre(T[1].rel, 1)} % of the average price`) : "")
-      + tl(HZ(7), T[7] && T[7].mae, T[7] ? surJ(7) + L(`${nombre(T[7].rel, 1)} % du prix moyen`, `${nombre(T[7].rel, 1)} % of the average price`) : "")
+    $("sem-tuiles").innerHTML = tl(L("Erreur moyenne, J+1 à J+7", "Mean error, D+1 to D+7"), m17, L("moyenne des 7 horizons", "average of the 7 horizons"))
+      + tl(L("Erreur moyenne, J+2 à J+7", "Mean error, D+2 to D+7"), m27, L("sans le lendemain", "without tomorrow"))
+      + tl(HZ(1), T[1] && T[1].mae, T[1] ? L(`${nombre(T[1].rel, 1)} % du prix moyen`, `${nombre(T[1].rel, 1)} % of the average price`) : "")
+      + tl(HZ(7), T[7] && T[7].mae, T[7] ? L(`${nombre(T[7].rel, 1)} % du prix moyen`, `${nombre(T[7].rel, 1)} % of the average price`) : "")
       + tuile(L("Jours visés", "Target days"), `${nj}`, nj ? `${dateCourte(js[0].j)}/${js[0].j.slice(0, 4)} → ${dateCourte(js[js.length - 1].j)}/${js[js.length - 1].j.slice(0, 4)}` : "");
     const o = options(8, true);
     o.scales.y.beginAtZero = true;
