@@ -1092,7 +1092,7 @@ function rendreProduction() {
   const gwh = (v) => `${nombre(v)} <small>GWh</small>`;
   let duel = cas("nous", trait("--ink-2", "tirets"), t("duel_nous"), vN === null ? "–" : gwh(vN), (vV ? ecart(vN) : t(p.v2 ? "duel_faite12" : "duel_faite")) + (p.rejeu ? ` · ${t("duel_rejeu")}` : ""), gagnant === "nous");
   const partR = vus.filter((x) => p[x.k + "_rte"]);                              // RTE n'a parfois publié qu'une filière (solaire absent d'ENTSO-E depuis le 26/10/2026)
-  if (rteOn) duel += cas("rte", trait("--muted", "points"), t("duel_rte"),
+  if (rteOn) duel += cas("rte", trait("--s-eol-rte", "points"), t("duel_rte"),
     vR !== null ? gwh(vR) : partR.length ? gwh(partR.reduce((s, x) => s + somme(p[x.k + "_rte"]), 0)) : `<span class="duel-vide">${t("duel_rte_absent")}</span>`,
     vR !== null ? (vV ? ecart(vR) : t("duel_rte_quand")) : partR.length ? t("duel_rte_partiel", { f: t(partR[0].lib).toLowerCase() }) : t("duel_rte_quand"), gagnant === "rte");
   duel += cas("reel", trait("--ink", "plein"), t("duel_reel"), vV === null ? `<span class="duel-vide">${t("duel_attente")}</span>` : gwh(vV), vV === null ? (nReel ? t("reel_partiel", { h: nReel, n: nT }) : t("duel_attente_d")) : t("duel_mesure"), false);

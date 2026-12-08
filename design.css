@@ -24,9 +24,9 @@
   --s-sol: #b87f0c;
   --s-eol: #7054b8;
   --s-sol-reel: #775000;
-  --s-sol-rte: #e0b955;
+  --s-sol-rte: #5a9be0;   /* (08/12/2026, Julien) prévision RTE en bleu, bien distincte de notre prévision (jaune / violet) */
   --s-eol-reel: #42307e;
-  --s-eol-rte: #b09cdd;
+  --s-eol-rte: #1f4f8f;
   --bande: rgba(48,99,220,.1);
   --ok: #228762;
   --ok-texte: #18724f;
@@ -49,8 +49,8 @@
   --grid: #2b3650; --axis: #485671; --border: #2a3750; --wash: #1a2740; --surbrillance: #243b63;
   --s-tout: #ff9b5f; --s-emt: #91a8ff; --s-em: #a6b8da; --s-ep: #5bc5d0; --s-eu: #87a9ff;
   --s-euc: #bd9ce6; --s-gb: #d8b358; --s-gr: #a9b5ca; --s-cr: #f29c83; --s-gt: #6bc8ad;
-  --s-sol: #f3c456; --s-eol: #b49bf3; --s-sol-reel: #ffe49a; --s-sol-rte: #b28c3d;
-  --s-eol-reel: #ddd0ff; --s-eol-rte: #8f77ca; --bande: rgba(138,171,255,.16);
+  --s-sol: #f3c456; --s-eol: #b49bf3; --s-sol-reel: #ffe49a; --s-sol-rte: #8cbcf5;
+  --s-eol-reel: #ddd0ff; --s-eol-rte: #4f86d8; --bande: rgba(138,171,255,.16);
   --ok: #63c9a1; --ok-texte: #7bd4b2; --alerte: #e6b957; --echec: #f27f83;
   --alerte-bg: #382a1f; --alerte-texte: #f4cd9b; --echec-bg: #3a2230; --echec-texte: #ffadb2;
   --ecart-rgb: 237,242,255; --action: #9ab6ff; --ombre: none;
