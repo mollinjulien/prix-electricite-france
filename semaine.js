@@ -296,8 +296,8 @@ window.SEMAINE = (() => {
     const tl = (lib, v, det) => tuile(lib, vide(v) ? "–" : euros(v, 2), det);
     $("sem-tuiles").innerHTML = tl(L("Erreur moyenne, J+1 à J+7", "Mean error, D+1 to D+7"), m17, L("moyenne des 7 horizons", "average of the 7 horizons"))
       + tl(L("Erreur moyenne, J+2 à J+7", "Mean error, D+2 to D+7"), m27, L("sans le lendemain", "without tomorrow"))
-      + tl(HZ(1), T[1] && T[1].mae, T[1] ? L(`${nombre(T[1].rel, 1)} % du prix moyen`, `${nombre(T[1].rel, 1)} % of the average price`) : "")
-      + tl(HZ(7), T[7] && T[7].mae, T[7] ? L(`${nombre(T[7].rel, 1)} % du prix moyen`, `${nombre(T[7].rel, 1)} % of the average price`) : "")
+      + tl(L("Erreur moyenne, ", "Mean error, ") + HZ(1), T[1] && T[1].mae, T[1] ? L(`${nombre(T[1].rel, 1)} % du prix moyen`, `${nombre(T[1].rel, 1)} % of the average price`) : "")
+      + tl(L("Erreur moyenne, ", "Mean error, ") + HZ(7), T[7] && T[7].mae, T[7] ? L(`${nombre(T[7].rel, 1)} % du prix moyen`, `${nombre(T[7].rel, 1)} % of the average price`) : "")
       + tuile(L("Jours visés", "Target days"), `${nj}`, nj ? `${dateCourte(js[0].j)}/${js[0].j.slice(0, 4)} → ${dateCourte(js[js.length - 1].j)}/${js[js.length - 1].j.slice(0, 4)}` : "");
     const o = options(8, true);
     o.scales.y.beginAtZero = true;
