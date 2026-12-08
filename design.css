@@ -418,3 +418,10 @@ details.plus > summary { min-height: 34px; padding-top: 7px; color: var(--action
 .note-bande strong { color: var(--ink); }
 .note-bande .pastille.bande { margin-right: 2px; }
 .note-bande-cible { color: var(--muted); }
+
+/* (08/12/2026, Julien) pastilles du jour (onglet Production) : notre modèle en vert, RTE en bleu, comme le bilan de l'historique */
+#prod-duel .duel-case.nous .duel-val { color: var(--p-nous); }
+#prod-duel .duel-case.rte .duel-val { color: var(--p-rte); }
+#prod-duel .duel-case.nous { background: var(--p-nous-aire); }
+#prod-duel .duel-case.rte { background: rgba(42, 120, 214, .08); }
+#prod-duel .duel-case .trait { width: 24px; }
