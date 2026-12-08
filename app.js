@@ -91,7 +91,7 @@ const TXT = {
     rte_titre: "Notre prévision de production contre celle de RTE",
     prod_jour: "Production solaire et éolienne en France le {d}",
     duel_nous: "Notre modèle", duel_rte: "Prévision de RTE", duel_reel: "Réel mesuré par RTE", duel_proche: "le plus proche",
-    duel_ecart: "écart au réel : {e} %", duel_faite: "prévision faite la veille vers 11 h 30", duel_rte_absent: "pas encore publiée",
+    duel_ecart: "écart au réel : {e} %", duel_faite: "prévision faite la veille vers 11 h 30", duel_faite12: "prévision faite la veille vers 12 h", duel_rejeu: "refait sur le passé (en direct depuis le 9 décembre 2026)", duel_rte_absent: "pas encore publiée",
     duel_rte_quand: "publiée la veille jusqu'à 18 h, trop tard pour l'enchère", duel_attente: "pas encore connu", duel_attente_d: "publié par RTE au fil de la journée",
     duel_mesure: "éCO2mix temps réel, valeurs provisoires", duel_rte_partiel: "{f} seulement : l'autre filière n'est pas publiée par RTE ce jour-là",
     rte_hist_titre: "Sur tout l'historique : notre modèle contre RTE et la veille ({q}, {n} jours)",
@@ -237,7 +237,7 @@ const TXT = {
     rte_titre: "Our production forecast against RTE's",
     prod_jour: "Solar and wind output in France on {d}",
     duel_nous: "Our model", duel_rte: "RTE forecast", duel_reel: "Actual, measured by RTE", duel_proche: "closest",
-    duel_ecart: "error vs actual: {e}%", duel_faite: "forecast made the day before around 11:30", duel_rte_absent: "not published yet",
+    duel_ecart: "error vs actual: {e}%", duel_faite: "forecast made the day before around 11:30", duel_faite12: "forecast made the day before around 12:00", duel_rejeu: "recomputed on past data (live since 9 December 2026)", duel_rte_absent: "not published yet",
     duel_rte_quand: "published up to 18:00 the day before, too late for the auction", duel_attente: "not known yet", duel_attente_d: "published by RTE during the day",
     duel_mesure: "éCO2mix real time, provisional values", duel_rte_partiel: "{f} only: RTE has not published the other technology for this day",
     rte_hist_titre: "Over the whole history: our model against RTE and the previous day ({q}, {n} days)",
@@ -1090,7 +1090,7 @@ function rendreProduction() {
   const cas = (cls, trait_, lib, val, det, gagne) => `<div class="duel-case ${cls}${gagne ? " gagne" : ""}"><div class="duel-lib">${trait_}${lib}${gagne ? `<span class="duel-badge">${t("duel_proche")}</span>` : ""}</div>`
     + `<div class="duel-val">${val}</div><div class="duel-det">${det}</div></div>`;
   const gwh = (v) => `${nombre(v)} <small>GWh</small>`;
-  let duel = cas("nous", trait("--ink-2", "tirets"), t("duel_nous"), vN === null ? "–" : gwh(vN), vV ? ecart(vN) : t("duel_faite"), gagnant === "nous");
+  let duel = cas("nous", trait("--ink-2", "tirets"), t("duel_nous"), vN === null ? "–" : gwh(vN), (vV ? ecart(vN) : t(p.v2 ? "duel_faite12" : "duel_faite")) + (p.rejeu ? ` · ${t("duel_rejeu")}` : ""), gagnant === "nous");
   const partR = vus.filter((x) => p[x.k + "_rte"]);                              // RTE n'a parfois publié qu'une filière (solaire absent d'ENTSO-E depuis le 26/10/2026)
   if (rteOn) duel += cas("rte", trait("--muted", "points"), t("duel_rte"),
     vR !== null ? gwh(vR) : partR.length ? gwh(partR.reduce((s, x) => s + somme(p[x.k + "_rte"]), 0)) : `<span class="duel-vide">${t("duel_rte_absent")}</span>`,
