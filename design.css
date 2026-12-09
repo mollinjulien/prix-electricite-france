@@ -11,7 +11,9 @@
   --border: #e0e6ef;
   --wash: #f5f7fb;
   --surbrillance: #eaf0ff;
-  --s-tout: #e96320;
+  --s-tout: #6a1194;   /* (09/12/2026, Julien) Zéphyr en violet, comme les prévisions J+7 */
+  --s-e2: #e96320;     /* (09/12/2026, Julien) Brise (E2) en orange */
+  --s-e2t: #0e7490;
   --s-emt: #4665ce;
   --s-em: #637694;
   --s-ep: #008b9d;
@@ -47,7 +49,7 @@
 :root[data-theme="dark"] {
   --page: #0c1427; --surface: #151f35; --ink: #edf2ff; --ink-2: #c5cee0; --muted: #a0adc6;
   --grid: #2b3650; --axis: #485671; --border: #2a3750; --wash: #1a2740; --surbrillance: #243b63;
-  --s-tout: #ff9b5f; --s-emt: #91a8ff; --s-em: #a6b8da; --s-ep: #5bc5d0; --s-eu: #87a9ff;
+  --s-tout: #c77dff; --s-e2: #ff9b5f; --s-e2t: #22b8cf; --s-emt: #91a8ff; --s-em: #a6b8da; --s-ep: #5bc5d0; --s-eu: #87a9ff;
   --s-euc: #bd9ce6; --s-gb: #d8b358; --s-gr: #a9b5ca; --s-cr: #f29c83; --s-gt: #6bc8ad;
   --s-sol: #f3c456; --s-eol: #b49bf3; --s-sol-reel: #ffe49a; --s-sol-rte: #8cbcf5;
   --s-eol-reel: #ddd0ff; --s-eol-rte: #4f86d8; --bande: rgba(138,171,255,.16);
@@ -203,7 +205,7 @@ main { padding-top: 20px; padding-bottom: 35px; }
 .menu-modeles > summary { min-height: 34px; max-width: 100%; padding: 5px 10px; color: var(--ink); font-size: 11px; }   /* plus de plafond : les puces des modèles doivent tenir dans le cadre */
 .menu-liste { padding: 7px; border-radius: 8px; box-shadow: 0 12px 30px rgba(16,30,89,.15); }
 .menu-item { min-height: 42px; padding: 9px; border-radius: 4px; font-size: 11px; }
-.menu-item input { accent-color: var(--s-tout); }
+.menu-item input { accent-color: var(--s-e2); }
 .menu-nom small, .menu-err { font-size: 9px; }
 .menu-liste .bouton-discret { min-height: 34px; font-size: 10px; }
 .choix { gap: 8px; margin-bottom: 18px; }

@@ -220,7 +220,7 @@ Object.assign(TXT.en, {
 
 const STRATS = [
   { k: "r", couleur: "--ink", tirets: [6, 4] },
-  { k: "p", couleur: "--s-tout", tirets: [] },
+  { k: "p", couleur: "--s-e2", tirets: [] },
   { k: "m", couleur: "--s-gb", tirets: [] },
   { k: "v", couleur: "--muted", tirets: [2, 3] },
 ];
@@ -519,12 +519,12 @@ function majJour(res) {
   $("bat-resume").innerHTML = pa.length ? `${t("b_resume_achete", { a: `<b class="bat-c-achat">${joinEt(pa)}</b>` })} ${t("b_resume_vend", { v: `<b class="bat-c-vente">${joinEt(pv)}</b>` })}` : t("b_resume_rien");
 
   const cA = css("--s-eu"), cV = css("--s-cr");
-  $("bat-legende-jour").innerHTML = `<span class="choix-fixe"><span class="pastille" style="color:${css("--s-tout")}"></span>${t("b_prevu")}</span>`
+  $("bat-legende-jour").innerHTML = `<span class="choix-fixe"><span class="pastille" style="color:${css("--s-e2")}"></span>${t("b_prevu")}</span>`
     + (connu ? `<span class="choix-fixe"><span class="pastille" style="color:${css("--ink")}"></span>${t("b_reel")}</span>` : "")
     + `<span class="choix-fixe"><span class="bat-carre" style="background:${cA}"></span>${t("b_achat")}</span><span class="choix-fixe"><span class="bat-carre" style="background:${cV}"></span>${t("b_vente")}</span>`;
   const o = options(12);
   o.plugins.batColonnes = { achat: pl.achat, vente: pl.vente, cA, cV };
-  const ds = [{ label: t("b_prevu"), data: j.p, borderColor: css("--s-tout"), backgroundColor: css("--s-tout"), fill: false, spanGaps: true }];
+  const ds = [{ label: t("b_prevu"), data: j.p, borderColor: css("--s-e2"), backgroundColor: css("--s-e2"), fill: false, spanGaps: true }];
   if (connu) ds.unshift({ label: t("b_reel"), data: j.r, borderColor: css("--ink"), backgroundColor: css("--ink"), borderWidth: 2.5, fill: false });
   if (bat.plan === "m" && j.m) ds.push({ label: t("b_s_m_c"), data: j.m, borderColor: css("--s-gb"), backgroundColor: css("--s-gb"), borderWidth: 1.5, fill: false });
   if (bat.plan === "v" && j.v) ds.push({ label: t("b_s_v_c"), data: j.v, borderColor: css("--muted"), backgroundColor: css("--muted"), borderWidth: 1.5, borderDash: [2, 3], fill: false });

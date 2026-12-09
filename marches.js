@@ -161,7 +161,7 @@ function rendreMarches() {
       <h3 class="petit-titre">${t("mk_limites")}</h3>
       <ul class="points">${["mk_l1", "mk_l2", "mk_l3"].map((k) => `<li>${t(k)}</li>`).join("")}</ul>
     </div>`;
-  const G = connus.slice(-60), series = [["mk_g_reel", "br", "--ink", [], 2.5], ["mk_g_prevu", "bp", "--s-tout", [], 2], ["mk_g_veille", "bv", "--muted", [2, 3], 1.5]];
+  const G = connus.slice(-60), series = [["mk_g_reel", "br", "--ink", [], 2.5], ["mk_g_prevu", "bp", "--s-e2", [], 2], ["mk_g_veille", "bv", "--muted", [2, 3], 1.5]];
   $("mk-legende").innerHTML = series.map(([k, , c, d]) => `<span class="choix-fixe"><span class="pastille${d.length ? " points" : ""}" style="color:${css(c)}"></span>${t(k)}</span>`).join("");
   dessiner("mk-g", { type: "line", data: { labels: G.map((x) => dateCourte(x.j)), datasets: series.map(([k, c2, c, d, w]) => ({ label: t(k), data: G.map((x) => x[c2]), borderColor: css(c), backgroundColor: css(c), borderDash: d, borderWidth: w, fill: false })) }, options: options(10), plugins: [curseur] });
   mk.construit = cleRendu();
