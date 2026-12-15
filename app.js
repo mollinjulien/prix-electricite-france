@@ -380,7 +380,7 @@ function parHeure(serie, heures) {                                   // moyenne 
 function heuresLabels(heures) { return [...new Set(heures.map((h) => h.slice(0, 2)))].map((h) => h + (etat.langue === "fr" ? " h" : ":00")); }
 function series(j, pas) {                                           // séries d'un jour, au quart d'heure ou à l'heure
   const cles = ["reel", ...REPERES, "bas", "haut", ...TOUS.map((m) => m.code)];
-  if (pas === "quart") return { labels: j.heures, ...Object.fromEntries(cles.map((k) => [k, j[k] || null])) };
+  if (pas === "quart") return { labels: j.heures, ...Object.fromEntries(cles.map((k) => [k, j[k] || null])), ...(j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : {}) };   // (15/12/2026) au quart d'heure : fourchette au quart d'heure quand elle existe
   return { labels: heuresLabels(j.heures), ...Object.fromEntries(cles.map((k) => [k, parHeure(j[k], j.heures)])) };
 }
 
@@ -550,7 +550,8 @@ const avecBande = (s) => etat.bandePrev && aBande(s);               // (05/12/20
 function couverture(js, pas = "quart", modele = false) {             // (07/12/2026, Julien) part des prix du marché tombés dans la fourchette ; (15/12/2026) au pas choisi (quart d'heure ou heure)
   let n = 0, k = 0;                                                   // modele = true : fourchette du modèle actuel (rejouée), sinon celle affichée ce jour-là
   for (const j of js) {
-    const f = modele && (j.fourchettes || {})[PRINCIPAL] ? j.fourchettes[PRINCIPAL] : { bas: j.bas, haut: j.haut };
+    const fq = (j.fourchettes || {})[PRINCIPAL + (pas === "quart" ? "_q" : "")];      // (15/12/2026) fourchette horaire jugée à l'heure, fourchette au quart d'heure jugée au quart d'heure
+    const f = modele && fq ? fq : pas === "quart" && j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : { bas: j.bas, haut: j.haut };
     if (!f.bas || !f.haut || !j.reel) continue;
     const pas4 = pas === "heure" ? 4 : 1;
     for (let i = 0; i + pas4 <= j.reel.length; i += pas4) {
@@ -794,19 +795,23 @@ function tablePrix(id, s, j, pas) {                                       // tab
   const vide = (v) => v === null || v === undefined;
   const pc = (e, r) => (vide(e) || vide(r) ? "<td>–</td>" : Math.abs(r) < SEUIL_PC ? `<td class="ns" title="${t("ns_t")}">${t("ns")}</td>` : `<td>${signe((100 * e) / Math.abs(r), 0)} %</td>`);
   const paires = (c) => R.map((r, i) => [s[c][i], r]).filter(([p, r]) => !vide(p) && !vide(r));
-  let h = `<thead><tr><th${R ? ' rowspan="2"' : ""}>${t("heure")}</th>${R ? `<th rowspan="2">${pastille("reel")} ${t("marche_court")}</th>` : ""}${cols.map((c) => th(c, R ? " groupe centre" : "")).join("")}</tr>`
-    + (R ? `<tr>${cols.map(() => `<th class="groupe">${t("prevu")}</th><th>${t("ecart")}</th><th>${t("ecart_pc")}</th>`).join("")}</tr>` : "") + `</thead><tbody>`;
+  const fr = etat.langue === "fr", B = avecBande(s);                       // (15/12/2026, Julien) fourchette cochée : bornes basse et haute dans le tableau
+  const thB = !B ? "" : R ? `<th class="groupe centre" colspan="2"><span class="pastille bande"></span> ${fr ? "Fourchette" : "Range"}</th>` : `<th class="groupe">${fr ? "Fourchette bas" : "Range low"}</th><th>${fr ? "Fourchette haut" : "Range high"}</th>`;
+  const tdB = (i) => { if (!B) return ""; const dehors = R && !vide(R[i]) && !vide(s.bas[i]) && (R[i] < s.bas[i] || R[i] > s.haut[i]);
+    return `<td class="groupe${dehors ? " hors-bande" : ""}"${dehors ? ` title="${fr ? "prix du marché hors de la fourchette" : "market price outside the range"}"` : ""}>${nombre(s.bas[i])}</td><td${dehors ? ' class="hors-bande"' : ""}>${nombre(s.haut[i])}</td>`; };
+  let h = `<thead><tr><th${R ? ' rowspan="2"' : ""}>${t("heure")}</th>${R ? `<th rowspan="2">${pastille("reel")} ${t("marche_court")}</th>` : ""}${thB}${cols.map((c) => th(c, R ? " groupe centre" : "")).join("")}</tr>`
+    + (R ? `<tr>${B ? `<th class="groupe">${fr ? "bas" : "low"}</th><th>${fr ? "haut" : "high"}</th>` : ""}${cols.map(() => `<th class="groupe">${t("prevu")}</th><th>${t("ecart")}</th><th>${t("ecart_pc")}</th>`).join("")}</tr>` : "") + `</thead><tbody>`;
   s.labels.forEach((lab, i) => {
-    h += `<tr data-i="${i}"><td>${lab}</td>${R ? cell("reel", i, "reel") : ""}`
+    h += `<tr data-i="${i}"><td>${lab}</td>${R ? cell("reel", i, "reel") : ""}${tdB(i)}`
       + cols.map((c) => (R ? cell(c, i, "groupe") + celluleEcart(s[c][i], R[i]) + pc(vide(s[c][i]) || vide(R[i]) ? null : s[c][i] - R[i], R[i]) : cell(c, i))).join("") + `</tr>`;
   });
-  h += `</tbody><tfoot><tr><td>${t("moyenne")}</td>${R ? `<td class="reel">${nombre(moyenne(R))}</td>` : ""}`
+  h += `</tbody><tfoot><tr><td>${t("moyenne")}</td>${R ? `<td class="reel">${nombre(moyenne(R))}</td>` : ""}${B ? `<td class="groupe">${nombre(moyenne(s.bas))}</td><td>${nombre(moyenne(s.haut))}</td>` : ""}`
     + cols.map((c) => {
       if (!R) return `<td>${nombre(moyenne(s[c]))}</td>`;
       const P = paires(c), b = P.length ? moyenne(P.map(([p, r]) => p - r)) : null, rm = P.length ? moyenne(P.map(([, r]) => Math.abs(r))) : null;
       return `<td class="groupe">${nombre(moyenne(s[c]))}</td><td title="${t("biais_t")}">${signe(b)}</td>${pc(b, rm)}`;
     }).join("") + `</tr>`
-    + (R ? `<tr><td>${t(pas === "heure" ? "t_erreur_heure" : "t_erreur_quart")}</td><td class="reel">–</td>${cols.map((c) => {
+    + (R ? `<tr><td>${t(pas === "heure" ? "t_erreur_heure" : "t_erreur_quart")}</td><td class="reel">–</td>${B ? '<td class="groupe">–</td><td>–</td>' : ""}${cols.map((c) => {
       const e = erreurJour(j, c, pas), P = paires(c), rm = P.length ? moyenne(P.map(([, r]) => Math.abs(r))) : null;
       return `<td class="groupe">–</td><td>${e ? nombre(e.mae, 2) : "–"}</td><td title="${t("err_rel_t")}">${e && rm ? nombre((100 * e.mae) / rm, 2) + " %" : "–"}</td>`;
     }).join("")}</tr>` : "")
@@ -926,7 +931,7 @@ function couvFourchette(js, base, pas = "quart") {                 // part des p
   let n = 0, k = 0, l = 0, nj = 0;
   const p4 = pas === "heure" ? 4 : 1;
   for (const j of js) {
-    const f = (j.fourchettes || {})[base];
+    const f = (j.fourchettes || {})[base + (pas === "quart" ? "_q" : "")];   // (15/12/2026) à l'heure : fourchette horaire ; au quart d'heure : fourchette au quart d'heure
     if (!f || !j.reel) continue;
     nj++;
     for (let i = 0; i + p4 <= j.reel.length; i += p4) {
@@ -950,7 +955,7 @@ function menuPerf(id, codes, js) {                                   // même me
   const jr = etat.perfJours || [];
   const ligneF = (f) => { const c = couvFourchette(jr, f.code, "heure"), cq = couvFourchette(jr, f.code, "quart"); return `<label class="menu-item"><input type="checkbox" data-f="${f.code}"${etat.fourchettesPerf[f.code] ? " checked" : ""}><span class="pastille bande"></span>`
     + `<span class="menu-nom"><b>${f.lib[etat.langue]}</b><small>${etat.langue === "fr" ? "à l'heure / au quart d'heure (objectif : 80 %)" : "hourly / quarter-hourly (target: 80%)"}</small></span>`
-    + `<span class="menu-tags">${c ? `<span class="menu-err">${nombre(c.pct, 1)} % / ${nombre(cq.pct, 1)} %</span>` : ""}</span></label>`; };
+    + `<span class="menu-tags">${c ? `<span class="menu-err">${nombre(c.pct, 1)} % / ${cq ? nombre(cq.pct, 1) : "–"} %</span>` : ""}</span></label>`; };
   $(id).innerHTML = `<details class="menu-modeles" id="${id}-menu"${etat.menuPerf === id ? " open" : ""}><summary class="bouton"><span class="choix-titre">${t("modeles_menu")}</span>${resumeModeles(sel)}<span class="chevron" aria-hidden="true">▾</span></summary>`
     + `<div class="menu-liste">${tous.map(ligne).join("")}<button type="button" class="bouton-discret" id="${id}-tout">${t("m_tout")}</button>`
     + `<div class="choix-titre" style="margin-top:.6em">${etat.langue === "fr" ? "Fourchettes" : "Ranges"}</div>${FOURCHETTES.map(ligneF).join("")}</div></details>`;
@@ -1038,8 +1043,9 @@ function rendrePerformance() {
     if (!c) continue;
     const fr = etat.langue === "fr";
     h += `<tr class="ligne-fourchette"><td><span class="nom-modele"><span class="pastille bande"></span>${f.lib[etat.langue]}</span></td>`
-      + `<td colspan="8">${fr ? "Prix du marché dans la fourchette" : "Market prices inside the range"} : <b class="${Math.abs(c.pct - 80) <= 3 ? "positif" : ""}">${nombre(c.pct, 1)} %</b> ${fr ? "à l'heure" : "hourly"}, <b>${nombre(cq.pct, 1)} %</b> ${fr ? "au quart d'heure" : "quarter-hourly"} (${fr ? "objectif : 80 %" : "target: 80%"})`
-      + ` · ${fr ? "largeur moyenne" : "average width"} ${nombre(c.largeur, 1)} ${t("unite")} · ${c.n} ${fr ? "jours" : "days"}</td></tr>`;
+      + `<td colspan="8">${fr ? "Prix du marché dans la fourchette (objectif : 80 %)" : "Market prices inside the range (target: 80%)"} : `
+      + `${fr ? "fourchette horaire" : "hourly range"} <b>${nombre(c.pct, 1)} %</b> (${fr ? "largeur" : "width"} ${nombre(c.largeur, 1)} €) · `
+      + `${fr ? "fourchette au quart d'heure" : "quarter-hour range"} ${cq ? `<b>${nombre(cq.pct, 1)} %</b> (${fr ? "largeur" : "width"} ${nombre(cq.largeur, 1)} €)` : "–"} · ${c.n} ${fr ? "jours" : "days"}</td></tr>`;
   }
   resume.innerHTML = h + "</tbody>";
   courbePeriode(js, codes, vusR);
