@@ -115,9 +115,9 @@ const TXT = {
     court_E2: "Brise", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T", court_E2M: "E2M", court_E2LR: "E2LR", court_E2IA: "E2IA",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (été)",
-    tag_s1b: "secours n°1", tag_e1: "secours n°2", tag_s0: "secours n°3", tag_z: "secours n°4", tag_s5: "secours n°8", tag_ete: "secours d'été",
+    tag_b1: "secours n°1", tag_s1b: "secours n°2", tag_e1: "secours n°3", tag_s0: "secours n°4", tag_z: "secours n°5", tag_s5: "secours n°9", tag_ete: "secours d'été",
     court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
-    tag_s1: "secours n°5", tag_s2: "secours n°6", tag_s3: "secours n°7", tag_s4: "dernier recours", tag_suivi: "suivi", tag_ancien: "ancien", tag_obs: "en observation",
+    tag_s1: "secours n°6", tag_s2: "secours n°7", tag_s3: "secours n°8", tag_s4: "dernier recours", tag_suivi: "suivi", tag_ancien: "ancien", tag_obs: "en observation",
     ck_modele_manque_src: "pas de prévision : une source de données était en erreur",
     tag_non_calcule: "non calculé", avis_manque: "{m} : ce jour-là n'a pas pu être calculé, une erreur est survenue chez notre fournisseur de données. La prévision a été assurée par le modèle de secours ({p}).",
     ck_europe: "Données de marché européennes reçues", nk_europe: "Données de marché européennes",
@@ -126,10 +126,10 @@ const TXT = {
     chargement: "Impossible de charger les données.",
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
-    nom_E2: "Modèle principal",
+    nom_E2: "Modèle de secours n°1",
     nom_E2T: "Modèle en observation n°1",
     nom_E2M: "Modèle en observation n°2",
-    nom_E2LR: "Modèle en observation n°3",
+    nom_E2LR: "Modèle principal",
     nom_E2IA: "Modèle en observation n°4",
     nom_S1: "Modèle de secours n°1",
     nom_E1: "Modèle de secours n°2",
@@ -263,10 +263,10 @@ const TXT = {
     court_E2: "Brise", court_S1: "S1", court_E1: "E1", court_S0: "S0", court_E2T: "E2T", court_E2M: "E2M", court_E2LR: "E2LR", court_E2IA: "E2IA",
     court_TOUT: "Zéphyr",
     court_TOUT0: "Zéphyr (summer)",
-    tag_s1b: "fallback 1", tag_e1: "fallback 2", tag_s0: "fallback 3", tag_z: "fallback 4",
-    tag_s5: "fallback 8", tag_ete: "summer fallback",
+    tag_b1: "fallback 1", tag_s1b: "fallback 2", tag_e1: "fallback 3", tag_s0: "fallback 4", tag_z: "fallback 5",
+    tag_s5: "fallback 9", tag_ete: "summer fallback",
     court_EM: "Mistral", court_EP: "Sirocco", court_EU: "Alizé", court_EUC: "Alizé+", court_GB: "Noroît",
-    tag_s1: "fallback 5", tag_s2: "fallback 6", tag_s3: "fallback 7", tag_s4: "last resort", tag_suivi: "tracked", tag_ancien: "past", tag_obs: "under observation",
+    tag_s1: "fallback 6", tag_s2: "fallback 7", tag_s3: "fallback 8", tag_s4: "last resort", tag_suivi: "tracked", tag_ancien: "past", tag_obs: "under observation",
     ck_modele_manque_src: "no forecast: a data source was in error",
     tag_non_calcule: "not computed", avis_manque: "{m}: this day could not be computed, an error occurred at our data provider. The forecast was provided by the fallback model ({p}).",
     ck_europe: "European market data received", nk_europe: "European market data",
@@ -275,10 +275,10 @@ const TXT = {
     chargement: "Could not load the data.",
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
-    nom_E2: "Main model",
+    nom_E2: "Fallback model #1",
     nom_E2T: "Model under observation #1",
     nom_E2M: "Model under observation #2",
-    nom_E2LR: "Model under observation #3",
+    nom_E2LR: "Main model",
     nom_E2IA: "Model under observation #4",
     nom_S1: "Fallback model 1",
     nom_E1: "Fallback model 2",
@@ -302,8 +302,9 @@ const TXT = {
 };
 if (window.RECETTE) for (const l of ["fr", "en"]) Object.assign(TXT[l], window.RECETTE.txt[l]);   // recette masquée sur le site public (07/11/2026) : textes complets seulement avec infos_modeles.js
 
-const MODELES = [                                                     // modèles en service depuis le 29/10/2026 : principal puis secours
-  { code: "E2", couleur: "--s-e2", tirets: null, tag: "tag_principal" },
+const MODELES = [                                                     // modèles en service : principal puis secours ; (15/12/2026, Julien) E2LR principal, Brise secours n°1
+  { code: "E2LR", couleur: "--s-e2lr", tirets: null, tag: "tag_principal" },
+  { code: "E2", couleur: "--s-e2", tirets: null, tag: "tag_b1" },
   { code: "S1", couleur: "--s-s1", tirets: null, tag: "tag_s1b" },
   { code: "E1", couleur: "--s-e1", tirets: [6, 4], tag: "tag_e1" },
   { code: "S0", couleur: "--s-s0", tirets: [6, 4], tag: "tag_s0" },
@@ -315,13 +316,12 @@ const MODELES = [                                                     // modèle
   { code: "GR", couleur: "--s-gr", tirets: null, tag: "tag_s4" },
   { code: "E2T", couleur: "--s-e2t", tirets: [2, 3], tag: "tag_obs" },     // (06/12/2026, décision de Julien) en observation : jamais principal ni secours, sans fourchette
   { code: "E2M", couleur: "--s-e2m", tirets: [6, 3], tag: "tag_obs" },     // (06/12/2026, accord de Julien) en observation, comme E2T
-  { code: "E2LR", couleur: "--s-e2lr", tirets: [1, 2], tag: "tag_obs" },  // (11/12/2026, demande de Julien) en observation, comme E2T
   { code: "E2IA", couleur: "--s-e2ia", tirets: [8, 2, 2, 2], tag: "tag_obs" },  // (11/12/2026, demande de Julien) en observation, prévisions du matin seulement
 ];
 const MODELES_ANCIENS = [];                                           // CR, GT, EUC, GB, EMT retirés le 14/11/2026 (plus calculés ni exportés)
 const TOUS = MODELES.concat(MODELES_ANCIENS);
 const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
-               visibles: { E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, E2LR: false, E2IA: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
+               visibles: { E2LR: true, E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, E2IA: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
                etapesOuvertes: false, cleAccueil: null, graphiques: {} };
@@ -714,15 +714,15 @@ function badgeJour(iso, now) {
   return "b_passe";
 }
 const meilleurDuJour = (j, pas) => TOUS.map((m) => m.code).filter((k) => erreurJour(j, k, pas)).reduce((a, b) => (a === null || erreurJour(j, b, pas).mae < erreurJour(j, a, pas).mae ? b : a), null);
-const CHAINE = ["E2", "S1", "E1", "S0", "TOUT", "TOUT0", "EM", "EP", "EU", "GR"];                              // chaîne de repli du modèle publié
-const PRINCIPAL = "E2";                                                // (14/11/2026) E2 principal, S1 secours n°1 (connu à 11 h), E1 secours n°2 (gardé en secours, décision de Julien), S0 n°3, Zéphyr n°4
+const CHAINE = ["E2LR", "E2", "S1", "E1", "S0", "TOUT", "TOUT0", "EM", "EP", "EU", "GR"];                      // chaîne de repli du modèle publié ; (15/12/2026) E2LR principal
+const PRINCIPAL = "E2LR";                                              // (15/12/2026, Julien : « passe E2LR en principal sur le site, dès maintenant ») ; avant : "E2" (Brise), depuis le 14/11/2026                                                // (14/11/2026) E2 principal, S1 secours n°1 (connu à 11 h), E1 secours n°2 (gardé en secours, décision de Julien), S0 n°3, Zéphyr n°4
 // ancien : const PRINCIPAL = "E1";                                                // (13/11/2026) E1 est le modèle principal (avant : Zéphyr, « TOUT ») ; Zéphyr est le secours n°2 ; un autre modèle qui le remplace un jour est marqué « modèle de secours »
 const principalActuel = () => PRINCIPAL;
 function principalDe(j) {                                             // modèle affiché par défaut un jour donné : Zéphyr ; s'il manque ce jour-là, le premier secours disponible de la chaîne
   return CHAINE.find((c) => j[c]) || (TOUS.find((m) => j[m.code]) || {}).code;
 }
 const estSecours = (code, j) => code !== PRINCIPAL && code === principalDe(j);          // ce modèle remplace Zéphyr ce jour-là
-const DEBUT_PRINCIPAL = "2026-11-16";                                  // (21/11/2026) premier jour visé avec E2 en service
+const DEBUT_PRINCIPAL = "2026-12-16";                                  // (15/12/2026) premier jour visé avec E2LR principal (avant : 2026-11-16, E2)
 function publieAuLieuDuPrincipal(code, j) {                           // (21/11/2026, demande de Julien) pastille « modèle publié » : un secours a été publié alors que le service a tourné à l'heure
   if (!j.principal || j.principal === PRINCIPAL || code !== j.principal || !j.genere || j.jour < DEBUT_PRINCIPAL || !j.reel) return false;   // seulement une fois le prix réel connu (le matin, S1 est publié normalement en attendant E2)
   const g = new Date(j.genere), veille = new Date(j.jour + "T12:00:00+01:00"); veille.setDate(veille.getDate() - 1);
@@ -748,7 +748,7 @@ function comparaisonVeille(j, code, e, pas) {                         // le mod�
 }
 function blocConfiance(code, j) {                                     // (15/11/2026, essai) pastille de confiance du jour, pour E2 seulement (calculée par site_web.confiance)
   const c = j.confiance;
-  if (code !== "E2" || !c || !j.E2) return "";
+  if (code !== PRINCIPAL || !c || !j[PRINCIPAL]) return "";
   const s = etat.d && etat.d.confiance ? etat.d.confiance[c.niveau] : null;
   return `<div class="confiance-ligne" title="${t("conf_aide")}"><span class="confiance ${c.niveau}">${t("conf_" + c.niveau)}</span>`
     + (s ? `<span class="confiance-detail">${s.pct != null ? t("conf_detail_pct", { x: nombre(s.mae, 1), p: nombre(s.pct, 1), m: nombre(s.prix, 0), n: s.n }) : t("conf_detail", { x: nombre(s.mae, 1), n: s.n })}</span>` : "") + `</div>`;
