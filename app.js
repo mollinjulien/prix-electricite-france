@@ -547,21 +547,29 @@ function dsBande(bas, haut) {
 }
 const aBande = (s) => Boolean(s.bas && s.haut);                              // la fourchette existe (jours publiés en direct), autour du modèle principal
 const avecBande = (s) => etat.bandePrev && aBande(s);               // (05/12/2026, demande de Julien) fourchette réaffichée, case décochée par défaut (retirée du 27/10 au 05/12)
-function couverture(js) {                                             // (07/12/2026, Julien) part des quarts d'heure dont le prix du marché est tombé dans la fourchette
-  let n = 0, k = 0;
+function couverture(js, pas = "quart", modele = false) {             // (07/12/2026, Julien) part des prix du marché tombés dans la fourchette ; (15/12/2026) au pas choisi (quart d'heure ou heure)
+  let n = 0, k = 0;                                                   // modele = true : fourchette du modèle actuel (rejouée), sinon celle affichée ce jour-là
   for (const j of js) {
-    if (!j.bas || !j.haut || !j.reel) continue;
-    j.reel.forEach((r, i) => { const b = j.bas[i], h = j.haut[i]; if (r == null || b == null || h == null) return; n++; if (r >= b && r <= h) k++; });
+    const f = modele && (j.fourchettes || {})[PRINCIPAL] ? j.fourchettes[PRINCIPAL] : { bas: j.bas, haut: j.haut };
+    if (!f.bas || !f.haut || !j.reel) continue;
+    const pas4 = pas === "heure" ? 4 : 1;
+    for (let i = 0; i + pas4 <= j.reel.length; i += pas4) {
+      const m = (a) => { const v = a.slice(i, i + pas4); return v.some((x) => x == null) ? null : v.reduce((s, x) => s + x, 0) / v.length; };
+      const r = m(j.reel), b = m(f.bas), h = m(f.haut);
+      if (r == null || b == null || h == null) continue;
+      n++; if (r >= b && r <= h) k++;
+    }
   }
   return n ? { p: (100 * k) / n, k, n } : null;
 }
-function noteBande(j) {                                               // affichée seulement quand la case « Fourchette » est cochée
-  const fr = etat.langue === "fr", c1 = couverture([j]);
-  const c30 = couverture(jours().filter((x) => x.bas && x.haut && x.reel && x.jour <= j.jour).slice(-30));
-  const pc = (c) => `<strong>${nombre(c.p, 0)} %</strong>`;
-  const jour = c1 ? (fr ? `${pc(c1)} des quarts d'heure ce jour-là (${c1.k} sur ${c1.n})` : `${pc(c1)} of quarter-hours that day (${c1.k} of ${c1.n})`)
+function noteBande(j) {                                              // affichée seulement quand la case « Fourchette » est cochée ; (15/12/2026, Julien) résultat à l'heure ET au quart d'heure
+  const fr = etat.langue === "fr";
+  const j30 = jours().filter((x) => (x.fourchettes || x.bas) && x.reel && x.jour <= j.jour).slice(-30);   // 30 jours : fourchette du modèle actuel (sans l'ancienne méthode)
+  const pc = (c) => (c ? `<strong>${nombre(c.p, 0)} %</strong>` : "–");
+  const h1 = couverture([j], "heure"), q1 = couverture([j], "quart"), h30 = couverture(j30, "heure", true), q30 = couverture(j30, "quart", true);
+  const jour = h1 ? (fr ? `ce jour-là ${pc(h1)} des heures, ${pc(q1)} des quarts d'heure` : `that day ${pc(h1)} of hours, ${pc(q1)} of quarter-hours`)
                   : (fr ? "prix du marché pas encore connu pour ce jour" : "market price not yet known for this day");
-  const mois = c30 ? (fr ? ` · ${pc(c30)} sur les 30 derniers jours` : ` · ${pc(c30)} over the last 30 days`) : "";
+  const mois = h30 ? (fr ? ` · 30 derniers jours : ${pc(h30)} à l'heure, ${pc(q30)} au quart d'heure` : ` · last 30 days: ${pc(h30)} hourly, ${pc(q30)} quarter-hourly`) : "";
   return `<p class="note-bande"><span class="pastille bande"></span>${fr ? "Dans la fourchette" : "Inside the range"} : ${jour}${mois} <span class="note-bande-cible">(${fr ? "objectif : 80 %" : "target: 80%"})</span></p>`;
 }
 const caseBandePrev = (p) => `<label class="choix-item"><input type="checkbox" id="${p}-bande"${etat.bandePrev ? " checked" : ""}><span class="pastille bande"></span><span>${t("fourchette")}</span></label>`;
@@ -914,13 +922,19 @@ function ouvrirJour(iso) { etat.jourPrev = iso; location.hash = "#prevision/" + 
 
 /* ---------------------------------------------------------------- onglet Performance */
 const FOURCHETTES = [{ code: "E2LR", lib: { fr: "Fourchette E2LR", en: "E2LR range" } }, { code: "E2", lib: { fr: "Fourchette Brise", en: "Brise range" } }];   // (15/12/2026, demande de Julien) onglet Performance
-function couvFourchette(js, base) {                                  // part des quarts d'heure dont le prix du marché tombe dans la fourchette, et largeur moyenne
+function couvFourchette(js, base, pas = "quart") {                 // part des prix du marché dans la fourchette (au quart d'heure ou à l'heure), et largeur moyenne
   let n = 0, k = 0, l = 0, nj = 0;
+  const p4 = pas === "heure" ? 4 : 1;
   for (const j of js) {
     const f = (j.fourchettes || {})[base];
     if (!f || !j.reel) continue;
     nj++;
-    j.reel.forEach((r, i) => { const b = f.bas[i], h = f.haut[i]; if (r === null || b === null || h === null) return; n++; l += h - b; if (r >= b && r <= h) k++; });
+    for (let i = 0; i + p4 <= j.reel.length; i += p4) {
+      const m = (a) => { const v = a.slice(i, i + p4); return v.some((x) => x == null) ? null : v.reduce((s, x) => s + x, 0) / v.length; };
+      const r = m(j.reel), b = m(f.bas), h = m(f.haut);
+      if (r == null || b == null || h == null) continue;
+      n++; l += h - b; if (r >= b && r <= h) k++;
+    }
   }
   return n ? { pct: (100 * k) / n, largeur: l / n, n: nj } : null;
 }
@@ -934,9 +948,9 @@ function menuPerf(id, codes, js) {                                   // même me
     + `${err[c] ? `<span class="menu-err">${nombre(err[c].mae, 2)} €</span>` : ""}</span></label>`;
   const sel = tous.filter((c) => etat.visibles[c]);
   const jr = etat.perfJours || [];
-  const ligneF = (f) => { const c = couvFourchette(jr, f.code); return `<label class="menu-item"><input type="checkbox" data-f="${f.code}"${etat.fourchettesPerf[f.code] ? " checked" : ""}><span class="pastille bande"></span>`
-    + `<span class="menu-nom"><b>${f.lib[etat.langue]}</b><small>${etat.langue === "fr" ? "objectif : 80 % des prix dedans" : "target: 80% of prices inside"}</small></span>`
-    + `<span class="menu-tags">${c ? `<span class="menu-err">${nombre(c.pct, 1)} %</span>` : ""}</span></label>`; };
+  const ligneF = (f) => { const c = couvFourchette(jr, f.code, "heure"), cq = couvFourchette(jr, f.code, "quart"); return `<label class="menu-item"><input type="checkbox" data-f="${f.code}"${etat.fourchettesPerf[f.code] ? " checked" : ""}><span class="pastille bande"></span>`
+    + `<span class="menu-nom"><b>${f.lib[etat.langue]}</b><small>${etat.langue === "fr" ? "à l'heure / au quart d'heure (objectif : 80 %)" : "hourly / quarter-hourly (target: 80%)"}</small></span>`
+    + `<span class="menu-tags">${c ? `<span class="menu-err">${nombre(c.pct, 1)} % / ${nombre(cq.pct, 1)} %</span>` : ""}</span></label>`; };
   $(id).innerHTML = `<details class="menu-modeles" id="${id}-menu"${etat.menuPerf === id ? " open" : ""}><summary class="bouton"><span class="choix-titre">${t("modeles_menu")}</span>${resumeModeles(sel)}<span class="chevron" aria-hidden="true">▾</span></summary>`
     + `<div class="menu-liste">${tous.map(ligne).join("")}<button type="button" class="bouton-discret" id="${id}-tout">${t("m_tout")}</button>`
     + `<div class="choix-titre" style="margin-top:.6em">${etat.langue === "fr" ? "Fourchettes" : "Ranges"}</div>${FOURCHETTES.map(ligneF).join("")}</div></details>`;
@@ -1020,12 +1034,12 @@ function rendrePerformance() {
       + `<td>${nj ? nombre((100 * victoires[c]) / nj, 0) + " %" : "–"}</td><td>${c === "hier" ? "–" : `<span class="${s.mae < sh.mae ? "positif" : ""}">${signe((100 * (sh.mae - s.mae)) / sh.mae, 0)} %</span>`}</td></tr>`;
   }
   for (const f of FOURCHETTES) {                                             // (15/12/2026, demande de Julien) fourchettes cochées : part des prix dedans, toujours au quart d'heure
-    const c = etat.fourchettesPerf[f.code] ? couvFourchette(js, f.code) : null;
+    const c = etat.fourchettesPerf[f.code] ? couvFourchette(js, f.code, "heure") : null, cq = c ? couvFourchette(js, f.code, "quart") : null;
     if (!c) continue;
     const fr = etat.langue === "fr";
     h += `<tr class="ligne-fourchette"><td><span class="nom-modele"><span class="pastille bande"></span>${f.lib[etat.langue]}</span></td>`
-      + `<td colspan="8"><b class="${Math.abs(c.pct - 80) <= 3 ? "positif" : ""}">${nombre(c.pct, 1)} %</b> ${fr ? "des prix du marché dans la fourchette (objectif : 80 %)" : "of market prices inside the range (target: 80%)"}`
-      + ` · ${fr ? "largeur moyenne" : "average width"} ${nombre(c.largeur, 1)} ${t("unite")} · ${c.n} ${fr ? "jours, au quart d'heure" : "days, quarter-hourly"}</td></tr>`;
+      + `<td colspan="8">${fr ? "Prix du marché dans la fourchette" : "Market prices inside the range"} : <b class="${Math.abs(c.pct - 80) <= 3 ? "positif" : ""}">${nombre(c.pct, 1)} %</b> ${fr ? "à l'heure" : "hourly"}, <b>${nombre(cq.pct, 1)} %</b> ${fr ? "au quart d'heure" : "quarter-hourly"} (${fr ? "objectif : 80 %" : "target: 80%"})`
+      + ` · ${fr ? "largeur moyenne" : "average width"} ${nombre(c.largeur, 1)} ${t("unite")} · ${c.n} ${fr ? "jours" : "days"}</td></tr>`;
   }
   resume.innerHTML = h + "</tbody>";
   courbePeriode(js, codes, vusR);
