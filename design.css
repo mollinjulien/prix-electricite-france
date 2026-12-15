@@ -12,7 +12,8 @@
   --wash: #f5f7fb;
   --surbrillance: #eaf0ff;
   --s-tout: #6a1194;   /* (09/12/2026, Julien) Zéphyr en violet, comme les prévisions J+7 */
-  --s-e2: #e96320;     /* (09/12/2026, Julien) Brise (E2) en orange */
+  --s-e2lr: #e96320;   /* (15/12/2026, Julien) E2LR, principal, en orange (avant : Brise) */
+  --s-e2: #4d7c0f;     /* (15/12/2026, Julien) Brise (E2), secours n°1, en vert */
   --s-e2t: #0e7490;
   --s-emt: #4665ce;
   --s-em: #637694;
@@ -49,7 +50,7 @@
 :root[data-theme="dark"] {
   --page: #0c1427; --surface: #151f35; --ink: #edf2ff; --ink-2: #c5cee0; --muted: #a0adc6;
   --grid: #2b3650; --axis: #485671; --border: #2a3750; --wash: #1a2740; --surbrillance: #243b63;
-  --s-tout: #c77dff; --s-e2: #ff9b5f; --s-e2t: #22b8cf; --s-emt: #91a8ff; --s-em: #a6b8da; --s-ep: #5bc5d0; --s-eu: #87a9ff;
+  --s-tout: #c77dff; --s-e2lr: #ff9b5f; --s-e2: #a3e635; --s-e2t: #22b8cf; --s-emt: #91a8ff; --s-em: #a6b8da; --s-ep: #5bc5d0; --s-eu: #87a9ff;
   --s-euc: #bd9ce6; --s-gb: #d8b358; --s-gr: #a9b5ca; --s-cr: #f29c83; --s-gt: #6bc8ad;
   --s-sol: #f3c456; --s-eol: #b49bf3; --s-sol-reel: #ffe49a; --s-sol-rte: #8cbcf5;
   --s-eol-reel: #ddd0ff; --s-eol-rte: #4f86d8; --bande: rgba(138,171,255,.16);
