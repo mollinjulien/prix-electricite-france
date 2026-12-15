@@ -131,15 +131,15 @@ const TXT = {
     nom_E2M: "Modèle en observation n°2",
     nom_E2LR: "Modèle principal",
     nom_E2IA: "Modèle en observation n°4",
-    nom_S1: "Modèle de secours n°1",
-    nom_E1: "Modèle de secours n°2",
-    nom_S0: "Modèle de secours n°3",
-    nom_TOUT: "Modèle de secours n°4",
+    nom_S1: "Modèle de secours n°2",
+    nom_E1: "Modèle de secours n°3",
+    nom_S0: "Modèle de secours n°4",
+    nom_TOUT: "Modèle de secours n°5",
     nom_TOUT0: "Secours d'été de Zéphyr",
-    nom_EM: "Modèle de secours n°5",
-    nom_EP: "Modèle de secours n°6",
-    nom_EU: "Modèle de secours n°7",
-    nom_GB: "Modèle de secours n°8",
+    nom_EM: "Modèle de secours n°6",
+    nom_EP: "Modèle de secours n°7",
+    nom_EU: "Modèle de secours n°8",
+    nom_GB: "Modèle de secours n°9",
     nom_GR: "Modèle de dernier recours",
     nom_EMT: "Modèle suivi n°1",
     nom_EMT0: "Secours d'été du modèle suivi n°1",
@@ -275,20 +275,20 @@ const TXT = {
     chargement: "Could not load the data.",
     unite: "€/MWh",
       // recette masquée (07/11/2026) : noms et textes neutres, remplacés par ceux de infos_modeles.js quand ce fichier est chargé
-    nom_E2: "Fallback model #1",
+    nom_E2: "Fallback model 1",
     nom_E2T: "Model under observation #1",
     nom_E2M: "Model under observation #2",
     nom_E2LR: "Main model",
     nom_E2IA: "Model under observation #4",
-    nom_S1: "Fallback model 1",
-    nom_E1: "Fallback model 2",
-    nom_S0: "Fallback model 3",
-    nom_TOUT: "Fallback model 4",
+    nom_S1: "Fallback model 2",
+    nom_E1: "Fallback model 3",
+    nom_S0: "Fallback model 4",
+    nom_TOUT: "Fallback model 5",
     nom_TOUT0: "Summer fallback of Zéphyr",
-    nom_EM: "Fallback model 5",
-    nom_EP: "Fallback model 6",
-    nom_EU: "Fallback model 7",
-    nom_GB: "Fallback model 8",
+    nom_EM: "Fallback model 6",
+    nom_EP: "Fallback model 7",
+    nom_EU: "Fallback model 8",
+    nom_GB: "Fallback model 9",
     nom_GR: "Last-resort model",
     nom_EMT: "Tracked model 1",
     nom_EMT0: "Summer fallback of tracked model 1",
@@ -324,7 +324,7 @@ const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPr
                visibles: { E2LR: true, E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, E2IA: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
-               etapesOuvertes: false, cleAccueil: null, graphiques: {} };
+               etapesOuvertes: false, cleAccueil: null, graphiques: {}, fourchettesPerf: { E2LR: true, E2: false }, perfJours: [] };
 
 /* ---------------------------------------------------------------- outils */
 const $ = (id) => document.getElementById(id);
@@ -913,6 +913,17 @@ function rendrePrevision() {
 function ouvrirJour(iso) { etat.jourPrev = iso; location.hash = "#prevision/" + iso; }
 
 /* ---------------------------------------------------------------- onglet Performance */
+const FOURCHETTES = [{ code: "E2LR", lib: { fr: "Fourchette E2LR", en: "E2LR range" } }, { code: "E2", lib: { fr: "Fourchette Brise", en: "Brise range" } }];   // (15/12/2026, demande de Julien) onglet Performance
+function couvFourchette(js, base) {                                  // part des quarts d'heure dont le prix du marché tombe dans la fourchette, et largeur moyenne
+  let n = 0, k = 0, l = 0, nj = 0;
+  for (const j of js) {
+    const f = (j.fourchettes || {})[base];
+    if (!f || !j.reel) continue;
+    nj++;
+    j.reel.forEach((r, i) => { const b = f.bas[i], h = f.haut[i]; if (r === null || b === null || h === null) return; n++; l += h - b; if (r >= b && r <= h) k++; });
+  }
+  return n ? { pct: (100 * k) / n, largeur: l / n, n: nj } : null;
+}
 function menuPerf(id, codes, js) {                                   // même menu déroulant que l'onglet Prévision : principal mis en avant, meilleur de la période, erreur de chaque modèle
   const tous = codes.concat(REPERES), princ = principalActuel();
   const err = Object.fromEntries(tous.map((c) => [c, js.length ? stats(js, c) : null]));
@@ -922,11 +933,17 @@ function menuPerf(id, codes, js) {                                   // même me
     + `<span class="menu-tags">${c === princ ? `<span class="etiquette principal">${t("tag_principal")}</span>` : ""}${c === best ? `<span class="etiquette meilleur">${t("m_meilleur_p")}</span>` : ""}`
     + `${err[c] ? `<span class="menu-err">${nombre(err[c].mae, 2)} €</span>` : ""}</span></label>`;
   const sel = tous.filter((c) => etat.visibles[c]);
+  const jr = etat.perfJours || [];
+  const ligneF = (f) => { const c = couvFourchette(jr, f.code); return `<label class="menu-item"><input type="checkbox" data-f="${f.code}"${etat.fourchettesPerf[f.code] ? " checked" : ""}><span class="pastille bande"></span>`
+    + `<span class="menu-nom"><b>${f.lib[etat.langue]}</b><small>${etat.langue === "fr" ? "objectif : 80 % des prix dedans" : "target: 80% of prices inside"}</small></span>`
+    + `<span class="menu-tags">${c ? `<span class="menu-err">${nombre(c.pct, 1)} %</span>` : ""}</span></label>`; };
   $(id).innerHTML = `<details class="menu-modeles" id="${id}-menu"${etat.menuPerf === id ? " open" : ""}><summary class="bouton"><span class="choix-titre">${t("modeles_menu")}</span>${resumeModeles(sel)}<span class="chevron" aria-hidden="true">▾</span></summary>`
-    + `<div class="menu-liste">${tous.map(ligne).join("")}<button type="button" class="bouton-discret" id="${id}-tout">${t("m_tout")}</button></div></details>`;
+    + `<div class="menu-liste">${tous.map(ligne).join("")}<button type="button" class="bouton-discret" id="${id}-tout">${t("m_tout")}</button>`
+    + `<div class="choix-titre" style="margin-top:.6em">${etat.langue === "fr" ? "Fourchettes" : "Ranges"}</div>${FOURCHETTES.map(ligneF).join("")}</div></details>`;
   const menu = $(id + "-menu");
   menu.addEventListener("toggle", () => { etat.menuPerf = menu.open ? id : etat.menuPerf === id ? null : etat.menuPerf; });
-  menu.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => { etat.visibles[inp.dataset.c] = inp.checked; etat.menuPerf = id; rendrePerformance(); }));
+  menu.querySelectorAll("input[data-c]").forEach((inp) => inp.addEventListener("change", () => { etat.visibles[inp.dataset.c] = inp.checked; etat.menuPerf = id; rendrePerformance(); }));
+  menu.querySelectorAll("input[data-f]").forEach((inp) => inp.addEventListener("change", () => { etat.fourchettesPerf[inp.dataset.f] = inp.checked; etat.menuPerf = id; rendrePerformance(); }));
   $(id + "-tout").addEventListener("click", () => { for (const c of codes) etat.visibles[c] = true; etat.menuPerf = id; rendrePerformance(); });
 }
 function periodePrecise() {                                          // « Dates précises » : choix du premier et du dernier jour de la comparaison (09/11/2026)
@@ -978,6 +995,7 @@ function rendrePerformance() {
   if (etat.periodePerf === "direct") js = js.filter((j) => j.source === "direct");
   if (etat.periodePerf === "dates") js = js.filter((j) => j.jour >= etat.perfDu && j.jour <= etat.perfAu);
   segments("perf-pas", [["quart", t("pf_quart")], ["heure", t("pf_heure")], ["jour", t("pf_jour")]], etat.pasPerf, (v) => { etat.pasPerf = v; rendrePerformance(); });
+  etat.perfJours = js;                                                       // (15/12/2026) pour le taux des fourchettes du menu
   const jp = aggJours(js, etat.pasPerf);                                     // jours regroupés au pas choisi : sert au tableau de synthèse seulement
   const codes = TOUS.map((m) => m.code).filter((c) => js.some((j) => j[c]));   // seulement les modèles qui ont des prévisions sur la période (TOUT0 / EMT0 : calculés seulement si le run de 6 h manque)
   for (const id of ["perf-choix", "perf-choix2"]) menuPerf(id, codes, jp);
@@ -1000,6 +1018,14 @@ function rendrePerformance() {
     const m = TOUS.find((x) => x.code === c);
     h += `<tr${c === best ? ' class="meilleur"' : ""}><td><span class="nom-modele" title="${nomModele(c)}">${pastille(c)}${courtModele(c)}${m ? etiquette(m) : ""}</span></td><td>${nombre(s.mae, 2)} ${t("unite")}</td><td>${nombre(s.rel, 2)} %</td><td>${signe(s.biais)}</td><td>${nombre(s.rmse)}</td><td>${nombre(correlations(jp, c).r, 2)}</td><td>${etat.pasPerf === "jour" ? "–" : nombre(correlations(jp, c).rj, 2)}</td>`
       + `<td>${nj ? nombre((100 * victoires[c]) / nj, 0) + " %" : "–"}</td><td>${c === "hier" ? "–" : `<span class="${s.mae < sh.mae ? "positif" : ""}">${signe((100 * (sh.mae - s.mae)) / sh.mae, 0)} %</span>`}</td></tr>`;
+  }
+  for (const f of FOURCHETTES) {                                             // (15/12/2026, demande de Julien) fourchettes cochées : part des prix dedans, toujours au quart d'heure
+    const c = etat.fourchettesPerf[f.code] ? couvFourchette(js, f.code) : null;
+    if (!c) continue;
+    const fr = etat.langue === "fr";
+    h += `<tr class="ligne-fourchette"><td><span class="nom-modele"><span class="pastille bande"></span>${f.lib[etat.langue]}</span></td>`
+      + `<td colspan="8"><b class="${Math.abs(c.pct - 80) <= 3 ? "positif" : ""}">${nombre(c.pct, 1)} %</b> ${fr ? "des prix du marché dans la fourchette (objectif : 80 %)" : "of market prices inside the range (target: 80%)"}`
+      + ` · ${fr ? "largeur moyenne" : "average width"} ${nombre(c.largeur, 1)} ${t("unite")} · ${c.n} ${fr ? "jours, au quart d'heure" : "days, quarter-hourly"}</td></tr>`;
   }
   resume.innerHTML = h + "</tbody>";
   courbePeriode(js, codes, vusR);
