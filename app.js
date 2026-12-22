@@ -330,11 +330,11 @@ const TOUS = MODELES.concat(MODELES_ANCIENS);
 // L'un d'eux ne s'affiche que le jour où c'est LUI la prévision publiée (secours, ou S1 entre 11 h et 11 h 50).
 const CACHES = ["S1", "E1", "S0", "EM", "EP", "EU", "GR", "E2T", "E2M"];
 const montre = (code, j) => !CACHES.includes(code) || Boolean(j && j[code] && code === principalDe(j));
-const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
+const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false, bandeE4: false,
                visibles: { E2LR: true, E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, E2IA: false, E3LR: false, E4LR: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
                pasPrev: { haut: "quart", bas: "quart" }, pasHist: "quart", pasPlage: "heure", periodePerf: "7", pasPerf: "heure", jourProd: null,
-               etapesOuvertes: false, cleAccueil: null, graphiques: {}, fourchettesPerf: { E2LR: true, E2: false }, perfJours: [] };
+               etapesOuvertes: false, cleAccueil: null, graphiques: {}, fourchettesPerf: { E2LR: true, E2: false, E4LR: false }, perfJours: [] };
 
 /* ---------------------------------------------------------------- outils */
 const $ = (id) => document.getElementById(id);
@@ -390,9 +390,11 @@ function parHeure(serie, heures) {                                   // moyenne 
 function heuresLabels(heures) { return [...new Set(heures.map((h) => h.slice(0, 2)))].map((h) => h + (etat.langue === "fr" ? " h" : ":00")); }
 function series(j, pas) {                                           // séries d'un jour, au quart d'heure ou à l'heure
   const cles = ["reel", ...REPERES, "bas", "haut", ...TOUS.map((m) => m.code)];
-  if (pas === "quart") return { labels: j.heures, ...Object.fromEntries(cles.map((k) => [k, j[k] || null])), ...(j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : {}) };   // (15/12/2026) au quart d'heure : fourchette au quart d'heure quand elle existe
-  return { labels: heuresLabels(j.heures), ...Object.fromEntries(cles.map((k) => [k, parHeure(j[k], j.heures)])) };
+  const e4 = etat.bandeE4 && aBandeE4(j) ? (pas === "quart" && j.fourchettes.E4LR_q) || j.fourchettes.E4LR : null;      // (23/12/2026, demande de Julien) fourchette d'E4LR à la place de celle du modèle principal
+  if (pas === "quart") return { labels: j.heures, ...Object.fromEntries(cles.map((k) => [k, j[k] || null])), ...(e4 ? { bas: e4.bas, haut: e4.haut } : j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : {}) };   // (15/12/2026) au quart d'heure : fourchette au quart d'heure quand elle existe
+  return { labels: heuresLabels(j.heures), ...Object.fromEntries(cles.map((k) => [k, parHeure(j[k], j.heures)])), ...(e4 ? { bas: parHeure(e4.bas, j.heures), haut: parHeure(e4.haut, j.heures) } : {}) };
 }
+const aBandeE4 = (j) => Boolean(j.E4LR && j.fourchettes && j.fourchettes.E4LR);
 
 function erreurJour(j, code, pas) {                                 // erreur moyenne d'un jour : au quart d'heure (calculée par site_web.py) ou à l'heure (moyennes horaires du prévu et du marché)
   if (!j.reel || !j[code]) return null;
@@ -556,12 +558,12 @@ function dsBande(bas, haut) {
           { label: t("fourchette"), data: haut, borderWidth: 0, pointRadius: 0, backgroundColor: css("--bande"), borderColor: css("--bande"), fill: "-1" }];
 }
 const aBande = (s) => Boolean(s.bas && s.haut);                              // la fourchette existe (jours publiés en direct), autour du modèle principal
-const avecBande = (s) => etat.bandePrev && aBande(s);               // (05/12/2026, demande de Julien) fourchette réaffichée, case décochée par défaut (retirée du 27/10 au 05/12)
-function couverture(js, pas = "quart", modele = false) {             // (07/12/2026, Julien) part des prix du marché tombés dans la fourchette ; (15/12/2026) au pas choisi (quart d'heure ou heure)
+const avecBande = (s) => (etat.bandePrev || etat.bandeE4) && aBande(s);               // (05/12/2026, demande de Julien) fourchette réaffichée, case décochée par défaut (retirée du 27/10 au 05/12)
+function couverture(js, pas = "quart", modele = false, base = null) {             // (07/12/2026, Julien) part des prix du marché tombés dans la fourchette ; (15/12/2026) au pas choisi (quart d'heure ou heure)
   let n = 0, k = 0;                                                   // modele = true : fourchette du modèle actuel (rejouée), sinon celle affichée ce jour-là
   for (const j of js) {
-    const fq = (j.fourchettes || {})[PRINCIPAL + (pas === "quart" ? "_q" : "")];      // (15/12/2026) fourchette horaire jugée à l'heure, fourchette au quart d'heure jugée au quart d'heure
-    const f = modele && fq ? fq : pas === "quart" && j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : { bas: j.bas, haut: j.haut };
+    const fq = (j.fourchettes || {})[(base || PRINCIPAL) + (pas === "quart" ? "_q" : "")];      // (15/12/2026) fourchette horaire jugée à l'heure, fourchette au quart d'heure jugée au quart d'heure
+    const f = base ? fq || {} : modele && fq ? fq : pas === "quart" && j.bas_q ? { bas: j.bas_q, haut: j.haut_q } : { bas: j.bas, haut: j.haut };
     if (!f.bas || !f.haut || !j.reel) continue;
     const pas4 = pas === "heure" ? 4 : 1;
     for (let i = 0; i + pas4 <= j.reel.length; i += pas4) {
@@ -577,13 +579,15 @@ function noteBande(j) {                                              // affiché
   const fr = etat.langue === "fr";
   const j30 = jours().filter((x) => (x.fourchettes || x.bas) && x.reel && x.jour <= j.jour).slice(-30);   // 30 jours : fourchette du modèle actuel (sans l'ancienne méthode)
   const pc = (c) => (c ? `<strong>${nombre(c.p, 0)} %</strong>` : "–");
-  const h1 = couverture([j], "heure"), q1 = couverture([j], "quart"), h30 = couverture(j30, "heure", true), q30 = couverture(j30, "quart", true);
+  const base = etat.bandeE4 && aBandeE4(j) ? "E4LR" : null;
+  const h1 = couverture([j], "heure", false, base), q1 = couverture([j], "quart", false, base), h30 = couverture(j30, "heure", true, base), q30 = couverture(j30, "quart", true, base);
   const jour = h1 ? (fr ? `ce jour-là ${pc(h1)} des heures, ${pc(q1)} des quarts d'heure` : `that day ${pc(h1)} of hours, ${pc(q1)} of quarter-hours`)
                   : (fr ? "prix du marché pas encore connu pour ce jour" : "market price not yet known for this day");
   const mois = h30 ? (fr ? ` · 30 derniers jours : ${pc(h30)} à l'heure, ${pc(q30)} au quart d'heure` : ` · last 30 days: ${pc(h30)} hourly, ${pc(q30)} quarter-hourly`) : "";
-  return `<p class="note-bande"><span class="pastille bande"></span>${fr ? "Dans la fourchette" : "Inside the range"} : ${jour}${mois} <span class="note-bande-cible">(${fr ? "objectif : 80 %" : "target: 80%"})</span></p>`;
+  return `<p class="note-bande"><span class="pastille bande"></span>${fr ? `Dans la fourchette${base ? " d'E4LR" : ""}` : `Inside the ${base ? "E4LR " : ""}range`} : ${jour}${mois} <span class="note-bande-cible">(${fr ? "objectif : 80 %" : "target: 80%"})</span></p>`;
 }
 const caseBandePrev = (p) => `<label class="choix-item"><input type="checkbox" id="${p}-bande"${etat.bandePrev ? " checked" : ""}><span class="pastille bande"></span><span>${t("fourchette")}</span></label>`;
+const caseBandeE4 = (p) => `<label class="choix-item"><input type="checkbox" id="${p}-bande-e4"${etat.bandeE4 ? " checked" : ""}><span class="pastille bande"></span><span>${etat.langue === "fr" ? "Fourchette E4LR" : "E4LR range"}</span></label>`;
 function optionsJour(s) {                                            // infobulle : la fourchette donne ses deux bornes sur une ligne
   const o = options(13);
   if (!avecBande(s)) return o;
@@ -900,7 +904,7 @@ function rendreBlocJour(cote, iso, j, now) {
   const avis = sans.length ? `<p class="avis-source">${t("avis_manque", { m: sans.map(courtModele).join(", "), p: courtModele(principalDe(j)) })}</p>` : "";
   el.innerHTML = tete("") + bloc
     + `<div class="tuiles">${tuilesJour(j, pas)}</div>`
-    + `<div class="carte"><div class="barre-outils"><div class="outils-gauche">${nav}${menuModeles(p, j, pas)}${aBande(s) ? caseBandePrev(p) : ""}</div><div class="segments" id="${p}-pas" role="group"></div></div>`
+    + `<div class="carte"><div class="barre-outils"><div class="outils-gauche">${nav}${menuModeles(p, j, pas)}${j.bas && j.haut ? caseBandePrev(p) : ""}${aBandeE4(j) ? caseBandeE4(p) : ""}</div><div class="segments" id="${p}-pas" role="group"></div></div>`
     + (avecBande(s) ? noteBande(j) : "") + avis + `<ul class="legende-courbes">${legende}</ul>`
     + `<div class="duo"><div class="cadre-table"><table id="${p}-table" class="table-donnees"></table></div>`
     + `<div class="graphique"><canvas id="${p}-graphique" role="img" aria-label="${t("prix_du", { d: dateLongue(iso) })}"></canvas></div></div>`
@@ -918,7 +922,13 @@ function rendreBlocJour(cote, iso, j, now) {
   }));
   $(p + "-reset").addEventListener("click", () => { etat.selPrev = null; rendreBloc(cote, iso, j, maintenantParis()); });
   const cb = $(p + "-bande");
-  if (cb) cb.addEventListener("change", () => { etat.bandePrev = cb.checked; rendreBloc(cote, iso, j, maintenantParis()); });
+  if (cb) cb.addEventListener("change", () => { etat.bandePrev = cb.checked; if (cb.checked) etat.bandeE4 = false; rendreBloc(cote, iso, j, maintenantParis()); });
+  const cb4 = $(p + "-bande-e4");                                      // une seule fourchette à la fois ; la courbe d'E4LR est affichée avec la sienne
+  if (cb4) cb4.addEventListener("change", () => {
+    etat.bandeE4 = cb4.checked;
+    if (cb4.checked) { etat.bandePrev = false; const L = selectionDuJour(j); if (!L.includes("E4LR")) etat.selPrev = L.concat("E4LR"); }
+    rendreBloc(cote, iso, j, maintenantParis());
+  });
   tablePrix(p + "-table", s, j, pas);
   lier(dessiner(p + "-graphique", { type: "line", data: { labels: s.labels, datasets: dsJour(s, j) }, options: optionsJour(s), plugins: [curseur] }), p + "-table");
 }
@@ -937,7 +947,7 @@ function rendrePrevision() {
 function ouvrirJour(iso) { etat.jourPrev = iso; location.hash = "#prevision/" + iso; }
 
 /* ---------------------------------------------------------------- onglet Performance */
-const FOURCHETTES = [{ code: "E2LR", lib: { fr: "Fourchette E2LR", en: "E2LR range" } }, { code: "E2", lib: { fr: "Fourchette Brise", en: "Brise range" } }];   // (15/12/2026, demande de Julien) onglet Performance
+const FOURCHETTES = [{ code: "E2LR", lib: { fr: "Fourchette E2LR", en: "E2LR range" } }, { code: "E2", lib: { fr: "Fourchette Brise", en: "Brise range" } }, { code: "E4LR", lib: { fr: "Fourchette E4LR", en: "E4LR range" } }];   // (15/12/2026, demande de Julien) onglet Performance
 function couvFourchette(js, base, pas = "quart") {                 // part des prix du marché dans la fourchette (au quart d'heure ou à l'heure), et largeur moyenne
   let n = 0, k = 0, l = 0, nj = 0;
   const p4 = pas === "heure" ? 4 : 1;
