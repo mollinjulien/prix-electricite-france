@@ -57,7 +57,7 @@ const TXT = {
     clic_jour: "Cliquez sur une ligne pour ouvrir ce jour dans le détail.",
     date: "Date", source: "Source", rejeu: "rejeu", direct: "direct", meilleur: "meilleur",
     prevu_moyen: "prévu", erreur_court: "erreur", moyenne_periode: "Moyenne de la période",
-    intro_perf: "Erreur de chaque modèle par rapport au prix du marché, au quart d'heure. Plus c'est bas, mieux c'est. L'erreur relative rapporte la somme des erreurs à la somme des prix. Deux repères naïfs, sans modèle, servent de comparaison : « Veille » (même quart d'heure la veille) et « Même jour sem. d'avant » (même quart d'heure, le même jour de la semaine précédente : un mardi est comparé au mardi d'avant). Le gain se mesure contre la veille. La corrélation (de −1 à 1, 1 = parfait) dit si le modèle suit bien les hausses et les baisses du prix, sans tenir compte du niveau ; « Corrél. jour » = moyenne des corrélations de chaque jour sur ses quarts d'heure.",
+    intro_perf: "Erreur de chaque modèle par rapport au prix du marché, au quart d'heure. Plus c'est bas, mieux c'est. L'erreur relative rapporte la somme des erreurs à la somme des prix. Un repère naïf, sans modèle, sert de comparaison : « Veille » (même quart d'heure la veille). Le gain se mesure contre la veille. La corrélation (de −1 à 1, 1 = parfait) dit si le modèle suit bien les hausses et les baisses du prix, sans tenir compte du niveau ; « Corrél. jour » = moyenne des corrélations de chaque jour sur ses quarts d'heure.",
     pf_pas_titre: "Erreur calculée", pf_quart: "Au quart d'heure", pf_heure: "À l'heure", pf_jour: "Par jour", pf_note_pas: "Prévision et prix du marché sont moyennés par {u} avant de calculer l'écart : plus la durée est longue, plus les erreurs se compensent.", u_heure: "heure", u_jour: "journée", pf_dates: "Dates précises", jours_h: "{n} jours = {h} heures", pf_du: "du", pf_au: "au", pf_tout: "Tout l'historique", pf_30: "30 derniers jours", pf_direct: "Depuis la mise en ligne",
     aucun_direct: "Pas encore de jour prévu en direct : les premières prévisions publiées commencent le {d}.",
     c_corr: "Corrélation", c_corr_j: "Corrél. jour", corr_court: "corrélation {r}",
@@ -207,7 +207,7 @@ const TXT = {
     clic_jour: "Click a row to open that day in detail.",
     date: "Date", source: "Source", rejeu: "replay", direct: "live", meilleur: "best",
     prevu_moyen: "forecast", erreur_court: "error", moyenne_periode: "Period average",
-    intro_perf: "Error of each model against the market price, per quarter-hour. Lower is better. The relative error divides the sum of errors by the sum of prices. Two naive benchmarks, with no model, serve as references: \"Day before\" (same quarter-hour the day before) and \"Same day last week\" (same quarter-hour, same weekday of the previous week: a Tuesday is compared with the previous Tuesday). The gain is measured against the day before. The correlation (−1 to 1, 1 = perfect) tells whether the model follows the price ups and downs, regardless of level; \"Day corr.\" = average of each day's correlation over its quarter-hours.",
+    intro_perf: "Error of each model against the market price, per quarter-hour. Lower is better. The relative error divides the sum of errors by the sum of prices. One naive benchmark, with no model, serves as a reference: \"Day before\" (same quarter-hour the day before). The gain is measured against the day before. The correlation (−1 to 1, 1 = perfect) tells whether the model follows the price ups and downs, regardless of level; \"Day corr.\" = average of each day's correlation over its quarter-hours.",
     pf_pas_titre: "Error computed", pf_quart: "Per quarter-hour", pf_heure: "Per hour", pf_jour: "Per day", pf_note_pas: "Forecast and market price are averaged over each {u} before the gap is computed: the longer the span, the more the errors cancel out.", u_heure: "hour", u_jour: "day", pf_dates: "Custom dates", jours_h: "{n} days = {h} hours", pf_du: "from", pf_au: "to", pf_tout: "Full history", pf_30: "Last 30 days", pf_direct: "Since going live",
     aucun_direct: "No live day yet: the first published forecasts start on {d}.",
     c_corr: "Correlation", c_corr_j: "Daily correl.", corr_court: "correlation {r}",
@@ -326,6 +326,10 @@ const MODELES = [                                                     // modèle
 ];
 const MODELES_ANCIENS = [];                                           // CR, GT, EUC, GB, EMT retirés le 14/11/2026 (plus calculés ni exportés)
 const TOUS = MODELES.concat(MODELES_ANCIENS);
+// (22/12/2026, demande de Julien : moins de modèles) retirés des menus, de Performance et de la liste des étapes ; toujours calculés chaque matin.
+// L'un d'eux ne s'affiche que le jour où c'est LUI la prévision publiée (secours, ou S1 entre 11 h et 11 h 50).
+const CACHES = ["S1", "E1", "S0", "EM", "EP", "EU", "GR", "E2T", "E2M"];
+const montre = (code, j) => !CACHES.includes(code) || Boolean(j && j[code] && code === principalDe(j));
 const etat = { d: null, langue: "fr", onglet: "prevision", jourPrev: null, selPrev: null, menuOuvert: false, bandePrev: false,
                visibles: { E2LR: true, E2: true, S1: false, E1: false, S0: false, TOUT: true, TOUT0: false, EM: false, EP: false, EU: false, GR: false, E2T: false, E2M: false, E2IA: false, E3LR: false, E4LR: false, hier: true, sem: false, bande: true },   // par défaut (Performance) : Zéphyr et les deux repères naïfs (09/11/2026)
                prodVisibles: { sol: true, eol: true, rte: true, veille: true },                          // cases Solaire / Éolien de l'onglet Production          // cases à cocher, communes à tous les tableaux et graphiques
@@ -363,17 +367,17 @@ function maintenantParis() {
 }
 const css = (nom) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
 const moyenne = (a) => { const v = (a || []).filter((x) => x !== null && x !== undefined); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
-const REPERES = ["hier", "sem"];                                     // repères naïfs : veille et semaine d'avant
+const REPERES = ["hier"];                                            // repère naïf : la veille ; « sem » (même jour de la semaine d'avant) retiré le 22/12/2026 (demande de Julien)
 const nomModele = (code) => (REPERES.includes(code) ? t(code) : t("nom_" + code));
 const courtModele = (code) => (REPERES.includes(code) ? t(code + "_court") : t("court_" + code));
 const jours = () => etat.d.jours;
 const joursAvecPrix = () => jours().filter((j) => j.reel);
 const jourDe = (iso) => jours().find((j) => j.jour === iso);
-const modelesDuJour = (j) => MODELES.filter((m) => j[m.code]);
+const modelesDuJour = (j) => MODELES.filter((m) => j[m.code] && montre(m.code, j));
 const visibles = (j) => TOUS.filter((m) => j[m.code] && etat.visibles[m.code]);
 const colonnes = (j) => visibles(j).map((m) => m.code).concat(REPERES.filter((r) => etat.visibles[r] && j[r]));   // séries cochées d'un jour, repères naïfs compris
 function meilleur(j, parmi) {                                        // modèle à la plus petite erreur moyenne du jour (parmi les modèles en service, ou la liste `parmi`)
-  const c = (parmi || TOUS.map((m) => m.code)).filter((k) => j[k] && j.erreurs && j.erreurs[k]);
+  const c = (parmi || TOUS.map((m) => m.code).filter((k) => montre(k, j))).filter((k) => j[k] && j.erreurs && j.erreurs[k]);
   return c.length ? c.reduce((a, b) => (j.erreurs[b].mae < j.erreurs[a].mae ? b : a)) : null;
 }
 
@@ -682,6 +686,7 @@ function etapesJour(j) {
     else ajout("calculs", "info", t("nk_prod"), t("ck_inconnu"));
   }
   for (const m of MODELES) {
+    if (!montre(m.code, j)) continue;                                   // (22/12/2026) modèle retiré du site
     if (j.manques && j.manques[m.code]) { ajout("calculs", "alerte", t("nk_modele", { m: courtModele(m.code) }), t("ck_modele_manque_src")); continue; }   // 06/11/2026 : source de données en erreur
     if (m.code === "TOUT0" && !j.TOUT0) continue;                       // secours d'été : affiché seulement le jour où il sert
     if (m.tag === "tag_obs" && !j[m.code] && !(c.europe || {})[m.code]) continue;   // (06/12/2026) modèle en observation : pas listé les jours sans lui (avant sa mise en service)
@@ -710,7 +715,7 @@ function etapesJour(j) {
 function etapesAttente(veille) {                                    // prévision pas encore calculée : toutes les étapes en attente
   const a = t("ck_attente_d"), G = { donnees: [], calculs: [], resultat: [] };
   for (const k of ["nk_prix", "nk_conso", "nk_gaz", "nk_meteo"]) G.donnees.push(["attente", t(k), a]);
-  G.calculs.push(["attente", t("nk_prod"), a], ...MODELES.filter((m) => m.code !== "TOUT0").map((m) => ["attente", t("nk_modele", { m: courtModele(m.code) }), a]));
+  G.calculs.push(["attente", t("nk_prod"), a], ...MODELES.filter((m) => m.code !== "TOUT0" && !CACHES.includes(m.code)).map((m) => ["attente", t("nk_modele", { m: courtModele(m.code) }), a]));
   G.resultat.push(["attente", t("nk_publie"), t("ck_publie_att")], ["attente", t("nk_reel"), t("ck_reel_attente", { d: dateCourte(veille) })], ["attente", t("nk_ecarts"), t("ck_ecarts_att")]);
   return groupesEtapes(G);
 }
@@ -728,7 +733,7 @@ function badgeJour(iso, now) {
   if (iso === ajouterJours(now.date, -1)) return "b_hier";
   return "b_passe";
 }
-const meilleurDuJour = (j, pas) => TOUS.map((m) => m.code).filter((k) => erreurJour(j, k, pas)).reduce((a, b) => (a === null || erreurJour(j, b, pas).mae < erreurJour(j, a, pas).mae ? b : a), null);
+const meilleurDuJour = (j, pas) => TOUS.map((m) => m.code).filter((k) => montre(k, j) && erreurJour(j, k, pas)).reduce((a, b) => (a === null || erreurJour(j, b, pas).mae < erreurJour(j, a, pas).mae ? b : a), null);
 const CHAINE = ["E2LR", "E2", "S1", "E1", "S0", "TOUT", "TOUT0", "EM", "EP", "EU", "GR"];                      // chaîne de repli du modèle publié ; (15/12/2026) E2LR principal
 const PRINCIPAL = "E2LR";                                              // (15/12/2026, Julien : « passe E2LR en principal sur le site, dès maintenant ») ; avant : "E2" (Brise), depuis le 14/11/2026                                                // (14/11/2026) E2 principal, S1 secours n°1 (connu à 11 h), E1 secours n°2 (gardé en secours, décision de Julien), S0 n°3, Zéphyr n°4
 // ancien : const PRINCIPAL = "E1";                                                // (13/11/2026) E1 est le modèle principal (avant : Zéphyr, « TOUT ») ; Zéphyr est le secours n°2 ; un autre modèle qui le remplace un jour est marqué « modèle de secours »
@@ -829,9 +834,9 @@ const SEUIL_PC = 20;                                                  // €/MWh
 const SEL_VIDE = () => Object.fromEntries(TOUS.map((m) => [m.code, false]).concat(REPERES.map((r) => [r, false]), [["bande", false]]));
 const modeleParDefaut = (j) => principalDe(j);
 const manque = (j, c) => Boolean(j.manques && j.manques[c]);          // modèle non calculé ce jour-là (source de données en erreur) : sélectionnable, mais sans courbe
-const modelesDispos = (j) => TOUS.filter((m) => j[m.code] || manque(j, m.code));
+const modelesDispos = (j) => TOUS.filter((m) => (j[m.code] || manque(j, m.code)) && montre(m.code, j));
 function selectionDuJour(j) {                                        // modèles cochés dans le menu (ceux qui existent ce jour-là), sinon le principal du jour
-  const sel = (etat.selPrev || []).filter((c) => j[c] || manque(j, c));
+  const sel = (etat.selPrev || []).filter((c) => (j[c] || manque(j, c)) && montre(c, j));
   return sel.length ? sel : [modeleParDefaut(j)];
 }
 function rendreBloc(cote, iso, j, now) {                              // un seul graphique : les modèles choisis (par défaut le principal du jour) et le marché
@@ -1022,7 +1027,7 @@ function rendrePerformance() {
   segments("perf-pas", [["quart", t("pf_quart")], ["heure", t("pf_heure")], ["jour", t("pf_jour")]], etat.pasPerf, (v) => { etat.pasPerf = v; rendrePerformance(); });
   etat.perfJours = js;                                                       // (15/12/2026) pour le taux des fourchettes du menu
   const jp = aggJours(js, etat.pasPerf);                                     // jours regroupés au pas choisi : sert au tableau de synthèse seulement
-  const codes = TOUS.map((m) => m.code).filter((c) => js.some((j) => j[c]));   // seulement les modèles qui ont des prévisions sur la période (TOUT0 / EMT0 : calculés seulement si le run de 6 h manque)
+  const codes = TOUS.map((m) => m.code).filter((c) => !CACHES.includes(c) && js.some((j) => j[c]));   // seulement les modèles qui ont des prévisions sur la période (TOUT0 / EMT0 : calculés seulement si le run de 6 h manque)
   for (const id of ["perf-choix", "perf-choix2"]) menuPerf(id, codes, jp);
   const resume = $("perf-resume");
   if (!js.length) {
