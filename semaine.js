@@ -252,7 +252,7 @@ window.SEMAINE = (() => {
     const H = HIST();
     if (E.per === "7") return H.slice(-7);
     if (E.per === "30") return H.slice(-30);
-    if (E.per === "direct") return H.filter((d) => d.s === "direct");
+    if (E.per === "direct") return H.filter((d) => d.s === "direct").map((d) => (d.d ? { ...d, p: Object.fromEntries(Object.entries(d.p).filter(([h]) => d.d.includes(+h))) } : d));   // (25/12/2026) d.d = horizons vraiment publiés ce jour-là, les autres ont été rejoués
     if (E.per === "dates") return H.filter((d) => d.j >= E.du && d.j <= E.au);
     return H;
   }
