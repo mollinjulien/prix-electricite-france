@@ -18,18 +18,18 @@ window.SEMAINE = (() => {
   }
   function comparaison() {                                             // les deux modèles, mêmes jours et mêmes heures
     const H = (S0.historique || []).filter((d) => d.e && !d.er);         // (07/12/2026) seulement l'essai en direct, pas celui refait sur le passé
-    if (!aEssai()) return "";
+    if (!aEssai() || !H.length) return "";                             // rien tant qu'aucun jour publié en direct n'a son prix
     let h = `<thead><tr><th>${L("Horizon", "Horizon")}</th><th>${L("Jours", "Days")}</th><th>${L("Modèle principal", "Main model")}</th><th>${L("Modèle d'essai (IA)", "Trial model (AI)")}</th><th>${L("Essai contre principal", "Trial vs main")}</th></tr></thead><tbody>`;
     let A = [], B = [];
     const ea = (p, r) => p.map((x, i) => (vide(x) || vide(r[i]) ? null : Math.abs(x - r[i])));
     const ligne = (lib, n, a, b) => `<tr><td>${lib}</td><td>${n}</td><td>${n ? nombre(a, 2) : "–"}</td><td>${n ? nombre(b, 2) : "–"}</td><td>${n ? `<span class="${b < a ? "positif" : ""}">${signe(100 * (1 - b / a), 1)} %</span>` : "–"}</td></tr>`;
     for (const k of HS.slice(1)) {
-      const js = H.filter((d) => d.e[k] && d.p[k]), a = js.flatMap((d) => ea(d.p[k], d.r)), b = js.flatMap((d) => ea(d.e[k], d.r));
+      const js = H.filter((d) => d.e[k] && d.p[k] && (!d.d || d.d.includes(k))), a = js.flatMap((d) => ea(d.p[k], d.r)), b = js.flatMap((d) => ea(d.e[k], d.r));
       A.push(...a); B.push(...b); h += ligne(`${pastH(k)} ${HZ(k)}`, js.length, moy(a), moy(b));
     }
     h += `</tbody><tfoot>${ligne(`<strong>${L("Toutes les heures J+2 à J+7", "All hours D+2 to D+7")}</strong>`, A.length ? H.length : 0, moy(A), moy(B))}</tfoot>`;
-    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 2 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : positif = le modèle d'essai se trompe moins.",
-      "Mean hourly error (€/MWh), live forecasts since 2 December 2026 only. Too few days to conclude for several weeks. Trial vs main: positive = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
+    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 26 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : positif = le modèle d'essai se trompe moins.",
+      "Mean hourly error (€/MWh), live forecasts since 26 December 2026 only. Too few days to conclude for several weeks. Trial vs main: positive = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
   }
   const E = { mod: "s", vue: "prevision", k: 0, pas: "heure", em: null, bande: false, 
               per: "7", ppas: "heure", du: null, au: null, hz: { 1: true, 2: true, 4: true, 7: true }, rn: true, rw: false, cpas: "heure", epas: "heure", cible: null, emode: "jour", eidx: null, cz: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true } };
@@ -520,7 +520,7 @@ window.SEMAINE = (() => {
     }
     const y = scrollY;
     corps.innerHTML = `<div class="segments grands" id="sem-vue" role="group"></div>` + (aEssai() ? `<div class="sem-epas"><span class="note">${L("Modèle :", "Model:")}</span><div class="segments" id="sem-mod" role="group"></div></div>` : "")
-      + (E.mod === "e" ? `<div class="sem-essai">${L("Modèle d'essai (avec IA), de J+2 à J+7, suivi en direct depuis le 2 décembre 2026 (avant : refait sur le passé jusqu'au 14 novembre) ; la prévision officielle reste celle du modèle principal.", "Trial model (with AI), D+2 to D+7, tracked live since 2 December 2026 (before: recomputed on past data up to 14 November); the official forecast remains the main model's.")}</div>` : "")
+      + (E.mod === "e" ? `<div class="sem-essai">${L("Modèle d'essai (avec IA), de J+2 à J+7, suivi en direct depuis le 26 décembre 2026 (avant : refait sur le passé) ; la prévision officielle reste celle du modèle principal.", "Trial model (with AI), D+2 to D+7, tracked live since 26 December 2026 (before: recomputed on past data); the official forecast remains the main model's.")}</div>` : "")
       + `<div id="sem-vue-corps"></div>`;
     if (aEssai()) segments("sem-mod", [["s", L("Principal", "Main")], ["e", L("Essai (IA)", "Trial (AI)")]], E.mod, (v) => { E.mod = v; choisirModele(); E.em = null; E.k = 0; E.cible = null; E.du = E.au = null; if (E.per === "dates") E.per = "7"; rendre(); });
     segments("sem-vue", [["prevision", L("Prévision", "Forecast")], ["performance", L("Performance / historique", "Performance / history")]], E.vue, (v) => { E.vue = v; rendre(); });
