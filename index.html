@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix de l’électricité en France · prévision à J+1 et J+7</title>
+  <script>
+    (function () { var o = location.hash.replace("#", "").split("/")[0];
+      if (["prevision", "semaine", "performance", "production", "historique", "modeles", "sources", "apropos"].indexOf(o) >= 0) location.replace("prix.html" + location.hash); })();
+    try { var th = localStorage.getItem("theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) { /* sans effet */ }
+  </script>
+  <meta name="description" content="Machine-learning forecast of the French day-ahead electricity price (EPEX SPOT, 15-minute), published every morning before the auction and checked every afternoon against the market price. Next day to 7 days ahead, plus solar and wind output.">
+  <link rel="canonical" href="https://mollinjulien.github.io/prix-electricite-france/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Electricity Price Forecast · France">
+  <meta property="og:title" content="Electricity Price Forecast · France">
+  <meta property="og:description" content="Machine-learning forecast of the French day-ahead electricity price, published every morning before the auction and checked every afternoon against the market. Next day to 7 days ahead.">
+  <meta property="og:url" content="https://mollinjulien.github.io/prix-electricite-france/">
+  <meta property="og:image" content="https://mollinjulien.github.io/prix-electricite-france/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Forecast and market price of French electricity, day by day">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Julien Mollin">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M18 2 6 18h8l-2 12 12-16h-8z' fill='%232a78d6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="accueil.css?v=4">
+  <script src="accueil.js?v=5" defer></script>
+</head>
+<body class="accueil">
+  <div class="haut-fond">
+    <svg class="decor" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <path class="decor-grille" d="M0 105H1200M0 210H1200M0 315H1200"/>
+      <path class="decor-prix" d="M0 300 C 80 305, 140 330, 220 318 S 330 150, 400 120 S 520 210, 600 250 S 700 300, 790 230 S 900 70, 980 95 S 1100 250, 1200 260"/>
+      <path class="decor-prix p2" d="M0 330 C 90 332, 150 352, 230 345 S 340 200, 410 175 S 530 250, 610 285 S 710 330, 800 270 S 910 130, 990 150 S 1110 290, 1200 300"/>
+    </svg>
+
+    <header class="haut">
+      <a class="marque" href="./" aria-label="Accueil / Home">
+        <svg class="marque-signe" viewBox="0 0 40 44" aria-hidden="true"><path d="M23 3 7 24h12l-3 17 17-23H21z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="marque-nom"><span class="texte-fr">Prix de l’électricité</span><span class="texte-en">Electricity price</span><small>France</small></span>
+      </a>
+      <div class="reglages">
+        <button type="button" id="langue" class="pastille" aria-label="Switch to English">EN</button>
+        <button type="button" id="theme" class="pastille" aria-pressed="false">
+          <svg class="ic-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <svg class="ic-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span class="sr"><span class="texte-fr">Mode nuit</span><span class="texte-en">Dark mode</span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="surtitre"><span class="texte-fr">Marché day-ahead · France · au quart d’heure</span><span class="texte-en">Day-ahead market · France · every quarter hour</span></p>
+      <h1><span class="texte-fr">Le prix de l’électricité de demain, <em>prévu chaque matin.</em></span><span class="texte-en">Tomorrow’s electricity price, <em>forecast every morning.</em></span></h1>
+      <p class="chapo">
+        <span class="texte-fr">Chaque matin, avant l’enchère, le prix du lendemain est prévu quart d’heure par quart d’heure, puis comparé dans l’après-midi au prix fixé par le marché.</span>
+        <span class="texte-en">Every morning, before the auction, tomorrow’s price is forecast quarter hour by quarter hour, then checked in the afternoon against the price set by the market.</span>
+      </p>
+      <a class="bouton-principal" href="prix.html#prevision"><span class="texte-fr">Voir la prévision de demain</span><span class="texte-en">See tomorrow’s forecast</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+  </div>
+
+  <main id="contenu">
+    <section class="cartes" aria-label="Sections">
+      <div class="carte-lien c-prix" id="carte-prix">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 14l4-5 4 3 5-7"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Prévision J+1 · J+7</span><span class="texte-en">Forecast D+1 · D+7</span></span>
+          <h2><span class="texte-fr">Le prix de l’électricité</span><span class="texte-en">The electricity price</span></h2></div></div>
+        <div class="bascule" role="group" aria-label="Horizon">
+          <button type="button" data-v="j1" aria-pressed="true"><span class="texte-fr">Demain</span><span class="texte-en">Tomorrow</span></button>
+          <button type="button" data-v="j7" aria-pressed="false"><span class="texte-fr">7 jours</span><span class="texte-en">7 days</span></button>
+        </div>
+        <figure class="courbe" id="courbe-prix" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-prix"></dl>
+        <div class="ctas">
+          <a class="carte-cta" href="prix.html#prevision"><span class="texte-fr">Prévision J+1</span><span class="texte-en">Forecast D+1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="carte-cta secondaire" href="prix.html#semaine"><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <a class="carte-lien c-prod" href="prix.html#production" id="carte-prod">
+        <div class="carte-tete"><span class="carte-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <div><span class="carte-filet"><span class="texte-fr">Production</span><span class="texte-en">Output</span></span>
+          <h2><span class="texte-fr">Solaire et éolien</span><span class="texte-en">Solar and wind</span></h2></div></div>
+        <figure class="courbe" id="courbe-prod" aria-hidden="true"></figure>
+        <dl class="chiffres" id="chiffres-prod"></dl>
+        <span class="carte-cta"><span class="texte-fr">Voir la production</span><span class="texte-en">See the output</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
+
+    <section class="principes" aria-label="Principes">
+      <div><strong>96</strong><span><span class="texte-fr">prix prévus par jour, un par quart d’heure</span><span class="texte-en">prices forecast a day, one per quarter hour</span></span></div>
+      <div><strong>J+7</strong><span><span class="texte-fr">la semaine à venir, mise à jour chaque jour</span><span class="texte-en">the week ahead, updated every day</span></span></div>
+      <div><strong><span class="texte-fr">Chaque jour</span><span class="texte-en">Every day</span></strong><span><span class="texte-fr">chaque prévision est jugée face au marché, en public</span><span class="texte-en">every forecast is scored against the market, in public</span></span></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <span class="pied-nom">Julien Mollin</span>
+    <a class="pied-lien" href="https://www.linkedin.com/in/julien-mollin/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pied-lien" href="#" id="courriel" title="Cliquer pour afficher l'adresse et écrire / Click to show the address and write">E-mail</a>
+    <span class="pied-mention"><span class="texte-fr">Ces prévisions ne constituent pas un conseil d’investissement. Prix du marché : EPEX SPOT, données Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).</span><span class="texte-en">These forecasts are not investment advice. Market prices: EPEX SPOT, data Bundesnetzagentur | SMARD.de (CC BY 4.0) via Energy-Charts.info (Fraunhofer ISE).</span></span>
+  </footer>
+</body>
+</html>

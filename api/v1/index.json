@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "timezone": "Europe/Paris",
+ "licence": "CC BY-NC 4.0 (non-commercial use only)",
+ "credit": "Julien Mollin, prévisions du prix day-ahead France, https://mollinjulien.github.io/prix-electricite-france/",
+ "files": {
+  "tomorrow": [
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/tomorrow.json",
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/tomorrow.csv"
+  ],
+  "week": [
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/week.json",
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/week.csv"
+  ],
+  "solar-wind": [
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/solar-wind.json",
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/solar-wind.csv"
+  ],
+  "history": [
+   "https://mollinjulien.github.io/prix-electricite-france/api/v1/history.csv"
+  ]
+ }
+}
