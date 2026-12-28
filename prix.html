@@ -24,8 +24,7 @@
   <link rel="stylesheet" href="design.css?v=25">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
   <script src="semaine.js?v=40" defer></script>
-  <script src="api.js?v=1" defer></script>
-  <script src="app.js?v=122" defer></script>
+  <script src="app.js?v=123" defer></script>
   <script src="design.js?v=5" defer></script>
 </head>
 <body>
@@ -40,7 +39,6 @@
       <button type="button" role="tab" id="tab-semaine" data-onglet="semaine" aria-controls="semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 7v12h16V7M8 4v5m8-5v5M8 13h2m3 0h3m-8 3h2"/></svg><span><span class="texte-fr">Prévision J+7</span><span class="texte-en">Forecast D+7</span></span></button>
       <button type="button" role="tab" id="tab-performance" data-onglet="performance" aria-controls="performance" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10m7 10V4m7 16v-7"/></svg><span data-t="o_performance"></span></button>
       <button type="button" role="tab" id="tab-production" data-onglet="production" aria-controls="production"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg><span data-t="o_production"></span></button>
-      <button type="button" role="tab" id="tab-api" data-onglet="api" aria-controls="api"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>API</span></button>
     </nav>
     <details class="parametres">
       <summary>
@@ -145,9 +143,6 @@
       </div>
     </section>
 
-    <section id="api" role="tabpanel" aria-labelledby="tab-api" class="panneau" hidden>
-      <div id="api-corps"></div>
-    </section>
   </main>
 
   <footer class="pied" id="pied"></footer>
