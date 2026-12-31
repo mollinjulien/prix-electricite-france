@@ -8,7 +8,7 @@ window.SEMAINE = (() => {
     S = { ...S0, ...em[em.length - 1], emissions: em, historique: hi };
   }
   function comparaison() {
-    const H = (S0.historique || []).filter((d) => d.e && !d.er);
+    const H = (S0.historique || []).filter((d) => d.e && !d.er && d.s === "direct");
     if (!aEssai() || !H.length) return "";
     let h = `<thead><tr><th>${L("Horizon", "Horizon")}</th><th>${L("Jours", "Days")}</th><th>${L("Modèle principal", "Main model")}</th><th>${L("Modèle d'essai (IA)", "Trial model (AI)")}</th><th>${L("Essai contre principal", "Trial vs main")}</th></tr></thead><tbody>`;
     let A = [], B = [];
@@ -19,8 +19,8 @@ window.SEMAINE = (() => {
       A.push(...a); B.push(...b); h += ligne(`${pastH(k)} ${HZ(k)}`, js.length, moy(a), moy(b));
     }
     h += `</tbody><tfoot>${ligne(`<strong>${L("Toutes les heures J+2 à J+7", "All hours D+2 to D+7")}</strong>`, A.length ? H.length : 0, moy(A), moy(B))}</tfoot>`;
-    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 26 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : positif = le modèle d'essai se trompe moins.",
-      "Mean hourly error (€/MWh), live forecasts since 26 December 2026 only. Too few days to conclude for several weeks. Trial vs main: positive = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
+    return `<div class="carte"><h3 class="petit-titre">${L("Les deux modèles en direct, sur les mêmes jours", "Both models, live, same days")}</h3><p class="note">${L("Erreur moyenne à l'heure (€/MWh), seulement les prévisions faites en direct depuis le 31 décembre 2026. Trop peu de jours pour conclure avant plusieurs semaines. Essai contre principal : positif = le modèle d'essai se trompe moins.",
+      "Mean hourly error (€/MWh), live forecasts since 31 December 2026 only. Too few days to conclude for several weeks. Trial vs main: positive = the trial model is more accurate.")}</p><div class="cadre-table libre"><table class="table-donnees">${h}</table></div></div>`;
   }
   const E = { mod: "s", vue: "prevision", k: 0, pas: "heure", em: null, bande: false, 
               per: "7", ppas: "heure", du: null, au: null, hz: { 1: true, 2: true, 4: true, 7: true }, rn: true, rw: false, cpas: "heure", epas: "heure", cible: null, emode: "jour", eidx: null, cz: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true } };
